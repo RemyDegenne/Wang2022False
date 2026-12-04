@@ -44,7 +44,7 @@ noncomputable def transformInv (ψ : ℝ≥0∞ → ℝ≥0∞) (t : ℝ≥0∞)
 end Wang2022False
 end
 
--- ═══ Wang2022False.WR2022.Proposition4 ═══
+-- ═══ Wang2022False.WR2022.Proposition4Prds ═══
 @[expose] public section
 open MeasureTheory Finset ProbabilityTheory
 open scoped ENNReal

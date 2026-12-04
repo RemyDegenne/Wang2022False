@@ -1,15 +1,21 @@
 % The content of the blueprint, for both the web and the print version: one \input per chapter of
-% notes/blueprint-outline.md. Part I follows the paper; Part II holds the library-shaped
-% prerequisites, whose Lean code goes to the library's ForLMLExplore/ folder.
+% notes/blueprint-outline.md. Part I follows the paper, one chapter per area of the formalization
+% (so that parallel rounds of formalize.sh claim disjoint chapters); Part II holds the
+% library-shaped prerequisites, whose Lean code goes to the library's ForLMLExplore/ folder.
 
 \part{The paper}
 \label{part:paper}
 
-\input{chapters/bh}
-\input{chapters/ebh}
-\input{chapters/analysis}
+\input{chapters/selfconsistent}
+\input{chapters/arbitrary}
+\input{chapters/prds}
+\input{chapters/prds-fdr}
+\input{chapters/bh-independence}
+\input{chapters/examples}
 
 \part{Prerequisites}
 \label{part:prerequisites}
 
-\input{chapters/prerequisites}
+\input{chapters/prereq-threshold}
+\input{chapters/prereq-prds}
+\input{chapters/prereq-bh}

@@ -14,15 +14,12 @@ public import Wang2022False.WR2022.Defs
 to the inverses of the p-values: at most `ℓ_K * K₀ * α / K` for arbitrary p-values, the bound of
 the BY procedure [BY01, Theorem 1.3], with `ℓ_K = ∑_{j ≤ K} 1 / j`; at most `K₀ * α / K` for PRDS
 p-values [BY01, Theorem 1.2]; and exactly `K₀ * α / K` when the null p-values are uniform and
-independent of the other p-values. The last claim needs this independence, which the paper's
-statement omits (erratum E1).
+independent of the other p-values, in `Wang2022False.WR2022.Theorem1Eq`.
 
 ## Main statements
 
 * `Wang2022False.theorem_1`: the bound for arbitrary p-values.
 * `Wang2022False.theorem_1_prds`: the bound for PRDS p-values.
-* `Wang2022False.theorem_1_eq`: the equality for uniform null p-values, each independent of the
-  other p-values.
 
 ## References
 
@@ -69,17 +66,5 @@ theorem theorem_1_prds {p : ι → Ω → ℝ≥0∞} (hp : ∀ k, Measurable (p
       rw [mul_comm α]
       gcongr
       exact_mod_cast N.card_le_univ⟩
-
-/-- **The false discovery rate of BH for independent uniform null p-values** [WR22, Theorem 1],
-corrected (erratum E1): if each p-value of a true null is uniform on `[0, 1]` and independent of
-the other p-values, the BH procedure at level `α ∈ (0, 1)` has false discovery rate exactly
-`K₀ * α / K`. The paper asks only for i.i.d. uniform null p-values, under PRDS; the equality then
-fails when the non-null p-values depend on the null ones. -/
-theorem theorem_1_eq {p : ι → Ω → ℝ≥0∞} (hp : ∀ k, Measurable (p k)) {N : Finset ι}
-    (hunif : ∀ k ∈ N, ∀ t, P {ω | p k ω ≤ t} = min t 1)
-    (hindep : ∀ k ∈ N, IndepFun (p k) (fun ω (j : {j // j ≠ k}) ↦ p j ω) P) {α : ℝ≥0∞}
-    (hα0 : 0 < α) (hα1 : α < 1) :
-    ∫⁻ ω, fdp N (eBH (fun k ↦ (p k ω)⁻¹) α) ∂P = #N * α / Fintype.card ι := by
-  sorry
 
 end Wang2022False

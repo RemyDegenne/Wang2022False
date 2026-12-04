@@ -38,7 +38,7 @@ def IsUpperPRDS (E : ι → Ω → ℝ≥0∞) (P : Measure Ω) (N : Set ι) : P
 end ProbabilityTheory
 end
 
--- ═══ Wang2022False.WR2022.Theorem2 ═══
+-- ═══ Wang2022False.WR2022.Theorem2Prds ═══
 @[expose] public section
 open MeasureTheory Finset ProbabilityTheory
 open scoped ENNReal

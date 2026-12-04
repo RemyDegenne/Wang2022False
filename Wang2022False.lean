@@ -14,10 +14,13 @@ public import Wang2022False.WR2022.Proposition1
 public import Wang2022False.WR2022.Proposition2
 public import Wang2022False.WR2022.Proposition3
 public import Wang2022False.WR2022.Proposition4
+public import Wang2022False.WR2022.Proposition4Prds
 public import Wang2022False.WR2022.Proposition5
 public import Wang2022False.WR2022.Section5
 public import Wang2022False.WR2022.Theorem1
+public import Wang2022False.WR2022.Theorem1Eq
 public import Wang2022False.WR2022.Theorem2
+public import Wang2022False.WR2022.Theorem2Prds
 public import Wang2022False.WR2022.Theorem3
 public import Wang2022False.WR2022.Theorem4
 public import Wang2022False.WR2022.Theorem5

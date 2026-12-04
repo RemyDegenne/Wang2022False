@@ -1,0 +1,18 @@
+\chapter{The BH procedure under independence}
+\label{chap:prereq-bh}
+
+Library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
+provide, at the generality of the literature. Its Lean code goes to \texttt{ForLMLExplore/}, in
+the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
+
+\begin{lemma}
+  \label{lem:bh-loo}
+  For a hypothesis $k$ and $r \ge 1$, BH at level $\alpha$ rejects $k$ and $r$ hypotheses in all
+  exactly when $p_k \le \alpha r / K$ and BH applied to the p-values with $p_k$ replaced by $0$
+  rejects $r$ hypotheses.
+\end{lemma}
+
+\begin{proof}
+  Lowering $p_k$ to $0$ does not change the step-up count once $p_k$ is below its threshold, and
+  $k$ is rejected exactly when $p_k \le \alpha R / K$.
+\end{proof}

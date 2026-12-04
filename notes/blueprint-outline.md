@@ -39,51 +39,88 @@ Appendices A, C, D and E are not formalized.
 
 ## Part I: the paper
 
-### Chapter `chap:bh` (Section 3)
+One chapter per area of the formalization rather than per section of the paper, so that the
+parallel rounds of `formalize.sh`, which claim whole chapters and Lean files, can work side by side
+(2026-12-04: the first layout, by section, let one round's claim block every other area). The
+`\input` order keeps the paper's order where it can.
+
+### Chapter `chap:selfconsistent` (Sections 4–5, self-consistency; all proved)
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
-| `thm:1` | Theorem 1, arbitrary dependence (BY) | `Wang2022False.theorem_1` | Theorem 3 with `E' = p⁻¹`, `lem:trunc-layer`, `lem:trunc-tail-pvar`, `lem:harmonic-sum` |
-| `thm:1-prds` | Theorem 1, PRDS | `Wang2022False.theorem_1_prds` | LMLExplore `IsPRDS.lintegral_fdp_eBH_inv_le` (proved) |
-| `thm:1-eq` | Theorem 1, equality (corrected, E1) | `Wang2022False.theorem_1_eq` | leave-one-out: `lem:bh-loo` |
-| `fact:1-cal` | Fact 1, calibration | `Wang2022False.fact_1_calibrator` | `lem:upper-prds-of-prds-antitone` |
-| `fact:1-inv` | Fact 1, inversion | `Wang2022False.fact_1_inv` | order anti-isomorphism `x ↦ x⁻¹` (proved) |
+| `prop:2` | Proposition 2 | `Wang2022False.proposition_2` | LMLExplore (proved) |
+| `thm:2-raw` | Theorem 2, raw e-values | `Wang2022False.theorem_2_raw` (`Theorem2.lean`) | LMLExplore (proved) |
+| `sec:5-1` | post-selection e-BH, §5.1 | `Wang2022False.section_5_1_postSelection` | self-consistency (proved) |
+| `sec:5-2-w` | weighted e-BH, §5.2 | `Wang2022False.section_5_2_weighted` | Proposition 2 (proved) |
+| `sec:5-2-a` | approximate e-values, §5.2 | `Wang2022False.section_5_2_approximate` | Proposition 2 (proved) |
 
-### Chapter `chap:ebh` (Sections 4–5)
+### Chapter `chap:arbitrary` (area: arbitrary dependence)
+
+Lean files: `Proposition1.lean`, `Theorem3.lean`, `Theorem2.lean`, `Theorem1.lean`,
+`Proposition4.lean`, `Theorem5.lean`; prerequisites in `chap:prereq-threshold`
+(`ForLMLExplore/EValues/MultipleTesting/Truncation.lean`).
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
 | `def:threshold` | `t_α`, (6) | `Wang2022False.eBHThreshold` | |
 | `prop:1` | Proposition 1 | `Wang2022False.proposition_1` | `lem:ebh-threshold` |
+| `def:T` | `T`, (7) | `ProbabilityTheory.eBHTruncation` | |
+| `thm:3` | Theorem 3 | `Wang2022False.theorem_3` | `lem:fdp-ebh-eq`, `lem:threshold-trunc` |
+| `thm:3-raw` | Theorem 3, `y_α ≤ α` | `Wang2022False.theorem_3_raw` | `T x ≤ x` (proved) |
 | `thm:2` | Theorem 2, boosting, arbitrary | `Wang2022False.theorem_2` | Theorem 3 |
-| `thm:2-raw` | Theorem 2, raw e-values | `Wang2022False.theorem_2_raw` | LMLExplore (proved) |
-| `thm:2-prds` | Theorem 2, boosting, PRDS | `Wang2022False.theorem_2_prds` | `lem:upper-prds-comp`, Theorem 4 |
-| `prop:2` | Proposition 2 | `Wang2022False.proposition_2` | LMLExplore (proved) |
-| `sec:5-1` | post-selection e-BH, §5.1 | `Wang2022False.section_5_1_postSelection` | self-consistency (proved) |
-| `sec:5-2-w` | weighted e-BH, §5.2 | `Wang2022False.section_5_2_weighted` | Proposition 2 (proved) |
-| `sec:5-2-a` | approximate e-values, §5.2 | `Wang2022False.section_5_2_approximate` | Proposition 2 (proved) |
+| `thm:1` | Theorem 1, arbitrary dependence (BY) | `Wang2022False.theorem_1` | Theorem 3 with `E' = p⁻¹`, `lem:trunc-layer`, `lem:trunc-tail-pvar`, `lem:harmonic-sum` |
+| `thm:1-prds` | Theorem 1, PRDS | `Wang2022False.theorem_1_prds` | LMLExplore `IsPRDS.lintegral_fdp_eBH_inv_le` (proved) |
+| `def:decreasing-transform` | §6.5 | `Wang2022False.IsDecreasingTransform`, `transformInv` | |
+| `prop:4` | Proposition 4, arbitrary | `Wang2022False.proposition_4` | Theorem 3 at level `1/c`, `lem:trunc-layer`, `lem:trunc-tail-pvar` |
+| `def:increasing-transform` | §6.4 | `Wang2022False.IsIncreasingTransform` | |
+| `thm:5` | Theorem 5 | `Wang2022False.theorem_5` | `lem:fdp-ebh-eq` for `𝒢(φ)`; counterexample on a finite space |
 
-### Chapter `chap:analysis` (Section 6)
+### Chapter `chap:prds` (area: PRDS for e-values)
+
+Lean files: `Fact1.lean`, `Lemma1.lean`; prerequisites in `chap:prereq-prds`
+(`ForLMLExplore/EValues/MultipleTesting/UpperPRDS.lean`).
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
+| `def:prds-e` | PRDS for e-values, §3 | `ProbabilityTheory.IsUpperPRDS` | |
+| `fact:1-cal` | Fact 1, calibration | `Wang2022False.fact_1_calibrator` | `lem:upper-prds-of-prds-antitone` |
+| `fact:1-inv` | Fact 1, inversion | `Wang2022False.fact_1_inv` | order anti-isomorphism `x ↦ x⁻¹` (proved) |
 | `lem:1-i` | Lemma 1 (i) | `Wang2022False.lemma_1_i` | pointwise bound and independence |
 | `lem:1-ii` | Lemma 1 (ii) | `Wang2022False.lemma_1_ii` | `lem:br-upper` |
 | `lem:1-iii` | Lemma 1 (iii) | `Wang2022False.lemma_1_iii` | pointwise (proved) |
-| `thm:3` | Theorem 3 | `Wang2022False.theorem_3` | `lem:fdp-ebh-eq`, `lem:threshold-trunc` |
-| `thm:3-raw` | Theorem 3, `y_α ≤ α` | `Wang2022False.theorem_3_raw` | `T x ≤ x` (proved) |
+
+### Chapter `chap:prds-fdr` (area: e-BH under PRDS; needs `chap:prereq-threshold` and `lem:1-ii`)
+
+Lean files: `Theorem4.lean`, `Theorem2Prds.lean`, `Proposition4Prds.lean`.
+
+| Label | Result | Lean | Route |
+|---|---|---|---|
+| `thm:4` | Theorem 4 (E3) | `Wang2022False.theorem_4` | Lemma 1 (ii) with `f = t_α`, `X'_k = T (α E'_k) / α` |
+| `thm:4-raw` | Theorem 4, `z_α ≤ α` | `Wang2022False.theorem_4_raw` | Markov (proved) |
+| `thm:2-prds` | Theorem 2, boosting, PRDS | `Wang2022False.theorem_2_prds` | `lem:upper-prds-comp`, Theorem 4 |
+| `prop:4-prds` | Proposition 4, PRDS | `Wang2022False.proposition_4_prds` | `lem:upper-prds-of-prds-antitone`, Theorem 4 |
+
+### Chapter `chap:bh-independence` (area: BH under independence)
+
+Lean files: `Theorem1Eq.lean`, `Proposition5.lean`; prerequisite in `chap:prereq-bh`.
+
+| Label | Result | Lean | Route |
+|---|---|---|---|
+| `thm:1-eq` | Theorem 1, equality (corrected, E1) | `Wang2022False.theorem_1_eq` | leave-one-out: `lem:bh-loo` |
+| `prop:5` | Proposition 5 | `Wang2022False.proposition_5` | identical uniform p-values (`isPRDS_of_monotone`) |
+
+### Chapter `chap:examples` (area: boosting factors and examples)
+
+Lean files: `Example2.lean` to `Example6.lean`, `Proposition3.lean`.
+
+| Label | Result | Lean | Route |
+|---|---|---|---|
 | `ex:2` | Example 2 (corrected, E2) | `Wang2022False.example_2`, `example_2_half` | integral of `u ^ (κ - 1)` |
 | `ex:3` | Example 3 | `Wang2022False.example_3` | Gaussian change of measure |
 | `ex:4` | Example 4 | `Wang2022False.example_4` | direct |
-| `thm:4` | Theorem 4 (E3) | `Wang2022False.theorem_4` | Lemma 1 (ii) with `f = t_α`, `X'_k = T (α E'_k) / α` |
-| `thm:4-raw` | Theorem 4, `z_α ≤ α` | `Wang2022False.theorem_4_raw` | Markov (proved) |
 | `prop:3` | Proposition 3 | `Wang2022False.proposition_3` | quantiles of continuous laws |
 | `ex:5` | Example 5 (corrected, E2) | `Wang2022False.example_5` | Proposition 3 |
 | `ex:6` | Example 6 | `Wang2022False.example_6` | Gaussian tail |
-| `thm:5` | Theorem 5 | `Wang2022False.theorem_5` | Theorem 3 for `𝒢(φ)`; counterexample on a finite space |
-| `prop:4` | Proposition 4, arbitrary | `Wang2022False.proposition_4` | Theorem 3 at level `1/c`, `lem:trunc-layer`, `lem:trunc-tail-pvar` |
-| `prop:4-prds` | Proposition 4, PRDS | `Wang2022False.proposition_4_prds` | `lem:upper-prds-of-prds-antitone`, Theorem 4 |
-| `prop:5` | Proposition 5 | `Wang2022False.proposition_5` | identical uniform p-values (`isPRDS_of_monotone`) |
 
 Not formalized: Example 1 (sequential e-values, whose validity is LMLExplore's), Example 7 (a
 heuristic approximation), the remarks of §5.1 on structured and grouped e-BH (structured e-BH is
@@ -92,7 +129,8 @@ boosting factors of Examples 2, 3, 5 and 6.
 
 ## Part II: prerequisites (`ForLMLExplore/`)
 
-Chapter `chap:prereq`:
+Chapters `chap:prereq-threshold` (truncation and threshold), `chap:prereq-prds` (PRDS of
+e-values) and `chap:prereq-bh` (BH under independence):
 
 - `def:truncation` `ProbabilityTheory.eBHTruncation`; `lem:trunc-le` `T x ≤ x`;
   `lem:trunc-mem` `T x ∈ K / 𝒦 ∪ {0}` and `T x = y` for `y ∈ K / 𝒦`, `y ≤ x < next`;
@@ -115,10 +153,9 @@ Chapter `chap:prereq`:
 - `lem:bh-loo` the leave-one-out identity of BH: on `{p k ≤ α r / K}`, BH rejects `r` hypotheses
   exactly when BH with `p k` set to `0` does.
 
-## Labels and dependencies
+## Areas and dependencies
 
-The proofs of Theorems 2 and 4 and Propositions 4 and 5 go through Theorem 3 and Lemma 1, so the
-chapters form two independent areas after `chap:prereq`'s threshold lemmas: arbitrary dependence
-(Theorem 3, Theorem 2, Theorem 1 (BY), Proposition 4, Theorem 5) and PRDS (`def:upper-prds` and its
-lemmas, Lemma 1 (ii), Theorem 4, Theorem 2 PRDS, Fact 1, Proposition 4 PRDS); the examples,
-Proposition 3, Proposition 1 and Theorem 1's equality are independent of both.
+Four areas can start at once: arbitrary dependence (`chap:arbitrary` with
+`chap:prereq-threshold`), PRDS for e-values (`chap:prds` with `chap:prereq-prds`), BH under
+independence (`chap:bh-independence` with `chap:prereq-bh`) and the examples (`chap:examples`).
+`chap:prds-fdr` waits for the threshold lemmas of `chap:prereq-threshold` and for Lemma 1 (ii).

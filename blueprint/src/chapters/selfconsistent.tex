@@ -1,0 +1,105 @@
+\chapter{Self-consistency and the FDR of e-BH}
+\label{chap:selfconsistent}
+
+This chapter follows Sections~4 and~5 of \cite{WR22}, for the results that need no more than
+self-consistency. There are $K$ hypotheses, indexed by a finite set $\Kcal$, and a fixed
+probability measure $\Prob$ under which the hypotheses of $\Ncal \subseteq \Kcal$ are true, with
+$K_0 = |\Ncal|$. A testing procedure returns a set of rejected hypotheses; its false discovery
+proportion is $F / (R \vee 1)$, with $R$ the number of rejections and $F$ the number of true nulls
+among them, and its false discovery rate is the expectation of the latter. In Lean, the false
+discovery proportion is LMLExplore's \texttt{ProbabilityTheory.fdp}.
+
+For e-values $e'_1, \dots, e'_K$ and $e'_{[k]}$ the $k$-th largest, the base e-BH procedure
+$\Gcal(\alpha)$ rejects the $k^*_e$ hypotheses with the largest e-values, for the largest $k$ with
+$k e'_{[k]} / K \ge 1/\alpha$ (5). It is LMLExplore's \texttt{ProbabilityTheory.eBH}, which
+rejects the $i$ with $K \le \alpha k^* e'_i$, and it is the largest self-consistent set: a set $R$
+is self-consistent at level $\alpha$ if every $e'_i$, $i \in R$, is at least $K / (\alpha |R|)$
+(\texttt{ProbabilityTheory.IsSelfConsistent}). The full e-BH procedure first boosts the raw
+e-values $E_k$ into $E'_k = \phi_k(E_k)$, with $\phi_k = b_k \cdot$ for the standard boosting
+factors $b_k \ge 1$ (\S 4.2, Remark 3), and then applies the base procedure. The base BH procedure
+$\Dcal(\alpha)$ rejects the $k^*$ hypotheses with the smallest p-values, for the largest $k$ with
+$K p_{(k)} / k \le \alpha$ (3); it is e-BH applied to $1 / p_1, \dots, 1 / p_K$, which is how
+LMLExplore and the Lean statements write it.
+
+\begin{proposition}[{\cite[Proposition 2]{WR22}}]
+  \label{prop:2}
+  \lean{Wang2022False.proposition_2}
+  \leanok
+  Every procedure that is self-consistent at level $\alpha$, applied to e-values of the true nulls
+  with any dependence, has false discovery rate at most $\alpha K_0 / K$. The rejection set may
+  depend on the outcome through more than the e-values. This holds for every measure and every
+  level.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  By self-consistency, $F / (R \vee 1) = \sum_{k \in \Ncal} \indic\{k \in \Gcal\} / (R \vee 1)
+  \le \sum_{k \in \Ncal} \alpha E_k / K$ (12); take expectations. In Lean, LMLExplore's
+  \texttt{ProbabilityTheory.lintegral\_fdp\_le\_of\_isSelfConsistent}.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 2]{WR22}}, raw e-values]
+  \label{thm:2-raw}
+  \lean{Wang2022False.theorem_2_raw}
+  \leanok
+  \uses{prop:2}
+  The base e-BH procedure applied to e-values of the true nulls, with any dependence, has false
+  discovery rate at most $K_0 \alpha / K$. This holds for every measure and every level
+  $\alpha \in [0, \infty]$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:2}
+  e-BH is self-consistent: Proposition~\ref{prop:2}, from LMLExplore.
+\end{proof}
+
+\begin{proposition}[{\cite[\S 5.1]{WR22}}, post-selection e-BH]
+  \label{sec:5-1}
+  \lean{Wang2022False.section_5_1_postSelection}
+  \leanok
+  \uses{prop:2}
+  For any data-dependent set $S$ of hypotheses, the e-BH procedure run on the hypotheses of $S$ at
+  the amended level $\alpha |S| / K$ has false discovery rate at most $\alpha K_0 / K$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:2}
+  Every e-value it rejects is at least $|S| / (\alpha |S| / K \cdot R) = K / (\alpha R)$, so the
+  rejection set is self-consistent at level $\alpha$ for all $K$ hypotheses:
+  Proposition~\ref{prop:2}.
+\end{proof}
+
+\begin{proposition}[{\cite[\S 5.2]{WR22}}, weighted e-BH]
+  \label{sec:5-2-w}
+  \lean{Wang2022False.section_5_2_weighted}
+  \leanok
+  \uses{prop:2}
+  For weights $w_k \ge 0$ summing to $K$, e-BH at level $\alpha$ applied to $w_k E_k$ has false
+  discovery rate at most $\alpha$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:2}
+  The proof of Proposition~\ref{prop:2} bounds the false discovery rate by
+  $\alpha K^{-1} \sum_{k \in \Ncal} w_k \E[E_k] \le \alpha K^{-1} \sum_k w_k = \alpha$.
+\end{proof}
+
+\begin{proposition}[{\cite[\S 5.2]{WR22}}, approximate e-values]
+  \label{sec:5-2-a}
+  \lean{Wang2022False.section_5_2_approximate}
+  \leanok
+  \uses{prop:2}
+  If $\E[E_k] \le 1 + \eps_k$ for the true nulls, e-BH at level $\alpha$ has false discovery rate
+  at most $\frac{\alpha}{K}(K_0 + \sum_{k \in \Ncal} \eps_k) \le \alpha (1 + \max_{k \in \Ncal}
+  \eps_k)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:2}
+  The bound $\alpha K^{-1} \sum_{k \in \Ncal} \E[E_k]$ of the proof of Proposition~\ref{prop:2},
+  and $K_0 \le K$.
+\end{proof}

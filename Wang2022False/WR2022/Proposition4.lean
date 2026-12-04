@@ -12,12 +12,12 @@ public import Wang2022False.WR2022.Defs
 
 [WR22, Proposition 4]: for a decreasing transform `ψ`, the procedure `𝒟(ψ)`, e-BH at level `1`
 applied to `ψ (p k)`, has false discovery rate at most `K₀ * y_ψ / K` for arbitrary p-values
-[WR22, (27)] and at most `K₀ * z_ψ / K` for PRDS p-values [WR22, (28)].
+[WR22, (27)], and at most `K₀ * z_ψ / K` for PRDS p-values [WR22, (28)], in
+`Wang2022False.WR2022.Proposition4Prds`.
 
 ## Main statements
 
 * `Wang2022False.proposition_4`: arbitrary dependence.
-* `Wang2022False.proposition_4_prds`: PRDS p-values.
 
 ## References
 
@@ -45,17 +45,6 @@ theorem proposition_4 {p : ι → Ω → ℝ≥0∞} (hp : ∀ k, Measurable (p 
     ∫⁻ ω, fdp N (eBH (fun k ↦ ψ (p k ω)) 1) ∂P ≤
       #N / Fintype.card ι * (transformInv ψ 1 + ∑ j ∈ Ico 1 (Fintype.card ι),
         (Fintype.card ι : ℝ≥0∞) / (j * (j + 1)) * transformInv ψ (Fintype.card ι / j)) := by
-  sorry
-
-/-- **The FDR of `𝒟(ψ)` under PRDS** [WR22, Proposition 4]: if moreover the p-values are PRDS on
-the true nulls, `𝒟(ψ)` has false discovery rate at most `K₀ / K * z_ψ`, with
-`z_ψ = max_{t ∈ K / 𝒦} t * ψ⁻¹ t` [WR22, (28)]. -/
-theorem proposition_4_prds {p : ι → Ω → ℝ≥0∞} (hp : ∀ k, Measurable (p k))
-    (hp1 : ∀ k ω, p k ω ≤ 1) {N : Finset ι} (hpN : ∀ k ∈ N, IsPVar (p k) {P})
-    (hprds : IsPRDS p P N) {ψ : ℝ≥0∞ → ℝ≥0∞} (hψ : IsDecreasingTransform ψ) :
-    ∫⁻ ω, fdp N (eBH (fun k ↦ ψ (p k ω)) 1) ∂P ≤
-      #N / Fintype.card ι * ⨆ j ∈ Icc 1 (Fintype.card ι),
-        (Fintype.card ι : ℝ≥0∞) / j * transformInv ψ (Fintype.card ι / j) := by
   sorry
 
 end Wang2022False

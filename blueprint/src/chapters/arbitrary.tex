@@ -1,0 +1,177 @@
+\chapter{e-BH under arbitrary dependence}
+\label{chap:arbitrary}
+
+This chapter collects the results of \cite{WR22} on e-BH under arbitrary dependence: the threshold
+of e-BH (Proposition~1), its false discovery rate with boosting (Theorems~2 and~3), the BY bound
+(Theorem~1), e-BH applied to transformed p-values (Proposition~4) and the optimality of e-BH
+(Theorem~5). They rest on the truncation and threshold lemmas of
+Chapter~\ref{chap:prereq-threshold}. We write $\ell_K = \sum_{j=1}^K 1/j$.
+
+\begin{definition}[{\cite[(6)]{WR22}}]
+  \label{def:threshold}
+  \lean{Wang2022False.eBHThreshold}
+  \leanok
+  For e-values $e'$ and $\alpha > 0$, let $R(t) = |\{k : e'_k \ge t\}| \vee 1$ and
+  $t_\alpha = \inf\{t \ge 0 : t R(t) \ge K / \alpha\}$.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 1]{WR22}}]
+  \label{prop:1}
+  \lean{Wang2022False.proposition_1}
+  \uses{def:threshold, lem:ebh-threshold}
+  For $\alpha \in (0, 1)$, the base e-BH procedure rejects $H_k$ if and only if
+  $e'_k \ge t_\alpha$, and $t_\alpha R(t_\alpha) = K / \alpha$.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:ebh-threshold}
+  Lemma~\ref{lem:ebh-threshold}.
+\end{proof}
+
+\begin{definition}[{\cite[(7)]{WR22}}]
+  \label{def:T}
+  \lean{ProbabilityTheory.eBHTruncation}
+  \leanok
+  \uses{def:truncation}
+  The truncation $T(x)$ is the largest element of $K / \Kcal \cup \{0\}$ that is at most $x$,
+  with $K / \Kcal = \{K / k : k \in \Kcal\}$. The boosting condition under arbitrary dependence is
+  $\E[T(\alpha \phi_k(E_k))] \le \alpha$ for the true nulls (9), (11); under PRDS it is
+  $\max_{x \in K / \Kcal} x \Prob(\alpha \phi_k(E_k) \ge x) \le \alpha$ (8), (10).
+\end{definition}
+
+\begin{theorem}[{\cite[Theorem 3]{WR22}}]
+  \label{thm:3}
+  \lean{Wang2022False.theorem_3}
+  \uses{def:threshold, def:T, lem:fdp-ebh-eq, lem:threshold-trunc}
+  For measurable $E'_1, \dots, E'_K \ge 0$ with any dependence and $\alpha \in (0, 1)$, the base
+  e-BH procedure has false discovery rate
+  $\frac{\alpha}{K} \sum_{k \in \Ncal} \E[t_\alpha \indic\{E'_k \ge t_\alpha\}] \le
+  \frac{1}{K} \sum_{k \in \Ncal} \E[T(\alpha E'_k)] = \frac{K_0}{K} y_\alpha$ (16).
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:fdp-ebh-eq, lem:threshold-trunc}
+  The equality is Lemma~\ref{lem:fdp-ebh-eq} integrated (35); the inequality is
+  Lemma~\ref{lem:threshold-trunc}, the case $f = t_\alpha$ of Lemma~\ref{lem:1-iii}, for which
+  $X'_k = T(\alpha E'_k) / \alpha$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 3]{WR22}}, raw e-values]
+  \label{thm:3-raw}
+  \lean{Wang2022False.theorem_3_raw}
+  \leanok
+  \uses{def:T}
+  If $\E[E_k] \le 1$ for the true nulls, then $\sum_{k \in \Ncal} \E[T(\alpha E_k)] \le
+  K_0 \alpha$, that is $y_\alpha \le \alpha$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  $T(x) \le x$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 2]{WR22}}, arbitrary dependence]
+  \label{thm:2}
+  \lean{Wang2022False.theorem_2}
+  \uses{def:T, thm:3}
+  If the boosted e-values $\phi_k(E_k)$ of the true nulls satisfy
+  $\E[T(\alpha \phi_k(E_k))] \le \alpha$, then e-BH at level $\alpha \in (0, 1)$ applied to them
+  has false discovery rate at most $K_0 \alpha / K$, whatever the dependence.
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:3}
+  Theorem~\ref{thm:3} bounds the false discovery rate by
+  $K^{-1} \sum_{k \in \Ncal} \E[T(\alpha \phi_k(E_k))] \le K_0 \alpha / K$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 1]{WR22}}, arbitrary dependence]
+  \label{thm:1}
+  \lean{Wang2022False.theorem_1}
+  \uses{thm:3, lem:trunc-layer, lem:trunc-tail-pvar, lem:harmonic-sum}
+  If the p-values of the true nulls are p-variables, with any dependence, the BH procedure at
+  level $\alpha \in (0, 1)$ has false discovery rate at most
+  $\ell_K K_0 \alpha / K \le \ell_K \alpha$ \cite[Theorem 1.3]{BY01}.
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:3, lem:trunc-layer, lem:trunc-tail-pvar, lem:harmonic-sum}
+  This is Proposition~\ref{prop:4} for $\psi(p) = \alpha / p$, for which $y_\psi = \alpha \ell_K$.
+  Directly: by Theorem~\ref{thm:3} applied to $E'_k = 1/p_k$, the false discovery rate is at most
+  $K^{-1} \sum_{k \in \Ncal} \E[T(\alpha / p_k)]$. By Lemma~\ref{lem:trunc-layer},
+  $\E[T(\alpha / p_k)] = \Prob(\alpha / p_k \ge 1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)}
+  \Prob(\alpha / p_k \ge K/j)$, at most $\alpha + \sum_{j=1}^{K-1} \frac{\alpha}{j+1} = \alpha
+  \ell_K$ by Lemmas~\ref{lem:trunc-tail-pvar} and~\ref{lem:harmonic-sum}.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 1]{WR22}}, PRDS]
+  \label{thm:1-prds}
+  \lean{Wang2022False.theorem_1_prds}
+  \leanok
+  If the p-values are PRDS on the true nulls, whose p-values are p-variables, the BH procedure at
+  level $\alpha$ has false discovery rate at most $K_0 \alpha / K \le \alpha$
+  \cite[Theorem 1.2]{BY01}. This holds for every level $\alpha \in [0, \infty]$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{ProbabilityTheory.IsPRDS.lintegral\_fdp\_eBH\_inv\_le}, through the lemma of
+  Blanchard and Roquain \cite{BR08}.
+\end{proof}
+
+\begin{definition}[{\cite[\S 6.5]{WR22}}]
+  \label{def:decreasing-transform}
+  \lean{Wang2022False.IsDecreasingTransform, Wang2022False.transformInv}
+  \leanok
+  A decreasing transform is a strictly decreasing continuous $\psi : [0, 1] \to [0, \infty]$ with
+  $\psi(0) = \infty$, with inverse $\psi^{-1}(t) = \sup\{x \in [0, 1] : \psi(x) \ge t\}$. The
+  procedure $\Dcal(\psi)$ rejects the $k$ hypotheses with the smallest p-values for the largest
+  $k$ with $\psi(p_{(k)}) \ge K / k$: it is e-BH at level $1$ applied to
+  $\psi(p_1), \dots, \psi(p_K)$. For $\psi(p) = \alpha / p$ it is the BH procedure.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 4]{WR22}}, arbitrary dependence]
+  \label{prop:4}
+  \lean{Wang2022False.proposition_4}
+  \uses{def:decreasing-transform, thm:3, lem:trunc-layer}
+  For p-values in $[0, 1]$, those of the true nulls p-variables, and a decreasing transform
+  $\psi$, $\Dcal(\psi)$ has false discovery rate at most $\frac{K_0}{K} y_\psi$, with
+  $y_\psi = \psi^{-1}(1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \psi^{-1}(K/j)$ (27).
+\end{proposition}
+
+\begin{proof}
+  \uses{thm:3, lem:trunc-layer}
+  Theorem~\ref{thm:3} for the e-values $\psi(p_k)$, at level $1$ (after rescaling the e-values to
+  a level in $(0, 1)$), and Lemma~\ref{lem:trunc-layer} with
+  $\Prob(\psi(p_k) \ge t) \le \Prob(p_k \le \psi^{-1}(t)) \le \psi^{-1}(t)$.
+\end{proof}
+
+\begin{definition}[{\cite[\S 6.4]{WR22}}]
+  \label{def:increasing-transform}
+  \lean{Wang2022False.IsIncreasingTransform}
+  \leanok
+  An increasing transform is a strictly increasing continuous $\phi : [0, \infty] \to [0, \infty]$
+  with $\phi(\infty) = \infty$ and $\phi(0) < 1$. The procedure $\Gcal(\phi)$ rejects the $k$
+  hypotheses with the largest e-values for the largest $k$ with $k \phi(e_{[k]}) / K \ge 1$ (25):
+  it is e-BH at level $1$ applied to $\phi(e_1), \dots, \phi(e_K)$.
+\end{definition}
+
+\begin{theorem}[{\cite[Theorem 5]{WR22}}]
+  \label{thm:5}
+  \lean{Wang2022False.theorem_5}
+  \uses{def:increasing-transform, lem:fdp-ebh-eq}
+  Let $\phi$ be an increasing transform and $\alpha \in (0, 1)$. If $\Gcal(\phi)$ has false
+  discovery rate at most $\alpha$ for all configurations of e-values, then
+  $\Gcal(\phi) \subseteq \Gcal(\alpha)$.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:fdp-ebh-eq}
+  If $\phi^{-1}(x) \ge x / \alpha$ for every $x \in K / \Kcal$, then $\Gcal(\phi) \subseteq
+  \Gcal(\alpha)$. Otherwise take $k_0$ with $m = \phi^{-1}(K/k_0) < K / (k_0 \alpha)$, and
+  $m' = \max(m, K/k_0)$. On a probability space carrying events $A_1, \dots, A_K$ of probability
+  $1/m'$ such that every outcome of their union $A$ lies in exactly $k_0$ of them, the e-values
+  $E_k = m' \indic_{A_k}$ of true nulls make $\Gcal(\phi)$ reject exactly the $k_0$ hypotheses of
+  the events that occur, on $A$, which has probability $K / (k_0 m') > \alpha$; so its false
+  discovery rate exceeds $\alpha$.
+\end{proof}

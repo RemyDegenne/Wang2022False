@@ -1,0 +1,96 @@
+\chapter{The truncation and the threshold of e-BH}
+\label{chap:prereq-threshold}
+
+Library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
+provide, at the generality of the literature. Its Lean code goes to \texttt{ForLMLExplore/}, in
+the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
+
+\section{The truncation to the grid of e-BH}
+
+\begin{definition}
+  \label{def:truncation}
+  \lean{ProbabilityTheory.eBHTruncation}
+  \leanok
+  For $K \in \N$ and $x \in [0, \infty]$, $T_K(x)$ is the supremum of the elements of
+  $\{K / j : 1 \le j \le K\} \cup \{0\}$ that are at most $x$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:trunc-le}
+  \uses{def:truncation}
+  $T_K(x) \le x$, and $T_K$ is nondecreasing.
+\end{lemma}
+
+\begin{proof}
+  A supremum of elements at most $x$; the set grows with $x$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:trunc-layer}
+  \uses{def:truncation}
+  $T_K(x) = \indic\{x \ge 1\} + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \indic\{x \ge K/j\}$; hence
+  for a random variable $X \ge 0$,
+  $\E[T_K(X)] = \Prob(X \ge 1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \Prob(X \ge K/j)$.
+\end{lemma}
+
+\begin{proof}
+  If $K/j \le x < K/(j-1)$, the right-hand side telescopes to $1 + \sum_{i=j}^{K-1}
+  (K/i - K/(i+1)) = K/j$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:trunc-tail-pvar}
+  For a p-variable $p$, $\alpha \ge 0$ and $x > 0$, $\Prob(\alpha / p \ge x) \le \alpha / x$.
+\end{lemma}
+
+\begin{proof}
+  $\{\alpha / p \ge x\} = \{p \le \alpha / x\}$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:harmonic-sum}
+  $\alpha + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \cdot \frac{\alpha j}{K} = \alpha \ell_K$.
+\end{lemma}
+
+\begin{proof}
+  $\frac{K}{j(j+1)} \cdot \frac{\alpha j}{K} = \frac{\alpha}{j+1}$.
+\end{proof}
+
+\section{The threshold of e-BH}
+
+\begin{lemma}
+  \label{lem:ebh-threshold}
+  \uses{def:threshold}
+  For $\alpha \notin \{0, \infty\}$ and $k^*$ the number of rejections of e-BH, the threshold is
+  $t_\alpha = K / (\alpha \max(k^*, 1))$; e-BH rejects $i$ exactly when $e_i \ge t_\alpha$; and
+  $t_\alpha R(t_\alpha) = K / \alpha$.
+\end{lemma}
+
+\begin{proof}
+  At $t = K / (\alpha \max(k^*, 1))$, $R(t) = \max(k^*, 1)$: a larger number of e-values at
+  least $t$ would form a larger self-consistent set. For $t$ below it, $t R(t) \ge K / \alpha$
+  would make the e-values at least $t$ a self-consistent set of more than $k^*$ elements, or a
+  nonempty one when $k^* = 0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:fdp-ebh-eq}
+  \uses{lem:ebh-threshold}
+  For $\alpha \notin \{0, \infty\}$, pointwise,
+  $\FDP = \frac{\alpha}{K} \sum_{k \in \Ncal} t_\alpha \indic\{e_k \ge t_\alpha\}$.
+\end{lemma}
+
+\begin{proof}
+  The rejected true nulls are the $k \in \Ncal$ with $e_k \ge t_\alpha$, and
+  $1 / (R \vee 1) = 1 / R(t_\alpha) = \alpha t_\alpha / K$ by Lemma~\ref{lem:ebh-threshold}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:threshold-trunc}
+  \uses{lem:ebh-threshold, lem:trunc-le}
+  If $e_k \ge t_\alpha$, then $\alpha t_\alpha \le T_K(\alpha e_k)$.
+\end{lemma}
+
+\begin{proof}
+  $\alpha t_\alpha = K / R(t_\alpha) \in K / \Kcal$ and $\alpha t_\alpha \le \alpha e_k$.
+\end{proof}

@@ -16,11 +16,12 @@ arbitrarily dependent raw e-values. The boosted e-values are `φ k (E k)` [WR22,
 `φ k = (b k * ·)` for the standard boosting factors `b k` [WR22, §4.2]; the boosting condition is
 [WR22, (9), (11)] under arbitrary dependence and [WR22, (8), (10)] when the raw e-values are PRDS.
 
+The PRDS case is in `Wang2022False.WR2022.Theorem2Prds`.
+
 ## Main statements
 
 * `Wang2022False.theorem_2`: arbitrary dependence, boosting by [WR22, (11)].
 * `Wang2022False.theorem_2_raw`: arbitrary dependence, raw e-values.
-* `Wang2022False.theorem_2_prds`: PRDS raw e-values, boosting by [WR22, (10)].
 
 ## References
 
@@ -63,17 +64,5 @@ theorem theorem_2_raw {E : ι → Ω → ℝ≥0∞} (hE : ∀ k, Measurable (E 
         gcongr
         exact (Finset.sum_le_sum hEN).trans_eq (by simp)
     _ = #N * α / Fintype.card ι := by rw [mul_comm]
-
-/-- **The FDR of e-BH with boosting under PRDS** [WR22, Theorem 2]: if the raw e-values are PRDS
-on the true nulls and the boosted e-values `φ k (E k)`, for nondecreasing `φ k`, satisfy the
-boosting condition `max_{x ∈ K / 𝒦} x * P (α * φ k (E k) ≥ x) ≤ α` [WR22, (8), (10)], then e-BH
-at level `α ∈ (0, 1)` applied to them has false discovery rate at most `K₀ * α / K`. -/
-theorem theorem_2_prds {E : ι → Ω → ℝ≥0∞} (hE : ∀ k, Measurable (E k)) {N : Finset ι}
-    (hprds : IsUpperPRDS E P N) {φ : ι → ℝ≥0∞ → ℝ≥0∞} (hφ : ∀ k, Monotone (φ k)) {α : ℝ≥0∞}
-    (hα0 : 0 < α) (hα1 : α < 1)
-    (hboost : ∀ k ∈ N, ⨆ j ∈ Icc 1 (Fintype.card ι), (Fintype.card ι : ℝ≥0∞) / j *
-      P {ω | (Fintype.card ι : ℝ≥0∞) / j ≤ α * φ k (E k ω)} ≤ α) :
-    ∫⁻ ω, fdp N (eBH (fun k ↦ φ k (E k ω)) α) ∂P ≤ #N * α / Fintype.card ι := by
-  sorry
 
 end Wang2022False

@@ -1,0 +1,42 @@
+\chapter{BH under independence and the optimality of BH}
+\label{chap:bh-independence}
+
+The equality case of Theorem~1 of \cite{WR22}, corrected (erratum E1), and the weak optimality of
+the BH procedure among the procedures $\Dcal(\psi)$ (Proposition~5).
+
+\begin{theorem}[{\cite[Theorem 1]{WR22}}, equality, corrected]
+  \label{thm:1-eq}
+  \lean{Wang2022False.theorem_1_eq}
+  \uses{lem:bh-loo}
+  If each p-value of a true null is uniform on $[0, 1]$ and independent of the other p-values, the
+  BH procedure at level $\alpha \in (0, 1)$ has false discovery rate exactly $K_0 \alpha / K$. The
+  paper asks for i.i.d.\ uniform null p-values under PRDS, which does not suffice (erratum E1).
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:bh-loo}
+  For a true null $k$, write $R_k^0$ for the number of rejections of BH once $p_k$ is set to $0$,
+  a function of the other p-values. By Lemma~\ref{lem:bh-loo}, the hypothesis $k$ is rejected
+  together with $r$ hypotheses in all exactly when $p_k \le \alpha r / K$ and $R_k^0 = r$, so by
+  independence
+  $\E[\indic\{k \text{ rejected}\} / (R \vee 1)] = \sum_{r=1}^K \frac{\alpha r}{K}
+  \Prob(R_k^0 = r) / r = \alpha / K$, as $R_k^0 \ge 1$. Summing over $k \in \Ncal$ gives
+  $K_0 \alpha / K$.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 5]{WR22}}]
+  \label{prop:5}
+  \lean{Wang2022False.proposition_5}
+  \uses{def:decreasing-transform}
+  Let $\psi$ be a decreasing transform and $\alpha \in (0, 1)$. If $\Dcal(\psi)$ has false
+  discovery rate at most $\alpha$ for all configurations of PRDS p-values, then
+  $\psi^{-1}(1) \le \alpha$; if moreover $t \mapsto t \psi^{-1}(t)$ is nonincreasing on
+  $[1, \infty)$ (29), then $\Dcal(\psi) \subseteq \Dcal(\alpha)$.
+\end{proposition}
+
+\begin{proof}
+  Identical uniform p-values, all of true nulls, are PRDS; $\Dcal(\psi)$ then makes a (false)
+  discovery with probability $\min(\psi^{-1}(1), 1)$. Under (29) and $\psi^{-1}(1) \le \alpha$,
+  $\psi(p) \le \alpha / p$ for $p \in (0, \alpha]$, so every $k$ with $\psi(p_{(k)}) \ge K / k$
+  has $K p_{(k)} / k \le \alpha$.
+\end{proof}

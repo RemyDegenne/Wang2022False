@@ -1,0 +1,75 @@
+\chapter{Positive regression dependence of e-values}
+\label{chap:prereq-prds}
+
+Library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
+provide, at the generality of the literature. Its Lean code goes to \texttt{ForLMLExplore/}, in
+the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
+
+\begin{definition}
+  \label{def:upper-prds}
+  \lean{ProbabilityTheory.IsUpperPRDS}
+  \leanok
+  $\mathbf{E}$ is PRDS on $\Ncal$ under $\Prob$ if for every $i \in \Ncal$, every measurable lower
+  set $D$ and $s \le t$,
+  $\Prob(\mathbf{E} \in D, E_i \ge t) \Prob(E_i \ge s) \le \Prob(\mathbf{E} \in D, E_i \ge s)
+  \Prob(E_i \ge t)$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:upper-prds-strict}
+  \uses{def:upper-prds}
+  For a finite measure, the condition of Definition~\ref{def:upper-prds} holds for the events
+  $\{E_i \in U\} \subseteq \{E_i \in U'\}$ of any upper sets $U \subseteq U'$ of $[0, \infty]$, not
+  only the closed upper tails.
+\end{lemma}
+
+\begin{proof}
+  An upper set of $[0, \infty]$ is $[a, \infty]$, $(a, \infty]$ or empty, and $(a, \infty]$ is the
+  increasing union of the $[a_n, \infty]$ for $a_n \downarrow a$; pass to the limit by continuity
+  from below.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:upper-prds-comp}
+  \uses{lem:upper-prds-strict}
+  If $\mathbf{E}$ is PRDS on $\Ncal$ and each $\phi_k$ is nondecreasing, then
+  $(\phi_k(E_k))_k$ is PRDS on $\Ncal$.
+\end{lemma}
+
+\begin{proof}
+  The preimage of a measurable lower set under $(\phi_k)_k$ is a measurable lower set, and
+  $\{\phi_i(E_i) \ge t\}$ is the event of an upper set of $[0, \infty]$:
+  Lemma~\ref{lem:upper-prds-strict}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:upper-prds-of-prds-antitone}
+  \uses{def:upper-prds}
+  If the p-values $\mathbf{p}$ are PRDS on $\Ncal$ and each $f_k$ is nonincreasing and measurable,
+  the e-values $(f_k(p_k))_k$ are PRDS on $\Ncal$.
+\end{lemma}
+
+\begin{proof}
+  As for Lemma~\ref{lem:upper-prds-comp}, with lower and upper sets exchanged: the events
+  $\{f_i(p_i) \ge t\}$ are events of lower sets of $p_i$, $\{p_i \le s\}$ or $\{p_i < s\}$, and the
+  latter are limits of the former.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:br-upper}
+  \uses{def:upper-prds, lem:upper-prds-strict}
+  If $\mathbf{X}$ is PRDS on $X_k$, $f$ is nonincreasing and measurable and
+  $c = \sup_{x \ge 0} x \Prob(X'_k \ge x)$, then
+  $\E[f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\}] \le c$.
+\end{lemma}
+
+\begin{proof}
+  For $0 < c < \infty$, $U = c / X'_k$ is a p-variable, and for $V = c / f(\mathbf{X})$ the
+  probability $\Prob(V \le t \mid U \le s)$ is nondecreasing in $s$, by
+  Lemma~\ref{lem:upper-prds-strict} for the lower set $\{f \ge c/t\}$ and the upper tails of
+  $X'_k$, a nondecreasing function of $X_k$. LMLExplore's two-variable lemma of Blanchard and
+  Roquain, \texttt{ProbabilityTheory.IsPVar.lintegral\_indicator\_le\_inv\_le\_one}, gives
+  $\E[\indic\{U \le V\} / V] \le 1$, and $\indic\{U \le V\} / V = \indic\{X'_k \ge f(\mathbf{X})\}
+  f(\mathbf{X}) / c$, while $X'_k \ge f(\mathbf{X})$ exactly when $X_k \ge f(\mathbf{X})$. For
+  $c = 0$, $X'_k = 0$ almost surely and the integrand vanishes; $c = \infty$ is trivial.
+\end{proof}

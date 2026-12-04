@@ -14,10 +14,13 @@ import Wang2022False.WR2022.Proposition1
 import Wang2022False.WR2022.Proposition2
 import Wang2022False.WR2022.Proposition3
 import Wang2022False.WR2022.Proposition4
+import Wang2022False.WR2022.Proposition4Prds
 import Wang2022False.WR2022.Proposition5
 import Wang2022False.WR2022.Section5
 import Wang2022False.WR2022.Theorem1
+import Wang2022False.WR2022.Theorem1Eq
 import Wang2022False.WR2022.Theorem2
+import Wang2022False.WR2022.Theorem2Prds
 import Wang2022False.WR2022.Theorem3
 import Wang2022False.WR2022.Theorem4
 import Wang2022False.WR2022.Theorem5

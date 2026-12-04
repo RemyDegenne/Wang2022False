@@ -19,7 +19,7 @@ end ProbabilityTheory
 namespace Wang2022False
 end Wang2022False
 
--- ═══ Wang2022False.WR2022.Theorem1 ═══
+-- ═══ Wang2022False.WR2022.Theorem1Eq ═══
 @[expose] public section
 open MeasureTheory Finset ProbabilityTheory
 open scoped ENNReal

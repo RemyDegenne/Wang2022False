@@ -1,0 +1,91 @@
+\chapter{Boosting factors and examples}
+\label{chap:examples}
+
+The best boosting factor under PRDS (Proposition~3 of \cite{WR22}) and the examples of Section~6:
+boosting calibrated e-values and Gaussian likelihood ratios (Examples~2, 3, 5 and~6), and the
+sharpness of the bound of Theorem~3 (Example~4).
+
+\begin{proposition}[{\cite[Example 2]{WR22}}, corrected]
+  \label{ex:2}
+  \lean{Wang2022False.example_2, Wang2022False.example_2_half}
+  For $\lambda \in (0, 1)$, $P$ uniform on $[0, 1]$, $E = \lambda P^{\lambda - 1}$ and
+  $\alpha b \lambda \le 1$, $\bar y(b) = \E[\alpha b E \indic\{\alpha b E \ge 1\}] =
+  (\lambda^\lambda \alpha b)^{1/(1-\lambda)}$ (17). For $\lambda = 1/2$ and $\alpha b \le 2$ this
+  is $(\alpha b)^2 / 2$, equal to $\alpha$ at $b = (2/\alpha)^{1/2}$. The hypothesis
+  $\alpha b \lambda \le 1$ is missing from the paper (erratum E2).
+\end{proposition}
+
+\begin{proof}
+  $\alpha b E \ge 1$ exactly when $P \le (\alpha b \lambda)^{1/(1-\lambda)} \le 1$, and
+  $\int_0^c \alpha b \lambda u^{\lambda - 1} \, du = \alpha b c^\lambda$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 3]{WR22}}]
+  \label{ex:3}
+  \lean{Wang2022False.example_3}
+  For $X$ standard Gaussian, $\delta > 0$, $E = e^{\delta X - \delta^2/2}$ (19) and $\alpha, b > 0$,
+  $\bar y(b) = \alpha b \Phi(\delta / 2 + \log(\alpha b) / \delta)$.
+\end{proposition}
+
+\begin{proof}
+  Under the change of measure of density $E$, $X$ is Gaussian with mean $\delta$, and
+  $\{\alpha b E \ge 1\} = \{X \ge \delta / 2 - \log(\alpha b) / \delta\}$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 4]{WR22}}]
+  \label{ex:4}
+  \lean{Wang2022False.example_4}
+  For $\Ncal$ nonempty, $\alpha \in (0, 1)$, an event $A$ of probability $\alpha K_0 / K$, the
+  e-values $E_k = K / (K_0 \alpha) \indic_A$ for $k \in \Ncal$ and $E_k = 0$ otherwise are e-values
+  for the true nulls, and e-BH at level $\alpha$ has false discovery rate exactly
+  $\alpha K_0 / K$: the bound of Theorem~\ref{thm:3} is attained.
+\end{proposition}
+
+\begin{proof}
+  On $A$, e-BH rejects the $K_0$ true nulls, since $K_0 \cdot K / (K_0 \alpha) / K = 1 / \alpha$;
+  off $A$ it rejects nothing.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3]{WR22}}]
+  \label{prop:3}
+  \lean{Wang2022False.proposition_3}
+  Let $E$ be continuously distributed, $\alpha \in (0, 1)$ and $q = q_{1-\alpha}(E)$ its left
+  $(1-\alpha)$-quantile. If $t \mapsto t \Prob(E \ge t)$ is nonincreasing on $[q, \infty)$ (23),
+  then $b = (\alpha q)^{-1}$ is the largest $b$ with
+  $\max_{x \in K / \Kcal} x \Prob(\alpha b E \ge x) \le \alpha$ (8).
+\end{proposition}
+
+\begin{proof}
+  For $x \ge 1$, $x \Prob(E \ge x q) \le q \Prob(E \ge q) / q = \alpha$ by (23) and the
+  continuity of the law of $E$, with equality at $x = 1$. For $b > (\alpha q)^{-1}$,
+  $\Prob(\alpha b E \ge 1) = \Prob(E \ge 1/(\alpha b)) > \alpha$, as $1 / (\alpha b) < q$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 5]{WR22}}, corrected]
+  \label{ex:5}
+  \lean{Wang2022False.example_5}
+  \uses{prop:3}
+  For the e-values of Example~\ref{ex:2}: $t \Prob(E \ge t) = (\lambda t^{-\lambda})^{1/(1-\lambda)}$
+  for $t \ge \lambda$, a nonincreasing function; for $b \ge 1$ with $\alpha b \lambda \le 1$,
+  $z(b) = \Prob(\alpha b E \ge 1) = (\lambda \alpha b)^{1/(1-\lambda)}$ (erratum E2); and the
+  largest boosting factor of (8) is $(\lambda \alpha^\lambda)^{-1}$.
+\end{proposition}
+
+\begin{proof}
+  \uses{prop:3}
+  $\Prob(E \ge t) = (t / \lambda)^{-1/(1-\lambda)}$ for $t \ge \lambda$. The last claim is
+  Proposition~\ref{prop:3}, with $q_{1-\alpha}(E) = \lambda \alpha^{\lambda - 1} \ge \lambda$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 6]{WR22}}]
+  \label{ex:6}
+  \lean{Wang2022False.example_6}
+  For the e-value of Example~\ref{ex:3} and $x > 0$,
+  $\Prob(\alpha b E \ge x) = \Phi(\log(\alpha b) / \delta - \log x / \delta - \delta / 2)$; so
+  $z(b)$ and $\bar z(b)$ (22), (24) are the maxima of $x$ times this over $x \in K / \Kcal$ and over
+  $x \ge 1$.
+\end{proposition}
+
+\begin{proof}
+  $\{\alpha b E \ge x\} = \{X \ge (\log x - \log(\alpha b)) / \delta + \delta / 2\}$.
+\end{proof}

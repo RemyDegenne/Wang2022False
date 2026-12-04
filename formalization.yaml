@@ -112,7 +112,7 @@ alignment:
         LMLExplore's IsPRDS.lintegral_fdp_eBH_inv_le; every measure and every level α ∈ [0, ∞].
     - source: "thm:1-eq — Theorem 1, equality"
       lean: "Wang2022False.theorem_1_eq"
-      module: "Wang2022False.WR2022.Theorem1"
+      module: "Wang2022False.WR2022.Theorem1Eq"
       status: "stated"
       relation: "closeMatch"
       erratum: "E1"
@@ -153,7 +153,7 @@ alignment:
         The second sentence of the theorem; every measure and every level α ∈ [0, ∞].
     - source: "thm:2-prds — Theorem 2, PRDS"
       lean: "Wang2022False.theorem_2_prds"
-      module: "Wang2022False.WR2022.Theorem2"
+      module: "Wang2022False.WR2022.Theorem2Prds"
       status: "stated"
       relation: "hasPart"
       note: >-
@@ -295,7 +295,7 @@ alignment:
       relation: "hasPart"
     - source: "prop:4-prds — Proposition 4, PRDS"
       lean: "Wang2022False.proposition_4_prds"
-      module: "Wang2022False.WR2022.Proposition4"
+      module: "Wang2022False.WR2022.Proposition4Prds"
       status: "stated"
       relation: "hasPart"
     - source: "prop:5 — Proposition 5"
