@@ -5,6 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
+public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.Threshold
 public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.Truncation
 public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.UpperPRDS
 
@@ -19,7 +20,8 @@ p-values: `eBH (fun k ↦ (p k)⁻¹) α` [WR22, §4.1].
 
 This file defines what the paper adds:
 
-* `Wang2022False.eBHThreshold e α`: the threshold `t_α` of e-BH [WR22, (6)];
+* `Wang2022False.eBHThreshold e α`: the threshold `t_α` of e-BH [WR22, (6)], which is
+  `K / (α * max k* 1)` for the number `k*` of rejections of e-BH (`Wang2022False.eBHThreshold_eq`);
 * `Wang2022False.IsIncreasingTransform φ`: the increasing transforms of [WR22, §6.4], with which
   the procedure `𝒢(φ)` is e-BH at level `1` applied to `φ (e k)`;
 * `Wang2022False.IsDecreasingTransform ψ` and `Wang2022False.transformInv ψ`: the decreasing
@@ -51,6 +53,13 @@ takes the infimum over `t ∈ [0, ∞)`; for `α ≠ 0` it is attained at `t < �
 `[0, ∞]` gives the same value. -/
 noncomputable def eBHThreshold (e : ι → ℝ≥0∞) (α : ℝ≥0∞) : ℝ≥0∞ :=
   sInf {t | (Fintype.card ι : ℝ≥0∞) / α ≤ t * max (#{k | t ≤ e k} : ℝ≥0∞) 1}
+
+/-- **The threshold of e-BH through its number of rejections** [WR22, proof of Proposition 1]:
+for a level `α ∉ {0, ∞}`, `t_α = K / (α * max k* 1)`, with `k*` the number of rejections of
+e-BH. -/
+lemma eBHThreshold_eq (e : ι → ℝ≥0∞) {α : ℝ≥0∞} (hα₀ : α ≠ 0) (hα : α ≠ ∞) :
+    eBHThreshold e α = Fintype.card ι / (α * max (#(ProbabilityTheory.eBH e α) : ℝ≥0∞) 1) :=
+  (ProbabilityTheory.isLeast_div_mul_max_card_eBH (e := e) hα₀ hα).isGLB.sInf_eq
 
 /-- **An increasing transform** [WR22, §6.4]: a strictly increasing continuous
 `φ : [0, ∞] → [0, ∞]` with `φ ∞ = ∞` and `φ 0 < 1`. The procedure `𝒢(φ)` rejects the `k*`

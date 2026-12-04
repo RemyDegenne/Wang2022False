@@ -36,25 +36,31 @@ open scoped ENNReal
 
 namespace Wang2022False
 
-variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
-  [Fintype ι] [DecidableEq ι]
+variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
 /-- **The FDR of e-BH with boosting under arbitrary dependence** [WR22, Theorem 2]: if the boosted
 e-values `φ k (E k)` of the true nulls satisfy the boosting condition `𝔼[T (α * φ k (E k))] ≤ α`
 [WR22, (9), (11)], then e-BH at level `α ∈ (0, 1)` applied to them has false discovery rate at
-most `K₀ * α / K`, whatever the dependence. The transforms `φ k` need not be increasing. -/
-theorem theorem_2 {E : ι → Ω → ℝ≥0∞} (hE : ∀ k, Measurable (E k)) {φ : ι → ℝ≥0∞ → ℝ≥0∞}
-    (hφ : ∀ k, Measurable (φ k)) {N : Finset ι} {α : ℝ≥0∞} (hα0 : 0 < α) (hα1 : α < 1)
+most `K₀ * α / K`, whatever the dependence. The transforms `φ k` need not be increasing. The
+proof does not use `0 < α`, `α < 1` and that `P` is a probability measure, and it needs the
+measurability of `E k` and `φ k` only for the true nulls. -/
+@[nolint unusedArguments]
+theorem theorem_2 [IsProbabilityMeasure P] [Fintype ι] [DecidableEq ι] {E : ι → Ω → ℝ≥0∞}
+    (hE : ∀ k, Measurable (E k)) {φ : ι → ℝ≥0∞ → ℝ≥0∞}
+    (hφ : ∀ k, Measurable (φ k)) {N : Finset ι} {α : ℝ≥0∞} (_hα0 : 0 < α) (_hα1 : α < 1)
     (hboost : ∀ k ∈ N, ∫⁻ ω, eBHTruncation (Fintype.card ι) (α * φ k (E k ω)) ∂P ≤ α) :
     ∫⁻ ω, fdp N (eBH (fun k ↦ φ k (E k ω)) α) ∂P ≤ #N * α / Fintype.card ι := by
-  sorry
+  refine (lintegral_fdp_eBH_le_sum_lintegral_eBHTruncation (E := fun k ω ↦ φ k (E k ω))
+    (fun k _ ↦ ((hφ k).comp (hE k)).aemeasurable) α).trans ?_
+  gcongr
+  exact (sum_le_sum hboost).trans_eq (by simp)
 
-omit [IsProbabilityMeasure P] in
 /-- **The FDR of the base e-BH procedure** [WR22, Theorem 2]: applied to e-values of the true
 nulls with any dependence, e-BH at level `α` has false discovery rate at most `K₀ * α / K`. This
 is LMLExplore's `ProbabilityTheory.lintegral_fdp_le_of_isSelfConsistent`. It holds for every
 measure `P` and every level `α ∈ [0, ∞]`. -/
-theorem theorem_2_raw {E : ι → Ω → ℝ≥0∞} (hE : ∀ k, Measurable (E k)) {N : Finset ι}
+theorem theorem_2_raw [Fintype ι] [DecidableEq ι] {E : ι → Ω → ℝ≥0∞}
+    (hE : ∀ k, Measurable (E k)) {N : Finset ι}
     (hEN : ∀ k ∈ N, ∫⁻ ω, E k ω ∂P ≤ 1) (α : ℝ≥0∞) :
     ∫⁻ ω, fdp N (eBH (E · ω) α) ∂P ≤ #N * α / Fintype.card ι :=
   calc ∫⁻ ω, fdp N (eBH (E · ω) α) ∂P ≤ α * (∑ k ∈ N, ∫⁻ ω, E k ω ∂P) / Fintype.card ι :=

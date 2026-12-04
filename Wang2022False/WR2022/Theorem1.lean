@@ -5,6 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
+public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.BenjaminiYekutieli
 public import Wang2022False.WR2022.Defs
 
 /-!
@@ -36,28 +37,36 @@ open scoped ENNReal
 
 namespace Wang2022False
 
-variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
-  [Fintype ι] [DecidableEq ι]
+variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
 /-- **The false discovery rate of BH under arbitrary dependence** [WR22, Theorem 1], from
 [BY01, Theorem 1.3]: if the p-values of the true nulls `N` are p-variables, with any dependence,
 the BH procedure at level `α ∈ (0, 1)` has false discovery rate at most
-`ℓ_K * K₀ * α / K ≤ ℓ_K * α`, with `ℓ_K = ∑_{j ≤ K} 1 / j` and `K₀ = #N`. -/
-theorem theorem_1 {p : ι → Ω → ℝ≥0∞} (hp : ∀ k, Measurable (p k)) {N : Finset ι}
-    (hpN : ∀ k ∈ N, IsPVar (p k) {P}) {α : ℝ≥0∞} (hα0 : 0 < α) (hα1 : α < 1) :
+`ℓ_K * K₀ * α / K ≤ ℓ_K * α`, with `ℓ_K = ∑_{j ≤ K} 1 / j` and `K₀ = #N`. This is
+`ProbabilityTheory.lintegral_fdp_eBH_inv_le_of_isPVar`; the proof does not use the measurability
+of the p-values of the false nulls, `0 < α`, `α < 1` and that `P` is a probability measure. -/
+@[nolint unusedArguments]
+theorem theorem_1 [IsProbabilityMeasure P] [Fintype ι] [DecidableEq ι] {p : ι → Ω → ℝ≥0∞}
+    (_hp : ∀ k, Measurable (p k)) {N : Finset ι} (hpN : ∀ k ∈ N, IsPVar (p k) {P}) {α : ℝ≥0∞}
+    (_hα0 : 0 < α) (_hα1 : α < 1) :
     ∫⁻ ω, fdp N (eBH (fun k ↦ (p k ω)⁻¹) α) ∂P ≤
         (∑ j ∈ Icc 1 (Fintype.card ι), (j : ℝ≥0∞)⁻¹) * #N * α / Fintype.card ι ∧
       (∑ j ∈ Icc 1 (Fintype.card ι), (j : ℝ≥0∞)⁻¹) * #N * α / Fintype.card ι ≤
         (∑ j ∈ Icc 1 (Fintype.card ι), (j : ℝ≥0∞)⁻¹) * α := by
-  sorry
+  refine ⟨lintegral_fdp_eBH_inv_le_of_isPVar hpN α, ENNReal.div_le_of_le_mul ?_⟩
+  calc (∑ j ∈ Icc 1 (Fintype.card ι), (j : ℝ≥0∞)⁻¹) * #N * α
+      = (∑ j ∈ Icc 1 (Fintype.card ι), (j : ℝ≥0∞)⁻¹) * α * #N := by ring
+    _ ≤ (∑ j ∈ Icc 1 (Fintype.card ι), (j : ℝ≥0∞)⁻¹) * α * Fintype.card ι := by
+      gcongr
+      exact N.card_le_univ
 
-omit [IsProbabilityMeasure P] in
 /-- **The false discovery rate of BH under PRDS** [WR22, Theorem 1], from [BY01, Theorem 1.2]: if
 the p-values are PRDS on the true nulls `N` and those of the true nulls are p-variables, the BH
 procedure at level `α` has false discovery rate at most `K₀ * α / K ≤ α`. This is LMLExplore's
 `ProbabilityTheory.IsPRDS.lintegral_fdp_eBH_inv_le`. It holds for every measure `P` and every
 level `α ∈ [0, ∞]`. -/
-theorem theorem_1_prds {p : ι → Ω → ℝ≥0∞} (hp : ∀ k, Measurable (p k)) {N : Finset ι}
+theorem theorem_1_prds [Fintype ι] [DecidableEq ι] {p : ι → Ω → ℝ≥0∞}
+    (hp : ∀ k, Measurable (p k)) {N : Finset ι}
     (hpN : ∀ k ∈ N, IsPVar (p k) {P}) (hprds : IsPRDS p P N) (α : ℝ≥0∞) :
     ∫⁻ ω, fdp N (eBH (fun k ↦ (p k ω)⁻¹) α) ∂P ≤ #N * α / Fintype.card ι ∧
       (#N * α / Fintype.card ι : ℝ≥0∞) ≤ α :=

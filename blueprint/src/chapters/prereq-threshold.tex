@@ -3,7 +3,8 @@
 
 Library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
 provide, at the generality of the literature. Its Lean code goes to \texttt{ForLMLExplore/}, in
-the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
+the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure. Throughout, $K$ is the
+number of hypotheses and $k^*$ the number of rejections of e-BH at level $\alpha$.
 
 \section{The truncation to the grid of e-BH}
 
@@ -17,80 +18,156 @@ the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
 
 \begin{lemma}
   \label{lem:trunc-le}
+  \lean{ProbabilityTheory.eBHTruncation_le, ProbabilityTheory.div_le_eBHTruncation,
+    ProbabilityTheory.monotone_eBHTruncation, ProbabilityTheory.measurable_eBHTruncation}
+  \leanok
   \uses{def:truncation}
-  $T_K(x) \le x$, and $T_K$ is nondecreasing.
+  $T_K(x) \le x$; $K / j \le T_K(x)$ for $1 \le j \le K$ with $K / j \le x$; and $T_K$ is
+  nondecreasing, hence measurable.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   A supremum of elements at most $x$; the set grows with $x$.
 \end{proof}
 
 \begin{lemma}
   \label{lem:trunc-layer}
-  \uses{def:truncation}
+  \lean{ProbabilityTheory.eBHTruncation_eq_add_sum, ProbabilityTheory.lintegral_eBHTruncation}
+  \leanok
+  \uses{def:truncation, lem:trunc-le}
+  For $K \ge 1$,
   $T_K(x) = \indic\{x \ge 1\} + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \indic\{x \ge K/j\}$; hence
   for a random variable $X \ge 0$,
   $\E[T_K(X)] = \Prob(X \ge 1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \Prob(X \ge K/j)$.
 \end{lemma}
 
 \begin{proof}
-  If $K/j \le x < K/(j-1)$, the right-hand side telescopes to $1 + \sum_{i=j}^{K-1}
-  (K/i - K/(i+1)) = K/j$.
+  \leanok
+  Both sides vanish for $x < 1$. For $x \ge 1$, let $j_0$ be the least $j \ge 1$ with
+  $K / j \le x$, so that $T_K(x) = K / j_0$ and, for $1 \le j < K$, $K / j \le x$ exactly when
+  $j \ge j_0$. Since $\frac{K}{j(j+1)} = \frac{K}{j} - \frac{K}{j+1}$, the right-hand side
+  telescopes to $1 + \sum_{j=j_0}^{K-1} (K/j - K/(j+1)) = K/j_0$.
 \end{proof}
 
 \begin{lemma}
   \label{lem:trunc-tail-pvar}
-  For a p-variable $p$, $\alpha \ge 0$ and $x > 0$, $\Prob(\alpha / p \ge x) \le \alpha / x$.
+  \lean{ProbabilityTheory.IsPVar.measure_le_mul_inv_le}
+  \leanok
+  For a p-variable $p$, $\alpha \ge 0$ and $x \in (0, \infty)$, $\Prob(\alpha / p \ge x) \le
+  \alpha / x$.
 \end{lemma}
 
 \begin{proof}
-  $\{\alpha / p \ge x\} = \{p \le \alpha / x\}$.
+  \leanok
+  $\{\alpha / p \ge x\} \subseteq \{p \le \alpha / x\}$.
 \end{proof}
 
 \begin{lemma}
-  \label{lem:harmonic-sum}
-  $\alpha + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \cdot \frac{\alpha j}{K} = \alpha \ell_K$.
+  \label{lem:trunc-pvar}
+  \lean{ProbabilityTheory.IsPVar.lintegral_eBHTruncation_mul_inv_le}
+  \leanok
+  \uses{lem:trunc-layer, lem:trunc-tail-pvar}
+  For a p-variable $p$ and $\alpha \ge 0$, $\E[T_K(\alpha / p)] \le \alpha \ell_K$, with
+  $\ell_K = \sum_{j=1}^K 1/j$.
 \end{lemma}
 
 \begin{proof}
-  $\frac{K}{j(j+1)} \cdot \frac{\alpha j}{K} = \frac{\alpha}{j+1}$.
+  \leanok
+  \uses{lem:trunc-layer, lem:trunc-tail-pvar}
+  By Lemmas~\ref{lem:trunc-layer} and~\ref{lem:trunc-tail-pvar}, $\E[T_K(\alpha / p)] \le \alpha +
+  \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \cdot \frac{\alpha j}{K} = \alpha + \sum_{j=1}^{K-1}
+  \frac{\alpha}{j+1} = \alpha \ell_K$.
 \end{proof}
 
 \section{The threshold of e-BH}
 
 \begin{lemma}
   \label{lem:ebh-threshold}
+  \lean{ProbabilityTheory.mem_eBH_iff_div_le, ProbabilityTheory.eBH_eq_filter_div_le,
+    ProbabilityTheory.isLeast_div_mul_max_card_eBH,
+    ProbabilityTheory.div_mul_max_card_eBH_mul_max_card, Wang2022False.eBHThreshold_eq}
+  \leanok
   \uses{def:threshold}
-  For $\alpha \notin \{0, \infty\}$ and $k^*$ the number of rejections of e-BH, the threshold is
+  For $\alpha \notin \{0, \infty\}$, the threshold is
   $t_\alpha = K / (\alpha \max(k^*, 1))$; e-BH rejects $i$ exactly when $e_i \ge t_\alpha$; and
   $t_\alpha R(t_\alpha) = K / \alpha$.
 \end{lemma}
 
 \begin{proof}
-  At $t = K / (\alpha \max(k^*, 1))$, $R(t) = \max(k^*, 1)$: a larger number of e-values at
-  least $t$ would form a larger self-consistent set. For $t$ below it, $t R(t) \ge K / \alpha$
-  would make the e-values at least $t$ a self-consistent set of more than $k^*$ elements, or a
-  nonempty one when $k^* = 0$.
+  \leanok
+  e-BH rejects $i$ exactly when $K \le \alpha k^* e_i$; when $k^* = 0$, an $e_i \ge K / \alpha$
+  would make $\{i\}$ self-consistent. Hence $R(t) = \max(k^*, 1)$ at
+  $t = K / (\alpha \max(k^*, 1))$, and $t R(t) = K / \alpha$. For any $t$ with
+  $t R(t) \ge K / \alpha$: if no e-value is at least $t$, then $t \ge K / \alpha$; otherwise the
+  e-values at least $t$ form a self-consistent set, of at most $k^*$ elements, so
+  $t \ge K / (\alpha k^*)$.
 \end{proof}
 
 \begin{lemma}
   \label{lem:fdp-ebh-eq}
+  \lean{ProbabilityTheory.fdp_eBH_eq, ProbabilityTheory.lintegral_fdp_eBH_eq}
+  \leanok
   \uses{lem:ebh-threshold}
   For $\alpha \notin \{0, \infty\}$, pointwise,
-  $\FDP = \frac{\alpha}{K} \sum_{k \in \Ncal} t_\alpha \indic\{e_k \ge t_\alpha\}$.
+  $\FDP = \frac{\alpha}{K} \sum_{k \in \Ncal} t_\alpha \indic\{e_k \ge t_\alpha\}$; hence for
+  measurable statistics $E_k$, $\FDR = \frac{\alpha}{K} \sum_{k \in \Ncal}
+  \E[t_\alpha \indic\{E_k \ge t_\alpha\}]$ (35).
 \end{lemma}
 
 \begin{proof}
+  \leanok
   The rejected true nulls are the $k \in \Ncal$ with $e_k \ge t_\alpha$, and
-  $1 / (R \vee 1) = 1 / R(t_\alpha) = \alpha t_\alpha / K$ by Lemma~\ref{lem:ebh-threshold}.
+  $1 / (R \vee 1) = 1 / \max(k^*, 1) = \alpha t_\alpha / K$ by Lemma~\ref{lem:ebh-threshold}.
+  The threshold is measurable, as the number of rejections of e-BH is.
 \end{proof}
 
 \begin{lemma}
   \label{lem:threshold-trunc}
-  \uses{lem:ebh-threshold, lem:trunc-le}
-  If $e_k \ge t_\alpha$, then $\alpha t_\alpha \le T_K(\alpha e_k)$.
+  \lean{ProbabilityTheory.div_card_eBH_le_eBHTruncation}
+  \leanok
+  \uses{lem:trunc-le}
+  For every level $\alpha$, if e-BH rejects $k$, then $K / k^* \le T_K(\alpha e_k)$. For
+  $\alpha \notin \{0, \infty\}$, $K / k^* = \alpha t_\alpha$.
 \end{lemma}
 
 \begin{proof}
-  $\alpha t_\alpha = K / R(t_\alpha) \in K / \Kcal$ and $\alpha t_\alpha \le \alpha e_k$.
+  \leanok
+  $K / k^* \in K / \Kcal$, and $K / k^* \le \alpha e_k$ since $K \le \alpha k^* e_k$.
+\end{proof}
+
+\section{The false discovery rate of e-BH under arbitrary dependence}
+
+\begin{lemma}
+  \label{lem:fdr-trunc}
+  \lean{ProbabilityTheory.fdp_eBH_le_sum_eBHTruncation,
+    ProbabilityTheory.lintegral_fdp_eBH_le_sum_lintegral_eBHTruncation}
+  \leanok
+  \uses{lem:threshold-trunc}
+  For every level $\alpha$, pointwise, $\FDP \le \frac{1}{K} \sum_{k \in \Ncal}
+  T_K(\alpha e_k)$; hence for statistics $E_k$ with any dependence, measurable for $k \in \Ncal$,
+  $\FDR \le \frac{1}{K} \sum_{k \in \Ncal} \E[T_K(\alpha E_k)]$ \cite[Theorem 3]{WR22}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:threshold-trunc}
+  Each rejected true null contributes $1 / k^* = \frac{1}{K} \cdot \frac{K}{k^*} \le
+  \frac{1}{K} T_K(\alpha e_k)$ by Lemma~\ref{lem:threshold-trunc}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:by-bound}
+  \lean{ProbabilityTheory.lintegral_fdp_eBH_inv_le_of_isPVar}
+  \leanok
+  \uses{lem:fdr-trunc, lem:trunc-pvar}
+  If the p-values of the true nulls are p-variables, with any dependence, the BH procedure at
+  every level $\alpha$ has false discovery rate at most $\ell_K K_0 \alpha / K$
+  \cite[Theorem 1.3]{BY01}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:fdr-trunc, lem:trunc-pvar}
+  Lemma~\ref{lem:fdr-trunc} with $E_k = 1 / p_k$, and Lemma~\ref{lem:trunc-pvar}.
 \end{proof}

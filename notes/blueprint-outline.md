@@ -54,26 +54,28 @@ parallel rounds of `formalize.sh`, which claim whole chapters and Lean files, ca
 | `sec:5-2-w` | weighted e-BH, §5.2 | `Wang2022False.section_5_2_weighted` | Proposition 2 (proved) |
 | `sec:5-2-a` | approximate e-values, §5.2 | `Wang2022False.section_5_2_approximate` | Proposition 2 (proved) |
 
-### Chapter `chap:arbitrary` (area: arbitrary dependence)
+### Chapter `chap:arbitrary` (area: arbitrary dependence; all proved, 2026-12-04)
 
 Lean files: `Proposition1.lean`, `Theorem3.lean`, `Theorem2.lean`, `Theorem1.lean`,
 `Proposition4.lean`, `Theorem5.lean`; prerequisites in `chap:prereq-threshold`
-(`ForLMLExplore/EValues/MultipleTesting/Truncation.lean`).
+(`ForLMLExplore/EValues/MultipleTesting/Truncation.lean`, `Threshold.lean`,
+`BenjaminiYekutieli.lean`, and `EClosure.lean` for `fdp_eq_one`).
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
 | `def:threshold` | `t_α`, (6) | `Wang2022False.eBHThreshold` | |
-| `prop:1` | Proposition 1 | `Wang2022False.proposition_1` | `lem:ebh-threshold` |
+| `prop:1` | Proposition 1 | `Wang2022False.proposition_1` | `lem:ebh-threshold` (proved) |
 | `def:T` | `T`, (7) | `ProbabilityTheory.eBHTruncation` | |
-| `thm:3` | Theorem 3 | `Wang2022False.theorem_3` | `lem:fdp-ebh-eq`, `lem:threshold-trunc` |
+| `thm:3` | Theorem 3 | `Wang2022False.theorem_3` | `lem:fdp-ebh-eq`, `lem:fdr-trunc` (proved) |
 | `thm:3-raw` | Theorem 3, `y_α ≤ α` | `Wang2022False.theorem_3_raw` | `T x ≤ x` (proved) |
-| `thm:2` | Theorem 2, boosting, arbitrary | `Wang2022False.theorem_2` | Theorem 3 |
-| `thm:1` | Theorem 1, arbitrary dependence (BY) | `Wang2022False.theorem_1` | Theorem 3 with `E' = p⁻¹`, `lem:trunc-layer`, `lem:trunc-tail-pvar`, `lem:harmonic-sum` |
+| `thm:2` | Theorem 2, boosting, arbitrary | `Wang2022False.theorem_2` | `lem:fdr-trunc` (proved) |
+| `thm:1` | Theorem 1, arbitrary dependence (BY) | `Wang2022False.theorem_1` | `lem:by-bound`: `lem:fdr-trunc` with `E' = p⁻¹`, `lem:trunc-pvar` (proved) |
 | `thm:1-prds` | Theorem 1, PRDS | `Wang2022False.theorem_1_prds` | LMLExplore `IsPRDS.lintegral_fdp_eBH_inv_le` (proved) |
 | `def:decreasing-transform` | §6.5 | `Wang2022False.IsDecreasingTransform`, `transformInv` | |
-| `prop:4` | Proposition 4, arbitrary | `Wang2022False.proposition_4` | Theorem 3 at level `1/c`, `lem:trunc-layer`, `lem:trunc-tail-pvar` |
+| `prop:4` | Proposition 4, arbitrary | `Wang2022False.proposition_4` | `lem:fdr-trunc` at level `1`, `lem:trunc-layer` (proved) |
 | `def:increasing-transform` | §6.4 | `Wang2022False.IsIncreasingTransform` | |
-| `thm:5` | Theorem 5 | `Wang2022False.theorem_5` | `lem:fdp-ebh-eq` for `𝒢(φ)`; counterexample on a finite space |
+| `lem:thm5-config` | proof of Theorem 5 | `Wang2022False.div_mul_le_of_forall_lintegral_fdp_le` | cyclic windows of `Fin K` on `Fin (K + 1)` (proved) |
+| `thm:5` | Theorem 5 | `Wang2022False.theorem_5` | `lem:thm5-config` with `m = max (e i) (K / r)` (proved) |
 
 ### Chapter `chap:prds` (area: PRDS for e-values)
 
@@ -136,12 +138,15 @@ e-values) and `chap:prereq-bh` (BH under independence):
   `lem:trunc-mem` `T x ∈ K / 𝒦 ∪ {0}` and `T x = y` for `y ∈ K / 𝒦`, `y ≤ x < next`;
   `lem:trunc-layer` `T x = 𝟙{x ≥ 1} + ∑_{j < K} K / (j (j + 1)) 𝟙{x ≥ K / j}`, so
   `𝔼[T X] = P (X ≥ 1) + ∑_{j < K} K / (j (j + 1)) P (X ≥ K / j)`;
-  `lem:trunc-tail-pvar` for a p-variable `p`, `P (α / p ≥ x) ≤ α / x`; `lem:harmonic-sum`
-  `α + ∑_{j < K} α / (j + 1) = α ℓ_K`.
+  `lem:trunc-tail-pvar` for a p-variable `p`, `P (α / p ≥ x) ≤ α / x`; `lem:trunc-pvar`
+  `𝔼[T (α / p)] ≤ α + ∑_{j < K} α / (j + 1) = α ℓ_K` (it replaces `lem:harmonic-sum`, which the
+  Lean proof keeps private).
 - `lem:ebh-threshold` e-BH rejects `i` iff `e i ≥ K / (α max(k*, 1))`, the threshold `t_α`, and
   `t_α * R (t_α) = K / α` (general form of Proposition 1, any `α ∉ {0, ∞}`).
 - `lem:fdp-ebh-eq` pointwise, `fdp N (eBH e α) = α / K * ∑_{k ∈ N} t_α 𝟙{e k ≥ t_α}`;
-  `lem:threshold-trunc` `α t_α ≤ T (α e k)` when `e k ≥ t_α`.
+  `lem:threshold-trunc` `K / k* ≤ T (α e k)` when e-BH rejects `k`, for every level (`= α t_α`);
+  `lem:fdr-trunc` `FDR ≤ (∑_{k ∈ N} 𝔼[T (α E k)]) / K` for every level; `lem:by-bound` the bound
+  of Benjamini and Yekutieli for every level. All proved (2026-12-04).
 - `def:upper-prds` `ProbabilityTheory.IsUpperPRDS`; `lem:upper-prds-strict` the condition for
   strict upper tails and for general upper sets of `ℝ≥0∞`, by monotone limits, for every measure;
   `lem:upper-prds-comp` PRDS is preserved by coordinatewise nondecreasing transforms;

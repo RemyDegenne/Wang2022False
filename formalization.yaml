@@ -61,8 +61,10 @@ status:
     (iii), and y_α ≤ α and z_α ≤ α for raw e-values (Theorems 3 and 4). Not formalized: Example 1,
     Example 7 (a heuristic approximation), (13) (cited from the literature), Remark 4, the
     numerical boosting factors of Examples 2, 3, 5 and 6, and the Gaussian example of Fact 1.
-    Three errors of the paper are in notes/paper-errata.md (E1–E3).
-  sorry_count: 18
+    Three errors of the paper are in notes/paper-errata.md (E1–E3). Phase 2, round of 2026-12-04:
+    the arbitrary-dependence area is proved (Proposition 1, Theorems 1–3, Proposition 4, Theorem
+    5), on the truncation, threshold and Benjamini–Yekutieli lemmas of ForLMLExplore.
+  sorry_count: 12
   sorry_in_definitions: 0
 
 automation:
@@ -99,7 +101,7 @@ alignment:
     - source: "thm:1 — Theorem 1, arbitrary dependence"
       lean: "Wang2022False.theorem_1"
       module: "Wang2022False.WR2022.Theorem1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: >-
         The BY bound ℓ_K K₀ α / K ≤ ℓ_K α of BH for arbitrarily dependent p-variables, BH being e-BH applied to the inverses of the p-values.
@@ -135,12 +137,12 @@ alignment:
     - source: "prop:1 — Proposition 1"
       lean: "Wang2022False.proposition_1"
       module: "Wang2022False.WR2022.Proposition1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:2 — Theorem 2, arbitrary dependence"
       lean: "Wang2022False.theorem_2"
       module: "Wang2022False.WR2022.Theorem2"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
         The arbitrary-dependence case, for boosting transforms φ k that need not be increasing; covers (9) and (11).
@@ -210,7 +212,7 @@ alignment:
     - source: "thm:3 — Theorem 3"
       lean: "Wang2022False.theorem_3"
       module: "Wang2022False.WR2022.Theorem3"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
         The formula and the bound, with K₀ y_α written (∑_{k ∈ N} E[T(α E'_k)]); the claim y_α ≤ α is theorem_3_raw.
@@ -286,14 +288,14 @@ alignment:
     - source: "thm:5 — Theorem 5"
       lean: "Wang2022False.theorem_5"
       module: "Wang2022False.WR2022.Theorem5"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: >-
         All configurations of e-values: every probability space Ω' : Type, set of true nulls and measurable e-values of the true nulls.
     - source: "prop:4 — Proposition 4, arbitrary dependence"
       lean: "Wang2022False.proposition_4"
       module: "Wang2022False.WR2022.Proposition4"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
     - source: "prop:4-prds — Proposition 4, PRDS"
       lean: "Wang2022False.proposition_4_prds"

@@ -10,13 +10,13 @@ Paper: RemyDegenne/Wang2022False · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb
 | R2 | The threshold form of e-BH and the number of rejections | exists | `ProbabilityTheory.mem_eBH_iff_le_mul_card` | – | |
 | R3 | PRDS of p-values, the lemma of Blanchard and Roquain and BH under PRDS | exists | `ProbabilityTheory.IsPRDS.lintegral_fdp_eBH_inv_le` | – | |
 | R4 | p-variables and p-to-e calibrators | exists | `ProbabilityTheory.IsPToECalibrator` | – | |
-| R5 | The truncation `T` to the grid of e-BH, its layer-cake formula, the threshold `t_α` and the FDR of e-BH under arbitrary dependence with boosting | target | EValues 8.2 | todo | `ForLMLExplore/EValues/MultipleTesting/Truncation.lean` |
-| R6 | The BY bound: BH at level `α` has FDR at most `ℓ_K K₀ α / K` under arbitrary dependence, and e-BH applied to transformed p-values | target | EValues 8.2 | todo | `WR2022/Theorem1.lean`, `WR2022/Proposition4.lean` |
+| R5 | The truncation `T` to the grid of e-BH, its layer-cake formula, the threshold `t_α` and the FDR of e-BH under arbitrary dependence with boosting | target | EValues 8.2 | proved | `ForLMLExplore/EValues/MultipleTesting/Truncation.lean`, `ForLMLExplore/EValues/MultipleTesting/Threshold.lean` |
+| R6 | The BY bound: BH at level `α` has FDR at most `ℓ_K K₀ α / K` under arbitrary dependence, and e-BH applied to transformed p-values | target | EValues 8.2 | proved | `ForLMLExplore/EValues/MultipleTesting/BenjaminiYekutieli.lean`, `WR2022/Theorem1.lean`, `WR2022/Proposition4.lean` |
 | R7 | Post-selection e-BH | target | EValues 8.2 | proved | `WR2022/Section5.lean` |
 | R8 | PRDS of e-values: definition, invariance under monotone transforms, equivalence with PRDS of p-values, the lemma of Blanchard and Roquain for upper tails | staged | S1 | proved | `ForLMLExplore/EValues/MultipleTesting/UpperPRDS.lean`, `WR2022/Fact1.lean` |
 | R9 | The technical lemma for data-dependent thresholds under independence and arbitrary dependence | staged | S1 | proved | `WR2022/Lemma1.lean` |
 | R10 | The FDR of BH equals `K₀ α / K` when each null p-value is uniform and independent of the others | staged | S2 | todo | `WR2022/Theorem1Eq.lean` |
-| R11 | Optimality of e-BH among increasing transforms | staged | S3 | todo | `WR2022/Theorem5.lean` |
+| R11 | Optimality of e-BH among increasing transforms | staged | S3 | proved | `ForLMLExplore/EValues/MultipleTesting/EClosure.lean`, `WR2022/Theorem5.lean` |
 | R12 | Weighted and approximate e-BH | paper | | proved | `WR2022/Section5.lean` |
 | R13 | The best boosting factor of a continuous e-value under PRDS | paper | | todo | `WR2022/Proposition3.lean` |
 | R14 | The examples: boosting calibrated e-values and Gaussian likelihood ratios, sharpness of the FDR bound | paper | | todo | `WR2022/Example2.lean`, `WR2022/Example3.lean`, `WR2022/Example4.lean`, `WR2022/Example5.lean`, `WR2022/Example6.lean` |
@@ -30,9 +30,17 @@ Paper: RemyDegenne/Wang2022False · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb
   truncation `T` and the boosting bound `𝔼[FDP] ≤ K⁻¹ ∑_{k ∈ N} 𝔼[T (α E'_k)]` [WR22, Theorem 3].
   The port states them for any level `α ∉ {0, ∞}`, with `T` for any number `K` of hypotheses, in
   `LMLExplore/EValues/MultipleTesting/`, beside `EBH.lean`; the threshold `t_α` is
-  `K / (α * max #(eBH e α) 1)`, so it needs no separate definition there.
+  `K / (α * max #(eBH e α) 1)`, so it needs no separate definition there. Proved (2026-12-04):
+  `Threshold.lean` has the threshold form of e-BH and the FDR formula (35) for every level
+  `α ∉ {0, ∞}`, and `Truncation.lean` the API of `T`, its layer-cake formulas and the bound
+  `FDR ≤ (∑_{k ∈ N} 𝔼[T (α E k)]) / K` for every level.
 - R6: the BY bound follows from R5 with `E' k = 1 / p k`; the port names it as EValues 8.2 does,
-  through calibrated p-variables, and keeps `ℓ_K = ∑_{j ≤ K} 1 / j` as a sum.
+  through calibrated p-variables, and keeps `ℓ_K = ∑_{j ≤ K} 1 / j` as a sum. Proved
+  (2026-12-04): `BenjaminiYekutieli.lean` has `𝔼[T (α / p)] ≤ α ℓ_K` for a p-variable and the
+  bound for every level; Proposition 4 is the same argument for `ψ (p k)` at level `1`, with the
+  paper's `ψ⁻¹`, and stays in the paper.
+- R11: `EClosure.lean` holds `fdp_eq_one`, a nonempty rejection set of true nulls has false
+  discovery proportion `1`, which belongs beside LMLExplore's `fdp`.
 - R7: [WR22, §5.1] is cited by EValues 8.2; the proof is the self-consistency of the rejection set
   for all `K` hypotheses, so the port is a short lemma beside `lintegral_fdp_le_of_isSelfConsistent`.
 - R8: `ProbabilityTheory.IsUpperPRDS` mirrors LMLExplore's `IsPRDS` (cross-multiplied, measurable

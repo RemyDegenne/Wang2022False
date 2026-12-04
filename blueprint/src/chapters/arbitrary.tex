@@ -18,12 +18,14 @@ Chapter~\ref{chap:prereq-threshold}. We write $\ell_K = \sum_{j=1}^K 1/j$.
 \begin{proposition}[{\cite[Proposition 1]{WR22}}]
   \label{prop:1}
   \lean{Wang2022False.proposition_1}
+  \leanok
   \uses{def:threshold, lem:ebh-threshold}
   For $\alpha \in (0, 1)$, the base e-BH procedure rejects $H_k$ if and only if
   $e'_k \ge t_\alpha$, and $t_\alpha R(t_\alpha) = K / \alpha$.
 \end{proposition}
 
 \begin{proof}
+  \leanok
   \uses{lem:ebh-threshold}
   Lemma~\ref{lem:ebh-threshold}.
 \end{proof}
@@ -42,7 +44,8 @@ Chapter~\ref{chap:prereq-threshold}. We write $\ell_K = \sum_{j=1}^K 1/j$.
 \begin{theorem}[{\cite[Theorem 3]{WR22}}]
   \label{thm:3}
   \lean{Wang2022False.theorem_3}
-  \uses{def:threshold, def:T, lem:fdp-ebh-eq, lem:threshold-trunc}
+  \leanok
+  \uses{def:threshold, def:T, lem:fdp-ebh-eq, lem:fdr-trunc}
   For measurable $E'_1, \dots, E'_K \ge 0$ with any dependence and $\alpha \in (0, 1)$, the base
   e-BH procedure has false discovery rate
   $\frac{\alpha}{K} \sum_{k \in \Ncal} \E[t_\alpha \indic\{E'_k \ge t_\alpha\}] \le
@@ -50,10 +53,11 @@ Chapter~\ref{chap:prereq-threshold}. We write $\ell_K = \sum_{j=1}^K 1/j$.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:fdp-ebh-eq, lem:threshold-trunc}
-  The equality is Lemma~\ref{lem:fdp-ebh-eq} integrated (35); the inequality is
-  Lemma~\ref{lem:threshold-trunc}, the case $f = t_\alpha$ of Lemma~\ref{lem:1-iii}, for which
-  $X'_k = T(\alpha E'_k) / \alpha$.
+  \leanok
+  \uses{lem:fdp-ebh-eq, lem:fdr-trunc}
+  The equality is Lemma~\ref{lem:fdp-ebh-eq} (35); the inequality is Lemma~\ref{lem:fdr-trunc},
+  which rests on Lemma~\ref{lem:threshold-trunc}, the case $f = t_\alpha$ of
+  Lemma~\ref{lem:1-iii}, for which $X'_k = T(\alpha E'_k) / \alpha$.
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 3]{WR22}}, raw e-values]
@@ -73,35 +77,38 @@ Chapter~\ref{chap:prereq-threshold}. We write $\ell_K = \sum_{j=1}^K 1/j$.
 \begin{theorem}[{\cite[Theorem 2]{WR22}}, arbitrary dependence]
   \label{thm:2}
   \lean{Wang2022False.theorem_2}
-  \uses{def:T, thm:3}
+  \leanok
+  \uses{def:T, lem:fdr-trunc}
   If the boosted e-values $\phi_k(E_k)$ of the true nulls satisfy
   $\E[T(\alpha \phi_k(E_k))] \le \alpha$, then e-BH at level $\alpha \in (0, 1)$ applied to them
   has false discovery rate at most $K_0 \alpha / K$, whatever the dependence.
 \end{theorem}
 
 \begin{proof}
-  \uses{thm:3}
-  Theorem~\ref{thm:3} bounds the false discovery rate by
+  \leanok
+  \uses{lem:fdr-trunc}
+  Lemma~\ref{lem:fdr-trunc}, the bound of Theorem~\ref{thm:3} at every level, bounds the false
+  discovery rate by
   $K^{-1} \sum_{k \in \Ncal} \E[T(\alpha \phi_k(E_k))] \le K_0 \alpha / K$.
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 1]{WR22}}, arbitrary dependence]
   \label{thm:1}
   \lean{Wang2022False.theorem_1}
-  \uses{thm:3, lem:trunc-layer, lem:trunc-tail-pvar, lem:harmonic-sum}
+  \leanok
+  \uses{lem:by-bound}
   If the p-values of the true nulls are p-variables, with any dependence, the BH procedure at
   level $\alpha \in (0, 1)$ has false discovery rate at most
   $\ell_K K_0 \alpha / K \le \ell_K \alpha$ \cite[Theorem 1.3]{BY01}.
 \end{theorem}
 
 \begin{proof}
-  \uses{thm:3, lem:trunc-layer, lem:trunc-tail-pvar, lem:harmonic-sum}
+  \leanok
+  \uses{lem:by-bound}
   This is Proposition~\ref{prop:4} for $\psi(p) = \alpha / p$, for which $y_\psi = \alpha \ell_K$.
-  Directly: by Theorem~\ref{thm:3} applied to $E'_k = 1/p_k$, the false discovery rate is at most
-  $K^{-1} \sum_{k \in \Ncal} \E[T(\alpha / p_k)]$. By Lemma~\ref{lem:trunc-layer},
-  $\E[T(\alpha / p_k)] = \Prob(\alpha / p_k \ge 1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)}
-  \Prob(\alpha / p_k \ge K/j)$, at most $\alpha + \sum_{j=1}^{K-1} \frac{\alpha}{j+1} = \alpha
-  \ell_K$ by Lemmas~\ref{lem:trunc-tail-pvar} and~\ref{lem:harmonic-sum}.
+  Directly: by Lemma~\ref{lem:by-bound}, which applies Theorem~\ref{thm:3} to $E'_k = 1/p_k$ and
+  bounds $\E[T(\alpha / p_k)] \le \alpha \ell_K$ (Lemma~\ref{lem:trunc-pvar}); and
+  $K_0 \le K$.
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 1]{WR22}}, PRDS]
@@ -133,17 +140,20 @@ Chapter~\ref{chap:prereq-threshold}. We write $\ell_K = \sum_{j=1}^K 1/j$.
 \begin{proposition}[{\cite[Proposition 4]{WR22}}, arbitrary dependence]
   \label{prop:4}
   \lean{Wang2022False.proposition_4}
-  \uses{def:decreasing-transform, thm:3, lem:trunc-layer}
+  \leanok
+  \uses{def:decreasing-transform, lem:fdr-trunc, lem:trunc-layer}
   For p-values in $[0, 1]$, those of the true nulls p-variables, and a decreasing transform
   $\psi$, $\Dcal(\psi)$ has false discovery rate at most $\frac{K_0}{K} y_\psi$, with
   $y_\psi = \psi^{-1}(1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \psi^{-1}(K/j)$ (27).
 \end{proposition}
 
 \begin{proof}
-  \uses{thm:3, lem:trunc-layer}
-  Theorem~\ref{thm:3} for the e-values $\psi(p_k)$, at level $1$ (after rescaling the e-values to
-  a level in $(0, 1)$), and Lemma~\ref{lem:trunc-layer} with
-  $\Prob(\psi(p_k) \ge t) \le \Prob(p_k \le \psi^{-1}(t)) \le \psi^{-1}(t)$.
+  \leanok
+  \uses{lem:fdr-trunc, lem:trunc-layer}
+  Lemma~\ref{lem:fdr-trunc}, the bound of Theorem~\ref{thm:3} at every level, for the e-values
+  $\psi(p_k)$ at level $1$, and Lemma~\ref{lem:trunc-layer} with
+  $\Prob(\psi(p_k) \ge t) \le \Prob(p_k \le \psi^{-1}(t)) \le \psi^{-1}(t)$. Of $\psi$, only its
+  continuity on $[0, 1]$ is used, for the measurability of $\psi(p_k)$.
 \end{proof}
 
 \begin{definition}[{\cite[\S 6.4]{WR22}}]
@@ -156,22 +166,47 @@ Chapter~\ref{chap:prereq-threshold}. We write $\ell_K = \sum_{j=1}^K 1/j$.
   it is e-BH at level $1$ applied to $\phi(e_1), \dots, \phi(e_K)$.
 \end{definition}
 
+\begin{lemma}[{\cite[proof of Theorem 5]{WR22}}]
+  \label{lem:thm5-config}
+  \lean{Wang2022False.div_mul_le_of_forall_lintegral_fdp_le, ProbabilityTheory.fdp_eq_one}
+  \leanok
+  If $\Gcal(\phi)$ has false discovery rate at most $\alpha$ for all configurations of e-values,
+  then $K / (r m) \le \alpha$ for all $1 \le r \le K$ and $K / r \le m < \infty$ with
+  $\phi(m) \ge K / r$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $q = K / (r m) \le 1$, $\sigma$ a bijection from the hypotheses to $\mathbb{Z} / K\mathbb{Z}$
+  and $W$ a set of $r$ elements of $\mathbb{Z} / K\mathbb{Z}$. On $\{0, \dots, K\}$, let the
+  outcome be $0$ with probability $1 - q$ and each $g + 1$, $g \in \mathbb{Z} / K\mathbb{Z}$, with
+  probability $q / K$. Let all hypotheses be true nulls, with $E_k = 0$ at $0$ and
+  $E_k = m \indic\{\sigma(k) - g \in W\}$ at $g + 1$. Each $g$ has exactly $r$ hypotheses $k$
+  with $\sigma(k) - g \in W$, and each $k$ exactly $r$ outcomes $g$, so $\E[E_k] = r m q / K = 1$. At $g + 1$, the $r$ hypotheses with e-value $m$ form a set
+  self-consistent at level $1$ for the e-values $\phi(E_k)$, since $K \le r \phi(m)$; so
+  $\Gcal(\phi)$ rejects at least them, all true nulls, and its false discovery proportion is $1$.
+  Hence its false discovery rate is at least $q$.
+\end{proof}
+
 \begin{theorem}[{\cite[Theorem 5]{WR22}}]
   \label{thm:5}
   \lean{Wang2022False.theorem_5}
-  \uses{def:increasing-transform, lem:fdp-ebh-eq}
+  \leanok
+  \uses{def:increasing-transform, lem:thm5-config}
   Let $\phi$ be an increasing transform and $\alpha \in (0, 1)$. If $\Gcal(\phi)$ has false
   discovery rate at most $\alpha$ for all configurations of e-values, then
   $\Gcal(\phi) \subseteq \Gcal(\alpha)$.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:fdp-ebh-eq}
-  If $\phi^{-1}(x) \ge x / \alpha$ for every $x \in K / \Kcal$, then $\Gcal(\phi) \subseteq
-  \Gcal(\alpha)$. Otherwise take $k_0$ with $m = \phi^{-1}(K/k_0) < K / (k_0 \alpha)$, and
-  $m' = \max(m, K/k_0)$. On a probability space carrying events $A_1, \dots, A_K$ of probability
-  $1/m'$ such that every outcome of their union $A$ lies in exactly $k_0$ of them, the e-values
-  $E_k = m' \indic_{A_k}$ of true nulls make $\Gcal(\phi)$ reject exactly the $k_0$ hypotheses of
-  the events that occur, on $A$, which has probability $K / (k_0 m') > \alpha$; so its false
-  discovery rate exceeds $\alpha$.
+  \leanok
+  \uses{lem:thm5-config}
+  It suffices that the rejection set $R$ of $\Gcal(\phi)$, of size $r$, is self-consistent for
+  $e$ at level $\alpha$, that is $\alpha r e_i \ge K$ for $i \in R$. Otherwise, for some $i \in R$,
+  $e_i < K / (\alpha r)$; let $m = \max(e_i, K / r)$, which is less than $K / (\alpha r)$ since
+  $\alpha < 1$. As $\Gcal(\phi)$ rejects $i$, $\phi(m) \ge \phi(e_i) \ge K / r$, and
+  Lemma~\ref{lem:thm5-config} gives $K / (r m) \le \alpha$, that is $m \ge K / (\alpha r)$: a
+  contradiction. Only the monotonicity of $\phi$ is used. The paper reaches the same configuration
+  through $m = \phi^{-1}(K / k_0)$ for a $k_0$ with $\phi^{-1}(K / k_0) < K / (\alpha k_0)$, and
+  leaves the construction of the events $A_k$ implicit.
 \end{proof}
