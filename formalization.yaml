@@ -62,7 +62,7 @@ status:
     Example 7 (a heuristic approximation), (13) (cited from the literature), Remark 4, the
     numerical boosting factors of Examples 2, 3, 5 and 6, and the Gaussian example of Fact 1.
     Three errors of the paper are in notes/paper-errata.md (E1–E3).
-  sorry_count: 21
+  sorry_count: 18
   sorry_in_definitions: 0
 
 automation:
@@ -121,10 +121,10 @@ alignment:
     - source: "fact:1-cal — Fact 1, calibration"
       lean: "Wang2022False.fact_1_calibrator"
       module: "Wang2022False.WR2022.Fact1"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: >-
-        LMLExplore's calibrators (antitone, ∫ ≤ 1) include the paper's (∫ = 1).
+        LMLExplore's calibrators (antitone, ∫ ≤ 1) include the paper's (∫ = 1). The proof uses neither the measurability of the p-values nor the probability measure: ProbabilityTheory.IsPRDS.isUpperPRDS_comp_antitone holds for nonincreasing transforms and every measure.
     - source: "fact:1-inv — Fact 1, inversion"
       lean: "Wang2022False.fact_1_inv"
       module: "Wang2022False.WR2022.Fact1"
@@ -189,15 +189,17 @@ alignment:
     - source: "lem:1-i — Lemma 1 (i)"
       lean: "Wang2022False.lemma_1_i"
       module: "Wang2022False.WR2022.Lemma1"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
-        The conditional bound in integral form over the events of the σ-algebra of the other coordinates.
+        The conditional bound in integral form over the events of the σ-algebra of the other coordinates. The proof uses neither the measurability of f nor the probability measure.
     - source: "lem:1-ii — Lemma 1 (ii)"
       lean: "Wang2022False.lemma_1_ii"
       module: "Wang2022False.WR2022.Lemma1"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
+      note: >-
+        Every measure. The first inequality is ProbabilityTheory.IsUpperPRDS.lintegral_indicator_le_iSup_mul (ForLMLExplore), for any nondecreasing g in place of the rounding X'_k.
     - source: "lem:1-iii — Lemma 1 (iii)"
       lean: "Wang2022False.lemma_1_iii"
       module: "Wang2022False.WR2022.Lemma1"

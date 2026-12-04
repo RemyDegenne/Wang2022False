@@ -37,3 +37,11 @@ Wang2022False.example_5
 Wang2022False.example_6
 ProbabilityTheory.eBHTruncation
 ProbabilityTheory.IsUpperPRDS
+ProbabilityTheory.IsUpperPRDS.measure_inter_mul_le
+ProbabilityTheory.IsUpperPRDS.comp_monotone
+ProbabilityTheory.IsUpperPRDS.isPRDS_inv
+ProbabilityTheory.IsPRDS.isUpperPRDS_inv
+ProbabilityTheory.isUpperPRDS_inv_iff
+ProbabilityTheory.IsPRDS.isUpperPRDS_comp_antitone
+ProbabilityTheory.isUpperPRDS_of_monotone
+ProbabilityTheory.IsUpperPRDS.lintegral_indicator_le_iSup_mul

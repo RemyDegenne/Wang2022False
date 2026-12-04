@@ -17,59 +17,111 @@ the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
 
 \begin{lemma}
   \label{lem:upper-prds-strict}
+  \lean{ProbabilityTheory.IsUpperPRDS.measure_inter_mul_le}
+  \leanok
   \uses{def:upper-prds}
-  For a finite measure, the condition of Definition~\ref{def:upper-prds} holds for the events
-  $\{E_i \in U\} \subseteq \{E_i \in U'\}$ of any upper sets $U \subseteq U'$ of $[0, \infty]$, not
-  only the closed upper tails.
+  For every measure, the condition of Definition~\ref{def:upper-prds} holds for the events
+  $\{E_i \in U\}$ and $\{E_i \in U'\}$ of any upper sets $U \subseteq U'$ of $[0, \infty]$, not
+  only for the closed upper tails: $\Prob(\mathbf{E} \in D, E_i \in U) \Prob(E_i \in U') \le
+  \Prob(\mathbf{E} \in D, E_i \in U') \Prob(E_i \in U)$.
 \end{lemma}
 
 \begin{proof}
-  An upper set of $[0, \infty]$ is $[a, \infty]$, $(a, \infty]$ or empty, and $(a, \infty]$ is the
-  increasing union of the $[a_n, \infty]$ for $a_n \downarrow a$; pass to the limit by continuity
-  from below.
+  \leanok
+  An upper set $U$ of $[0, \infty]$ is $[\inf U, \infty]$ when it contains its infimum, and
+  otherwise the increasing union of the $[u_n, \infty]$ for a sequence $u_n \in U$ decreasing to
+  $\inf U$. By continuity from below, $\Prob(A, E_i \in U) \le \sup_{t \in U} \Prob(A, E_i \ge t)$
+  for every event $A$. Bound both factors of the left side in this way. For $t \in U$ and
+  $s \in U'$, if $s \le t$, then $\Prob(\mathbf{E} \in D, E_i \ge t) \Prob(E_i \ge s) \le
+  \Prob(\mathbf{E} \in D, E_i \ge s) \Prob(E_i \ge t)$ by PRDS, and $[s, \infty] \subseteq U'$,
+  $[t, \infty] \subseteq U$; if $t < s$, then $\Prob(E_i \ge s) \le \Prob(E_i \ge t)$, and
+  $[t, \infty] \subseteq U \subseteq U'$. In both cases the product is at most
+  $\Prob(\mathbf{E} \in D, E_i \in U') \Prob(E_i \in U)$.
 \end{proof}
 
 \begin{lemma}
   \label{lem:upper-prds-comp}
+  \lean{ProbabilityTheory.IsUpperPRDS.comp_monotone}
+  \leanok
   \uses{lem:upper-prds-strict}
   If $\mathbf{E}$ is PRDS on $\Ncal$ and each $\phi_k$ is nondecreasing, then
-  $(\phi_k(E_k))_k$ is PRDS on $\Ncal$.
+  $(\phi_k(E_k))_k$ is PRDS on $\Ncal$, for every measure.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   The preimage of a measurable lower set under $(\phi_k)_k$ is a measurable lower set, and
-  $\{\phi_i(E_i) \ge t\}$ is the event of an upper set of $[0, \infty]$:
-  Lemma~\ref{lem:upper-prds-strict}.
+  $\{\phi_i(E_i) \ge t\} = \{E_i \in \phi_i^{-1}([t, \infty])\}$ is the event of an upper set of
+  $[0, \infty]$, decreasing in $t$: Lemma~\ref{lem:upper-prds-strict}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:upper-prds-inv}
+  \lean{ProbabilityTheory.IsUpperPRDS.isPRDS_inv, ProbabilityTheory.IsPRDS.isUpperPRDS_inv, ProbabilityTheory.isUpperPRDS_inv_iff}
+  \leanok
+  \uses{def:upper-prds}
+  For every measure, the e-values $\mathbf{E}$ are PRDS on $\Ncal$ if and only if the p-values
+  $(1 / E_k)_k$ are PRDS on $\Ncal$ (LMLExplore's \texttt{ProbabilityTheory.IsPRDS}).
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The map $x \mapsto x^{-1}$ is an order anti-isomorphism of $[0, \infty]$: the vectors whose
+  inverses lie in an upper (lower) set form a lower (upper) set, and $\{1/E_k \le s\} =
+  \{E_k \ge 1/s\}$, so the condition at $s \le t$ for one family is the condition at
+  $1/t \le 1/s$ for the other.
 \end{proof}
 
 \begin{lemma}
   \label{lem:upper-prds-of-prds-antitone}
-  \uses{def:upper-prds}
-  If the p-values $\mathbf{p}$ are PRDS on $\Ncal$ and each $f_k$ is nonincreasing and measurable,
-  the e-values $(f_k(p_k))_k$ are PRDS on $\Ncal$.
+  \lean{ProbabilityTheory.IsPRDS.isUpperPRDS_comp_antitone}
+  \leanok
+  \uses{lem:upper-prds-inv, lem:upper-prds-comp}
+  If the p-values $\mathbf{p}$ are PRDS on $\Ncal$ and each $f_k$ is nonincreasing, the e-values
+  $(f_k(p_k))_k$ are PRDS on $\Ncal$, for every measure.
 \end{lemma}
 
 \begin{proof}
-  As for Lemma~\ref{lem:upper-prds-comp}, with lower and upper sets exchanged: the events
-  $\{f_i(p_i) \ge t\}$ are events of lower sets of $p_i$, $\{p_i \le s\}$ or $\{p_i < s\}$, and the
-  latter are limits of the former.
+  \leanok
+  The e-values $(1/p_k)_k$ are PRDS (Lemma~\ref{lem:upper-prds-inv}), and $f_k(p_k) =
+  \phi_k(1/p_k)$ for the nondecreasing $\phi_k(x) = f_k(1/x)$: Lemma~\ref{lem:upper-prds-comp}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:upper-prds-of-monotone}
+  \lean{ProbabilityTheory.isUpperPRDS_of_monotone}
+  \leanok
+  \uses{lem:upper-prds-inv}
+  E-values $E_j = g_j(X)$ that are nondecreasing functions of one statistic $X$ with values in a
+  linear order are PRDS on every set $\Ncal$ of hypotheses whose e-values are measurable, for
+  every measure.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The p-values $1/g_j(X)$ are nondecreasing functions of $X$ for the reversed order, so they are
+  PRDS (LMLExplore's \texttt{ProbabilityTheory.isPRDS\_of\_monotone}): Lemma~\ref{lem:upper-prds-inv}.
 \end{proof}
 
 \begin{lemma}
   \label{lem:br-upper}
+  \lean{ProbabilityTheory.IsUpperPRDS.lintegral_indicator_le_iSup_mul}
+  \leanok
   \uses{def:upper-prds, lem:upper-prds-strict}
-  If $\mathbf{X}$ is PRDS on $X_k$, $f$ is nonincreasing and measurable and
-  $c = \sup_{x \ge 0} x \Prob(X'_k \ge x)$, then
-  $\E[f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\}] \le c$.
+  If $\mathbf{X}$ is PRDS on $X_k$, $f$ is nonincreasing and measurable, $g : [0, \infty] \to
+  [0, \infty]$ is nondecreasing and $c = \sup_{x \ge 0} x \Prob(g(X_k) \ge x)$, then
+  $\E[f(\mathbf{X}) \indic\{g(X_k) \ge f(\mathbf{X})\}] \le c$, for every measure.
 \end{lemma}
 
 \begin{proof}
-  For $0 < c < \infty$, $U = c / X'_k$ is a p-variable, and for $V = c / f(\mathbf{X})$ the
-  probability $\Prob(V \le t \mid U \le s)$ is nondecreasing in $s$, by
-  Lemma~\ref{lem:upper-prds-strict} for the lower set $\{f \ge c/t\}$ and the upper tails of
-  $X'_k$, a nondecreasing function of $X_k$. LMLExplore's two-variable lemma of Blanchard and
-  Roquain, \texttt{ProbabilityTheory.IsPVar.lintegral\_indicator\_le\_inv\_le\_one}, gives
-  $\E[\indic\{U \le V\} / V] \le 1$, and $\indic\{U \le V\} / V = \indic\{X'_k \ge f(\mathbf{X})\}
-  f(\mathbf{X}) / c$, while $X'_k \ge f(\mathbf{X})$ exactly when $X_k \ge f(\mathbf{X})$. For
-  $c = 0$, $X'_k = 0$ almost surely and the integrand vanishes; $c = \infty$ is trivial.
+  \leanok
+  It suffices to prove the bound $c'$ for every finite $c' > c$. Then $U = c' / g(X_k)$ is a
+  p-variable: $\Prob(U \le s) = \Prob(g(X_k) \ge c'/s) \le c / (c'/s) \le s$. For
+  $V = c' / f(\mathbf{X})$, the probability $\Prob(V \le t \mid U \le s)$ is nondecreasing in $s$,
+  by Lemma~\ref{lem:upper-prds-strict} for the lower set $\{x : f(x) \ge c'/t\}$ and the upper sets
+  $\{y : g(y) \ge c'/s\} \subseteq \{y : g(y) \ge c'/s'\}$ for $s \le s'$. LMLExplore's
+  two-variable lemma of Blanchard and Roquain,
+  \texttt{ProbabilityTheory.IsPVar.lintegral\_indicator\_le\_inv\_le\_one}, gives
+  $\E[\indic\{U \le V\} / V] \le 1$, and $\indic\{U \le V\} / V = \indic\{g(X_k) \ge
+  f(\mathbf{X})\} f(\mathbf{X}) / c'$.
 \end{proof}

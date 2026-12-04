@@ -22,36 +22,38 @@ $X'_k = \sup\{x \in I_f \cup \{0\} : x \le X_k\}$, so that $X'_k \le X_k$.
 \begin{proposition}[{\cite[Fact 1]{WR22}}, calibration]
   \label{fact:1-cal}
   \lean{Wang2022False.fact_1_calibrator}
+  \leanok
   \uses{def:prds-e, lem:upper-prds-of-prds-antitone}
   If the p-values are PRDS on $\Ncal$ and each $f_k$ is a calibrator, the e-values $f_k(P_k)$ are
   PRDS on $\Ncal$.
 \end{proposition}
 
 \begin{proof}
+  \leanok
   \uses{lem:upper-prds-of-prds-antitone}
-  Calibrators are nonincreasing and measurable: Lemma~\ref{lem:upper-prds-of-prds-antitone}.
+  Calibrators are nonincreasing: Lemma~\ref{lem:upper-prds-of-prds-antitone}, which holds for
+  every measure and needs no measurability of the p-values.
 \end{proof}
 
 \begin{proposition}[{\cite[Fact 1]{WR22}}, inversion]
   \label{fact:1-inv}
   \lean{Wang2022False.fact_1_inv}
   \leanok
-  \uses{def:prds-e}
+  \uses{def:prds-e, lem:upper-prds-inv}
   If the e-values are PRDS on $\Ncal$, the p-values $1 / E_k$ are PRDS on $\Ncal$. This holds for
   every measure.
 \end{proposition}
 
 \begin{proof}
   \leanok
-  The map $x \mapsto x^{-1}$ is an order anti-isomorphism of $[0, \infty]$: the vectors whose
-  inverses lie in an increasing set $A$ form a decreasing set, and $\{1/E_k \le s\} =
-  \{E_k \ge 1/s\}$, so the condition for $1/\mathbf{E}$ at $s \le t$ is the condition for
-  $\mathbf{E}$ at $1/t \le 1/s$.
+  \uses{lem:upper-prds-inv}
+  Lemma~\ref{lem:upper-prds-inv}.
 \end{proof}
 
 \begin{lemma}[{\cite[Lemma 1 (i)]{WR22}}]
   \label{lem:1-i}
   \lean{Wang2022False.lemma_1_i}
+  \leanok
   If $X_k$ is independent of $\mathbf{X}^{-k} = (X_j)_{j \ne k}$, then
   $\E[f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\} \mid \mathbf{X}^{-k}] \le \E[X'_k] \le
   \E[X_k]$. In Lean, the conditional bound is stated in integral form over the events of
@@ -59,13 +61,17 @@ $X'_k = \sup\{x \in I_f \cup \{0\} : x \le X_k\}$, so that $X'_k \le X_k$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   On $\{X_k \ge f(\mathbf{X})\}$, $f(\mathbf{X}) \in I_f$ is at most $X_k$, so at most $X'_k$; and
-  $X'_k$, a nondecreasing function of $X_k$, is independent of $\mathbf{X}^{-k}$.
+  $X'_k$, a nondecreasing function of $X_k$, is independent of $\mathbf{X}^{-k}$, so
+  $\E[\indic_B X'_k] = \Prob(B) \E[X'_k]$ for every $B \in \sigma(\mathbf{X}^{-k})$. The
+  measurability of $f$ is not needed.
 \end{proof}
 
 \begin{lemma}[{\cite[Lemma 1 (ii)]{WR22}}]
   \label{lem:1-ii}
   \lean{Wang2022False.lemma_1_ii}
+  \leanok
   \uses{def:prds-e, lem:br-upper}
   If $f$ is nonincreasing and $\mathbf{X}$ is PRDS on $X_k$, then
   $\E[f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\}] \le \sup_{x \ge 0} x \Prob(X'_k \ge x) \le
@@ -73,8 +79,12 @@ $X'_k = \sup\{x \in I_f \cup \{0\} : x \le X_k\}$, so that $X'_k \le X_k$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   \uses{lem:br-upper}
-  The first inequality is Lemma~\ref{lem:br-upper}, the second Markov's inequality.
+  The rounding $g(x) = \sup\{y \in I_f \cup \{0\} : y \le x\}$ is nondecreasing, and
+  $X_k \ge f(\mathbf{X})$ exactly when $X'_k = g(X_k) \ge f(\mathbf{X})$, since $f(\mathbf{X}) \in
+  I_f$ and $X'_k \le X_k$. The first inequality is Lemma~\ref{lem:br-upper} for this $g$, the
+  second is Markov's inequality, as $X'_k \le X_k$.
 \end{proof}
 
 \begin{lemma}[{\cite[Lemma 1 (iii)]{WR22}}]

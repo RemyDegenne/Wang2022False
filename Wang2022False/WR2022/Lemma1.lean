@@ -40,9 +40,32 @@ namespace Wang2022False
 
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
 
+/-- The rounding `x ↦ sup {y ∈ I_f ∪ {0} | y ≤ x}` down to the range of `f` is nondecreasing. -/
+private lemma monotone_sSup_range (f : (ι → ℝ≥0∞) → ℝ≥0) :
+    Monotone fun x : ℝ≥0∞ ↦ sSup {y | y ∈ insert 0 (Set.range fun z ↦ (f z : ℝ≥0∞)) ∧ y ≤ x} :=
+  fun _ _ hxx' ↦ sSup_le_sSup fun _ hy ↦ ⟨hy.1, hy.2.trans hxx'⟩
+
+/-- Pointwise, `f X * 𝟙{X k ≥ f X} ≤ X'_k`: on `{X k ≥ f X}`, `f X` is a point of the range of
+`f` below `X k`. -/
+private lemma indicator_le_sSup_range (X : ι → Ω → ℝ≥0∞) (k : ι) (f : (ι → ℝ≥0∞) → ℝ≥0)
+    (ω : Ω) :
+    {ω | (f (X · ω) : ℝ≥0∞) ≤ X k ω}.indicator (fun ω ↦ (f (X · ω) : ℝ≥0∞)) ω ≤
+      sSup {x | x ∈ insert 0 (Set.range fun y ↦ (f y : ℝ≥0∞)) ∧ x ≤ X k ω} := by
+  by_cases h : (f (X · ω) : ℝ≥0∞) ≤ X k ω
+  · rw [Set.indicator_of_mem h]
+    exact le_sSup ⟨Set.mem_insert_of_mem _ ⟨_, rfl⟩, h⟩
+  · rw [Set.indicator_of_notMem (show ω ∉ {ω | (f (X · ω) : ℝ≥0∞) ≤ X k ω} from h)]
+    exact zero_le
+
+-- The statement is frozen by its comparator challenge, with its unused hypotheses.
+set_option linter.unusedVariables false in
+set_option linter.unusedSectionVars false in
 /-- **[WR22, Lemma 1 (i)]**: if `X k` is independent of the other coordinates, then conditionally on
 them `𝔼[f X * 𝟙{X k ≥ f X}] ≤ 𝔼[X'_k] ≤ 𝔼[X k]`, the conditional bound in integral form over the
-events `B` of the σ-algebra that the other coordinates generate. -/
+events `B` of the σ-algebra that the other coordinates generate. The proof uses neither the
+measurability of `f` nor that `P` is a probability measure: pointwise
+`f X * 𝟙{X k ≥ f X} ≤ X'_k`, a function of `X k`, independent of `𝟙_B`. -/
+@[nolint unusedArguments]
 theorem lemma_1_i {X : ι → Ω → ℝ≥0∞} (hX : ∀ j, Measurable (X j)) (k : ι)
     {f : (ι → ℝ≥0∞) → ℝ≥0} (hf : Measurable f)
     (hind : IndepFun (X k) (fun ω (j : {j // j ≠ k}) ↦ X j ω) P) {B : Set Ω}
@@ -51,10 +74,37 @@ theorem lemma_1_i {X : ι → Ω → ℝ≥0∞} (hX : ∀ j, Measurable (X j)) 
         P B * ∫⁻ ω, sSup {x | x ∈ insert 0 (Set.range fun y ↦ (f y : ℝ≥0∞)) ∧ x ≤ X k ω} ∂P ∧
       ∫⁻ ω, sSup {x | x ∈ insert 0 (Set.range fun y ↦ (f y : ℝ≥0∞)) ∧ x ≤ X k ω} ∂P ≤
         ∫⁻ ω, X k ω ∂P := by
-  sorry
+  obtain ⟨B', hB', rfl⟩ := MeasurableSpace.measurableSet_comap.1 hB
+  have hXk : Measurable fun ω (j : {j // j ≠ k}) ↦ X j ω := measurable_pi_iff.2 fun j ↦ hX j
+  refine ⟨?_, lintegral_mono fun _ ↦ sSup_le fun _ hx ↦ hx.2⟩
+  calc ∫⁻ ω in (fun ω (j : {j // j ≠ k}) ↦ X j ω) ⁻¹' B',
+        {ω | (f (X · ω) : ℝ≥0∞) ≤ X k ω}.indicator (fun ω ↦ (f (X · ω) : ℝ≥0∞)) ω ∂P
+      ≤ ∫⁻ ω in (fun ω (j : {j // j ≠ k}) ↦ X j ω) ⁻¹' B',
+          sSup {y | y ∈ insert 0 (Set.range fun z ↦ (f z : ℝ≥0∞)) ∧ y ≤ X k ω} ∂P :=
+        lintegral_mono fun ω ↦ indicator_le_sSup_range X k f ω
+    _ = ∫⁻ ω, B'.indicator 1 (fun (j : {j // j ≠ k}) ↦ X j ω) *
+          sSup {y | y ∈ insert 0 (Set.range fun z ↦ (f z : ℝ≥0∞)) ∧ y ≤ X k ω} ∂P := by
+        rw [← lintegral_indicator (hXk hB')]
+        refine lintegral_congr fun ω ↦ ?_
+        by_cases hω : (fun (j : {j // j ≠ k}) ↦ X j ω) ∈ B' <;> simp [Set.indicator, hω]
+    _ = _ := by
+        rw [lintegral_mul_eq_lintegral_mul_lintegral_of_indepFun''
+          (f := fun ω ↦ B'.indicator 1 (fun (j : {j // j ≠ k}) ↦ X j ω))
+          (g := fun ω ↦ sSup {y | y ∈ insert 0 (Set.range fun z ↦ (f z : ℝ≥0∞)) ∧ y ≤ X k ω})
+          ((measurable_one.indicator hB').comp hXk).aemeasurable
+          ((monotone_sSup_range f).measurable.comp (hX k)).aemeasurable
+          (hind.symm.comp (measurable_one.indicator hB') (monotone_sSup_range f).measurable),
+          ← lintegral_indicator_one (hXk hB')]
+        rfl
 
+-- The statement is frozen by its comparator challenge, with its unused hypotheses.
+set_option linter.unusedSectionVars false in
 /-- **[WR22, Lemma 1 (ii)]**: if `f` is nonincreasing and `X` is PRDS on `X k`, then
-`𝔼[f X * 𝟙{X k ≥ f X}] ≤ sup_x x * P (X'_k ≥ x) ≤ 𝔼[X k]`. -/
+`𝔼[f X * 𝟙{X k ≥ f X}] ≤ sup_x x * P (X'_k ≥ x) ≤ 𝔼[X k]`. It holds for every measure `P`: the
+first inequality is the lemma of Blanchard and Roquain for upper tails,
+`ProbabilityTheory.IsUpperPRDS.lintegral_indicator_le_iSup_mul`, for the rounding `X'_k` of `X k`
+down to the range of `f`, and the second is Markov's inequality. -/
+@[nolint unusedArguments]
 theorem lemma_1_ii {X : ι → Ω → ℝ≥0∞} (hX : ∀ j, Measurable (X j)) (k : ι)
     {f : (ι → ℝ≥0∞) → ℝ≥0} (hf : Measurable f) (hf_anti : Antitone f)
     (hprds : IsUpperPRDS X P {k}) :
@@ -64,7 +114,23 @@ theorem lemma_1_ii {X : ι → Ω → ℝ≥0∞} (hX : ∀ j, Measurable (X j))
       ⨆ x : ℝ≥0∞, x *
           P {ω | x ≤ sSup {y | y ∈ insert 0 (Set.range fun z ↦ (f z : ℝ≥0∞)) ∧ y ≤ X k ω}} ≤
         ∫⁻ ω, X k ω ∂P := by
-  sorry
+  -- `f X ≤ X k` exactly when `f X ≤ X'_k`.
+  have hset : {ω | (f (X · ω) : ℝ≥0∞) ≤ X k ω} = {ω | (f (X · ω) : ℝ≥0∞) ≤
+      sSup {y | y ∈ insert 0 (Set.range fun z ↦ (f z : ℝ≥0∞)) ∧ y ≤ X k ω}} := by
+    ext ω
+    simp only [Set.mem_ofPred_eq]
+    exact ⟨fun h ↦ le_sSup ⟨Set.mem_insert_of_mem _ ⟨_, rfl⟩, h⟩,
+      fun h ↦ h.trans (sSup_le fun _ hy ↦ hy.2)⟩
+  refine ⟨?_, iSup_le fun x ↦ ?_⟩
+  · rw [hset]
+    exact hprds.lintegral_indicator_le_iSup_mul (Set.mem_singleton k) hX
+      (fun x y hxy ↦ ENNReal.coe_le_coe.2 (hf_anti hxy)) hf.coe_nnreal_ennreal
+      (monotone_sSup_range f)
+  · calc x * P {ω | x ≤ sSup {y | y ∈ insert 0 (Set.range fun z ↦ (f z : ℝ≥0∞)) ∧ y ≤ X k ω}}
+        ≤ x * P {ω | x ≤ X k ω} := by
+          gcongr
+          exact sSup_le fun _ hy ↦ hy.2
+      _ ≤ ∫⁻ ω, X k ω ∂P := mul_meas_ge_le_lintegral₀ (hX k).aemeasurable x
 
 omit [IsProbabilityMeasure P] in
 /-- **[WR22, Lemma 1 (iii)]**: for any dependence, `𝔼[f X * 𝟙{X k ≥ f X}] ≤ 𝔼[X'_k] ≤ 𝔼[X k]`.
@@ -73,12 +139,8 @@ theorem lemma_1_iii (X : ι → Ω → ℝ≥0∞) (k : ι) (f : (ι → ℝ≥0
     ∫⁻ ω, {ω | (f (X · ω) : ℝ≥0∞) ≤ X k ω}.indicator (fun ω ↦ (f (X · ω) : ℝ≥0∞)) ω ∂P ≤
         ∫⁻ ω, sSup {x | x ∈ insert 0 (Set.range fun y ↦ (f y : ℝ≥0∞)) ∧ x ≤ X k ω} ∂P ∧
       ∫⁻ ω, sSup {x | x ∈ insert 0 (Set.range fun y ↦ (f y : ℝ≥0∞)) ∧ x ≤ X k ω} ∂P ≤
-        ∫⁻ ω, X k ω ∂P := by
-  refine ⟨lintegral_mono fun ω ↦ ?_, lintegral_mono fun ω ↦ sSup_le fun _ hx ↦ hx.2⟩
-  by_cases h : (f (X · ω) : ℝ≥0∞) ≤ X k ω
-  · rw [Set.indicator_of_mem h]
-    exact le_sSup ⟨Set.mem_insert_of_mem _ ⟨_, rfl⟩, h⟩
-  · rw [Set.indicator_of_notMem (show ω ∉ {ω | (f (X · ω) : ℝ≥0∞) ≤ X k ω} from h)]
-    exact zero_le
+        ∫⁻ ω, X k ω ∂P :=
+  ⟨lintegral_mono fun ω ↦ indicator_le_sSup_range X k f ω,
+    lintegral_mono fun _ ↦ sSup_le fun _ hx ↦ hx.2⟩
 
 end Wang2022False

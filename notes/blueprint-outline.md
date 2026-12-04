@@ -143,13 +143,16 @@ e-values) and `chap:prereq-bh` (BH under independence):
 - `lem:fdp-ebh-eq` pointwise, `fdp N (eBH e α) = α / K * ∑_{k ∈ N} t_α 𝟙{e k ≥ t_α}`;
   `lem:threshold-trunc` `α t_α ≤ T (α e k)` when `e k ≥ t_α`.
 - `def:upper-prds` `ProbabilityTheory.IsUpperPRDS`; `lem:upper-prds-strict` the condition for
-  strict upper tails and for general upper sets of `ℝ≥0∞`, by monotone limits;
-  `lem:upper-prds-comp` PRDS is preserved by coordinatewise nondecreasing measurable transforms;
-  `lem:upper-prds-of-prds-antitone` antitone transforms of PRDS p-values are PRDS e-values.
+  strict upper tails and for general upper sets of `ℝ≥0∞`, by monotone limits, for every measure;
+  `lem:upper-prds-comp` PRDS is preserved by coordinatewise nondecreasing transforms;
+  `lem:upper-prds-inv` `E` is PRDS exactly when `1 / E` is PRDS as p-values;
+  `lem:upper-prds-of-prds-antitone` antitone transforms of PRDS p-values are PRDS e-values;
+  `lem:upper-prds-of-monotone` nondecreasing functions of one statistic are PRDS.
 - `lem:br-upper` the lemma of Blanchard and Roquain for upper tails: for `X` PRDS on `X k`,
-  nonincreasing measurable `f` and `c = sup_x x P (X'_k ≥ x)`,
-  `𝔼[f X 𝟙{X k ≥ f X}] ≤ c`, from LMLExplore's `IsPVar.lintegral_indicator_le_inv_le_one` with
-  `U = c / X'_k` and `V = c / f X`.
+  nonincreasing measurable `f`, nondecreasing `g` and `c = sup_x x P (g (X k) ≥ x)`,
+  `𝔼[f X 𝟙{g (X k) ≥ f X}] ≤ c`, from LMLExplore's `IsPVar.lintegral_indicator_le_inv_le_one`
+  with `U = c' / g (X k)` and `V = c' / f X` for each finite `c' > c`; Lemma 1 (ii) takes for `g`
+  the rounding to the range of `f`, Theorem 4 the truncation `T (α ·) / α`.
 - `lem:bh-loo` the leave-one-out identity of BH: on `{p k ≤ α r / K}`, BH rejects `r` hypotheses
   exactly when BH with `p k` set to `0` does.
 
