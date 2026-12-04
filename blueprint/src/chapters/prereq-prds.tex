@@ -125,3 +125,68 @@ the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
   $\E[\indic\{U \le V\} / V] \le 1$, and $\indic\{U \le V\} / V = \indic\{g(X_k) \ge
   f(\mathbf{X})\} f(\mathbf{X}) / c'$.
 \end{proof}
+
+\section{The false discovery rate of e-BH under PRDS}
+
+\begin{lemma}
+  \label{lem:trunc-grid}
+  \lean{ProbabilityTheory.eBHTruncation_mem, ProbabilityTheory.eBHTruncation_le_natCast}
+  \leanok
+  \uses{def:truncation}
+  $T_K(x) \in \{K / j : 1 \le j \le K\} \cup \{0\}$, and $T_K(x) \le K$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The supremum of a finite nonempty set of a linear order is one of its elements; the grid
+  points are at most $K / 1$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:trunc-tail-max}
+  \lean{ProbabilityTheory.iSup_mul_measure_le_eBHTruncation}
+  \leanok
+  \uses{lem:trunc-grid, lem:trunc-le}
+  For every random variable $Z \ge 0$ and every measure,
+  $\sup_{y \ge 0} y \Prob(T_K(Z) \ge y) = \max_{1 \le j \le K} \frac{K}{j} \Prob(Z \ge K / j)$
+  \cite[proof of Theorem 4]{WR22}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:trunc-grid, lem:trunc-le}
+  For a grid point $K / j$, $T_K(Z) \ge K / j$ exactly when $Z \ge K / j$
+  (Lemma~\ref{lem:trunc-le}), which gives $\ge$. Conversely, let $y > 0$. If no grid point is at
+  least $y$, then $T_K(Z) < y$ by Lemma~\ref{lem:trunc-grid}. Otherwise, let $K / j$ be the least
+  grid point at least $y$: since $T_K(Z)$ is $0$ or a grid point, $T_K(Z) \ge y$ implies
+  $T_K(Z) \ge K / j$, so $Z \ge K / j$, and $y \Prob(T_K(Z) \ge y) \le \frac{K}{j}
+  \Prob(Z \ge K / j)$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:fdr-ebh-prds}
+  \lean{ProbabilityTheory.IsUpperPRDS.lintegral_fdp_eBH_le}
+  \leanok
+  \uses{def:upper-prds, lem:fdp-ebh-eq, lem:ebh-threshold, lem:br-upper, lem:trunc-tail-max,
+    lem:fdr-trunc}
+  If the measurable statistics $E_1, \dots, E_K$ are PRDS on $\Ncal$, then for every level
+  $\alpha \in [0, \infty]$ and every measure, e-BH at level $\alpha$ has
+  $\FDR \le \frac{1}{K} \sum_{k \in \Ncal} \max_{1 \le j \le K} \frac{K}{j}
+  \Prob(\alpha E_k \ge K / j)$ \cite[Theorem 4]{WR22}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:fdp-ebh-eq, lem:ebh-threshold, lem:br-upper, lem:trunc-tail-max, lem:fdr-trunc}
+  For $\alpha = 0$, e-BH rejects nothing. For $\alpha = \infty$, $T_K(\infty \cdot E_k) =
+  K \indic\{\infty \cdot E_k \ge K\}$, and Lemma~\ref{lem:fdr-trunc} gives the bound with the term
+  $j = 1$. For $\alpha \notin \{0, \infty\}$, Lemma~\ref{lem:fdp-ebh-eq} writes the false
+  discovery rate as $\frac{\alpha}{K} \sum_{k \in \Ncal} \E[t_\alpha \indic\{E_k \ge
+  t_\alpha\}]$, with $t_\alpha = f(\mathbf{E}) = K / (\alpha \max(k^*, 1))$ a nonincreasing
+  measurable function of $\mathbf{E}$, since e-BH is monotone in the e-values. As
+  $\alpha t_\alpha = K / \max(k^*, 1)$ is a grid point, $t_\alpha \le E_k$ exactly when
+  $t_\alpha \le g(E_k)$, for the nondecreasing $g(y) = T_K(\alpha y) / \alpha$. Lemma~\ref{lem:br-upper}
+  bounds $\E[t_\alpha \indic\{E_k \ge t_\alpha\}]$ by $\sup_x x \Prob(g(E_k) \ge x) =
+  \alpha^{-1} \sup_y y \Prob(T_K(\alpha E_k) \ge y)$, and Lemma~\ref{lem:trunc-tail-max}
+  computes the latter.
+\end{proof}

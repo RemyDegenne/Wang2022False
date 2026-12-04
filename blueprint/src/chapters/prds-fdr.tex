@@ -8,17 +8,20 @@ lemmas of Chapter~\ref{chap:prereq-threshold} with Lemma~1 (ii) of Chapter~\ref{
 \begin{theorem}[{\cite[Theorem 4]{WR22}}]
   \label{thm:4}
   \lean{Wang2022False.theorem_4}
-  \uses{def:threshold, def:prds-e, lem:1-ii, lem:fdp-ebh-eq}
+  \leanok
+  \uses{def:threshold, def:prds-e, lem:1-ii, lem:fdp-ebh-eq, lem:fdr-ebh-prds}
   If the e-values $E'_1, \dots, E'_K$ fed to e-BH are PRDS on the true nulls, e-BH at level
   $\alpha \in (0, 1)$ has false discovery rate at most
   $\frac{1}{K} \sum_{k \in \Ncal} \max_{x \in K / \Kcal} x \Prob(\alpha E'_k \ge x) =
   \frac{K_0}{K} z_\alpha$ (20), (21). The paper assumes the PRDS of the raw e-values instead
-  (erratum E3).
+  (erratum E3). The Lean proof uses neither $\alpha > 0$, $\alpha < 1$ nor that $\Prob$ is a
+  probability measure.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:1-ii, lem:fdp-ebh-eq}
-  By Lemma~\ref{lem:fdp-ebh-eq}, the false discovery rate is
+  \leanok
+  \uses{lem:fdr-ebh-prds}
+  This is Lemma~\ref{lem:fdr-ebh-prds}. By Lemma~\ref{lem:fdp-ebh-eq}, the false discovery rate is
   $\frac{\alpha}{K} \sum_{k \in \Ncal} \E[t_\alpha \indic\{E'_k \ge t_\alpha\}]$. The threshold
   $t_\alpha$ is a nonincreasing function of $\mathbf{E}'$ with range in $\alpha^{-1} K / \Kcal$,
   so $X'_k = T(\alpha E'_k) / \alpha$, and Lemma~\ref{lem:1-ii} bounds each term by
@@ -43,6 +46,7 @@ lemmas of Chapter~\ref{chap:prereq-threshold} with Lemma~1 (ii) of Chapter~\ref{
 \begin{theorem}[{\cite[Theorem 2]{WR22}}, PRDS]
   \label{thm:2-prds}
   \lean{Wang2022False.theorem_2_prds}
+  \leanok
   \uses{def:T, def:prds-e, lem:upper-prds-comp, thm:4}
   If the raw e-values are PRDS on the true nulls and the boosted e-values $\phi_k(E_k)$, for
   nondecreasing $\phi_k$, satisfy $\max_{x \in K / \Kcal} x \Prob(\alpha \phi_k(E_k) \ge x) \le
@@ -51,6 +55,7 @@ lemmas of Chapter~\ref{chap:prereq-threshold} with Lemma~1 (ii) of Chapter~\ref{
 \end{theorem}
 
 \begin{proof}
+  \leanok
   \uses{lem:upper-prds-comp, thm:4}
   The boosted e-values are PRDS (Lemma~\ref{lem:upper-prds-comp}), and Theorem~\ref{thm:4}
   applies.
@@ -59,13 +64,17 @@ lemmas of Chapter~\ref{chap:prereq-threshold} with Lemma~1 (ii) of Chapter~\ref{
 \begin{proposition}[{\cite[Proposition 4]{WR22}}, PRDS]
   \label{prop:4-prds}
   \lean{Wang2022False.proposition_4_prds}
+  \leanok
   \uses{def:decreasing-transform, thm:4, lem:upper-prds-of-prds-antitone}
   If moreover the p-values are PRDS on the true nulls, $\Dcal(\psi)$ has false discovery rate at
   most $\frac{K_0}{K} z_\psi$, with $z_\psi = \max_{t \in K / \Kcal} t \psi^{-1}(t)$ (28).
 \end{proposition}
 
 \begin{proof}
+  \leanok
   \uses{thm:4, lem:upper-prds-of-prds-antitone}
-  The e-values $\psi(p_k)$ are PRDS (Lemma~\ref{lem:upper-prds-of-prds-antitone}); Theorem~\ref{thm:4}
-  at level $1$, with $x \Prob(\psi(p_k) \ge x) \le x \psi^{-1}(x)$.
+  The e-values $\psi(p_k)$ are PRDS (Lemma~\ref{lem:upper-prds-of-prds-antitone}), as
+  $\psi(p_k) = \psi(\min(p_k, 1))$ is a nonincreasing function of $p_k$; Theorem~\ref{thm:4}
+  at level $1$, with $x \Prob(\psi(p_k) \ge x) \le x \Prob(p_k \le \psi^{-1}(x)) \le
+  x \psi^{-1}(x)$. The Lean proof uses of $\psi$ only that it is nonincreasing on $[0, 1]$.
 \end{proof}

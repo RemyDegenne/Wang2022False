@@ -66,8 +66,10 @@ status:
     5), on the truncation, threshold and Benjamini–Yekutieli lemmas of ForLMLExplore. BH under
     independence is proved (the equality of Theorem 1, Proposition 5), on the leave-one-out
     lemmas of ForLMLExplore. Round of 2026-12-04 (examples): Proposition 3 and Examples 2–6 are
-    proved (7 statements).
-  sorry_count: 3
+    proved (7 statements). Round of 2026-12-04 (e-BH under PRDS): Theorem 4 and the PRDS cases of
+    Theorem 2 and Proposition 4 are proved, on ProbabilityTheory.IsUpperPRDS.lintegral_fdp_eBH_le
+    of ForLMLExplore. All 31 headline statements are proved.
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -159,10 +161,10 @@ alignment:
     - source: "thm:2-prds — Theorem 2, PRDS"
       lean: "Wang2022False.theorem_2_prds"
       module: "Wang2022False.WR2022.Theorem2Prds"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
-        The PRDS case: PRDS raw e-values, nondecreasing boosting transforms satisfying (8) or (10).
+        The PRDS case: PRDS raw e-values, nondecreasing boosting transforms satisfying (8) or (10). The proof uses neither 0 < α, α < 1 nor the probability measure.
     - source: "prop:2 — Proposition 2"
       lean: "Wang2022False.proposition_2"
       module: "Wang2022False.WR2022.Proposition2"
@@ -254,11 +256,11 @@ alignment:
     - source: "thm:4 — Theorem 4"
       lean: "Wang2022False.theorem_4"
       module: "Wang2022False.WR2022.Theorem4"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       erratum: "E3"
       note: >-
-        Assumes the PRDS of the e-values fed to e-BH, which the proof uses, rather than of the raw e-values.
+        Assumes the PRDS of the e-values fed to e-BH, which the proof uses, rather than of the raw e-values. The proof uses neither 0 < α, α < 1 nor the probability measure: ProbabilityTheory.IsUpperPRDS.lintegral_fdp_eBH_le (ForLMLExplore) holds for every measure and every level α ∈ [0, ∞].
     - source: "thm:4-raw — Theorem 4, z_α ≤ α"
       lean: "Wang2022False.theorem_4_raw"
       module: "Wang2022False.WR2022.Theorem4"
@@ -303,8 +305,10 @@ alignment:
     - source: "prop:4-prds — Proposition 4, PRDS"
       lean: "Wang2022False.proposition_4_prds"
       module: "Wang2022False.WR2022.Proposition4Prds"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
+      note: >-
+        The proof uses of ψ only that it is nonincreasing on [0, 1], and not the probability measure.
     - source: "prop:5 — Proposition 5"
       lean: "Wang2022False.proposition_5"
       module: "Wang2022False.WR2022.Proposition5"

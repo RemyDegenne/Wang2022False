@@ -20,7 +20,7 @@ Paper: RemyDegenne/Wang2022False · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb
 | R12 | Weighted and approximate e-BH | paper | | proved | `WR2022/Section5.lean` |
 | R13 | The best boosting factor of a continuous e-value under PRDS | paper | | proved | `WR2022/Proposition3.lean` |
 | R14 | The examples: boosting calibrated e-values and Gaussian likelihood ratios, sharpness of the FDR bound | paper | | proved | `WR2022/Example2.lean`, `WR2022/Example3.lean`, `WR2022/Example4.lean`, `WR2022/Example5.lean`, `WR2022/Example6.lean` |
-| R15 | The FDR of e-BH under PRDS, with boosting, and of `𝒟(ψ)` for PRDS p-values | staged | S1 | todo | `WR2022/Theorem4.lean`, `WR2022/Theorem2Prds.lean`, `WR2022/Proposition4Prds.lean` |
+| R15 | The FDR of e-BH under PRDS, with boosting, and of `𝒟(ψ)` for PRDS p-values | staged | S1 | proved | `ForLMLExplore/EValues/MultipleTesting/UpperPRDSFDR.lean`, `WR2022/Theorem4.lean`, `WR2022/Theorem2Prds.lean`, `WR2022/Proposition4Prds.lean` |
 | R16 | Optimality of BH among decreasing transforms of PRDS p-values | staged | S3 | proved | `WR2022/Proposition5.lean` |
 | R17 | The law of a uniform p-value, the attained left quantiles of `ℝ≥0∞`-valued variables and the tails of the power calibrators | staged | S4 | proved | `ForLMLExplore/EValues/PVariable.lean`, `ForLMLExplore/EValues/Calibrator.lean` |
 
@@ -57,6 +57,13 @@ Paper: RemyDegenne/Wang2022False · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb
 - R8, R15 and R11, R16 are split along the areas of the blueprint, so that parallel rounds of
   `formalize.sh` claim disjoint items: R15 needs R5's threshold lemmas and R8's lemma of Blanchard
   and Roquain for upper tails.
+- R15: proved (2026-12-04). `UpperPRDSFDR.lean` has
+  `ProbabilityTheory.IsUpperPRDS.lintegral_fdp_eBH_le`, the FDR of e-BH applied to PRDS statistics,
+  `K⁻¹ ∑_{k ∈ N} max_{1 ≤ j ≤ K} K / j * P (K / j ≤ α * E k)`, for every measure and every level
+  `α ∈ [0, ∞]`, with the values of `T` on its grid and `sup_y y * P (y ≤ T Z)` as a maximum over
+  the grid. A port puts them beside `UpperPRDS.lean` (and the truncation lemmas in
+  `Truncation.lean`); Theorem 2 with boosting and Proposition 4 under PRDS are one-line
+  specializations and stay in the paper.
 - R17: the uniform law is stated for `U : Ω → ℝ≥0∞` with `P (U ≤ t) = min t 1`, the form of
   `IsExactPVar.measure_le_eq_min`, beside `map_ofReal_volume_restrict_Icc_Iic`; the tails of
   `powCalibrator κ` go to `EValues/Calibrator.lean`. The Gaussian computations of the examples

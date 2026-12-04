@@ -84,3 +84,7 @@ ProbabilityTheory.IsExactPVar.map_eq
 ProbabilityTheory.le_measure_le_sInf
 ProbabilityTheory.le_powCalibrator_iff
 ProbabilityTheory.measure_le_powCalibrator
+ProbabilityTheory.eBHTruncation_mem
+ProbabilityTheory.eBHTruncation_le_natCast
+ProbabilityTheory.iSup_mul_measure_le_eBHTruncation
+ProbabilityTheory.IsUpperPRDS.lintegral_fdp_eBH_le
