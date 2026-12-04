@@ -1,11 +1,13 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
+public import Wang2022False.ForLMLExplore.EValues.Calibrator
 public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.BenjaminiYekutieli
 public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.EClosure
 public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.LeaveOneOut
 public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.Threshold
 public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.Truncation
 public import Wang2022False.ForLMLExplore.EValues.MultipleTesting.UpperPRDS
+public import Wang2022False.ForLMLExplore.EValues.PVariable
 public import Wang2022False.WR2022.Defs
 public import Wang2022False.WR2022.Example2
 public import Wang2022False.WR2022.Example3

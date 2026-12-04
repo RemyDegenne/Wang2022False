@@ -18,10 +18,11 @@ Paper: RemyDegenne/Wang2022False · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb
 | R10 | The FDR of BH equals `K₀ α / K` when each null p-value is uniform and independent of the others | staged | S2 | proved | `ForLMLExplore/EValues/MultipleTesting/LeaveOneOut.lean`, `WR2022/Theorem1Eq.lean` |
 | R11 | Optimality of e-BH among increasing transforms | staged | S3 | proved | `ForLMLExplore/EValues/MultipleTesting/EClosure.lean`, `WR2022/Theorem5.lean` |
 | R12 | Weighted and approximate e-BH | paper | | proved | `WR2022/Section5.lean` |
-| R13 | The best boosting factor of a continuous e-value under PRDS | paper | | todo | `WR2022/Proposition3.lean` |
-| R14 | The examples: boosting calibrated e-values and Gaussian likelihood ratios, sharpness of the FDR bound | paper | | todo | `WR2022/Example2.lean`, `WR2022/Example3.lean`, `WR2022/Example4.lean`, `WR2022/Example5.lean`, `WR2022/Example6.lean` |
+| R13 | The best boosting factor of a continuous e-value under PRDS | paper | | proved | `WR2022/Proposition3.lean` |
+| R14 | The examples: boosting calibrated e-values and Gaussian likelihood ratios, sharpness of the FDR bound | paper | | proved | `WR2022/Example2.lean`, `WR2022/Example3.lean`, `WR2022/Example4.lean`, `WR2022/Example5.lean`, `WR2022/Example6.lean` |
 | R15 | The FDR of e-BH under PRDS, with boosting, and of `𝒟(ψ)` for PRDS p-values | staged | S1 | todo | `WR2022/Theorem4.lean`, `WR2022/Theorem2Prds.lean`, `WR2022/Proposition4Prds.lean` |
 | R16 | Optimality of BH among decreasing transforms of PRDS p-values | staged | S3 | proved | `WR2022/Proposition5.lean` |
+| R17 | The law of a uniform p-value, the attained left quantiles of `ℝ≥0∞`-valued variables and the tails of the power calibrators | staged | S4 | proved | `ForLMLExplore/EValues/PVariable.lean`, `ForLMLExplore/EValues/Calibrator.lean` |
 
 ## Notes
 
@@ -56,6 +57,10 @@ Paper: RemyDegenne/Wang2022False · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb
 - R8, R15 and R11, R16 are split along the areas of the blueprint, so that parallel rounds of
   `formalize.sh` claim disjoint items: R15 needs R5's threshold lemmas and R8's lemma of Blanchard
   and Roquain for upper tails.
+- R17: the uniform law is stated for `U : Ω → ℝ≥0∞` with `P (U ≤ t) = min t 1`, the form of
+  `IsExactPVar.measure_le_eq_min`, beside `map_ofReal_volume_restrict_Icc_Iic`; the tails of
+  `powCalibrator κ` go to `EValues/Calibrator.lean`. The Gaussian computations of the examples
+  use Tau Ceti's `gaussianReal_tilted_mul` and `measureReal_Ici_gaussianReal_eq_cdf`.
 
 ## Proposed targets
 
@@ -98,5 +103,16 @@ For a strictly increasing continuous transform `φ` of `[0, ∞]` with `φ ∞ =
 that if e-BH applied to `φ (e k)` at level `1` controls the false discovery rate at `α` for all
 configurations of e-values, it rejects no more than e-BH at level `α` [WR22, Theorem 5]; and the
 analogue for decreasing transforms of PRDS p-values and BH [WR22, Proposition 5].
+
+- [WR22] as above.
+
+### S4. Uniform p-values, quantiles and calibrated e-values
+
+Prove that a random variable `U : Ω → [0, ∞]` with `P (U ≤ t) = min t 1` for every `t`, in
+particular an exact p-variable, has the uniform law on `[0, 1]`; that the left `β`-quantile
+`inf {t | β ≤ P (E ≤ t)}` of a random variable `E : Ω → [0, ∞]` under a finite measure is
+attained, by the right-continuity of the distribution function; and that, for `0 < κ < 1`, the
+calibrated e-value `κ U ^ (κ - 1)` of a uniform p-value has the Pareto tail
+`P (t ≤ κ U ^ (κ - 1)) = (κ / t) ^ (1 / (1 - κ))` for `t ≥ κ` [WR22, Examples 2 and 5].
 
 - [WR22] as above.

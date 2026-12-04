@@ -32,6 +32,7 @@ Wang2022False.theorem_1_eq
 Wang2022False.proposition_5
 Wang2022False.example_2
 Wang2022False.example_2_half
+Wang2022False.le_mul_exp_iff
 Wang2022False.example_3
 Wang2022False.example_4
 Wang2022False.proposition_3
@@ -78,3 +79,8 @@ ProbabilityTheory.lintegral_ite_mem_eBH_inv_le
 ProbabilityTheory.lintegral_fdp_eBH_inv_le_of_indepFun
 ProbabilityTheory.lintegral_ite_mem_eBH_inv_eq
 ProbabilityTheory.lintegral_fdp_eBH_inv_eq_of_indepFun
+ProbabilityTheory.map_eq_map_ofReal_volume_restrict_Icc
+ProbabilityTheory.IsExactPVar.map_eq
+ProbabilityTheory.le_measure_le_sInf
+ProbabilityTheory.le_powCalibrator_iff
+ProbabilityTheory.measure_le_powCalibrator

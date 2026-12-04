@@ -1,0 +1,58 @@
+\chapter{Uniform p-values, quantiles and calibrator tails}
+\label{chap:prereq-examples}
+
+Library-shaped material behind the examples of Section~6 of \cite{WR22} that LMLExplore, LML, Tau
+Ceti and Mathlib do not provide: the law of a uniform p-value, the attained left quantiles of
+$[0, \infty]$-valued random variables, and the tails of the power calibrators. Its Lean code goes to
+\texttt{ForLMLExplore/}, in the namespace \texttt{ProbabilityTheory}. The Gaussian computations of
+Examples~3 and~6 use Tau Ceti's exponential tilting of Gaussian laws
+(\texttt{TauCeti.Probability.gaussianReal\_tilted\_mul}) and its Gaussian upper tails
+(\texttt{TauCeti.Probability.measureReal\_Ici\_gaussianReal\_eq\_cdf}).
+
+\section{Uniform p-values and quantiles}
+
+\begin{lemma}
+  \label{lem:uniform-law}
+  \lean{ProbabilityTheory.map_eq_map_ofReal_volume_restrict_Icc, ProbabilityTheory.IsExactPVar.map_eq}
+  \leanok
+  A measurable $U \colon \Omega \to [0, \infty]$ with $\Prob(U \le t) = \min(t, 1)$ for every $t$,
+  for instance an exact p-variable, has the uniform law on $[0, 1]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Two finite measures on $[0, \infty]$ that agree on the intervals $[0, t]$ are equal.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:quantile-attained}
+  \lean{ProbabilityTheory.le_measure_le_sInf}
+  \leanok
+  For a measurable $E \colon \Omega \to [0, \infty]$, a finite measure and $\beta \le \Prob(\Omega)$,
+  the left quantile $q = \inf\{t \mid \beta \le \Prob(E \le t)\}$ satisfies
+  $\beta \le \Prob(E \le q)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Take a nonincreasing sequence $t_n$ of the set converging to $q$; then
+  $\{E \le q\} = \bigcap_n \{E \le t_n\}$, and the measure is continuous from above.
+\end{proof}
+
+\section{The tails of the power calibrators}
+
+\begin{lemma}
+  \label{lem:pow-calibrator-tail}
+  \lean{ProbabilityTheory.le_powCalibrator_iff, ProbabilityTheory.measure_le_powCalibrator}
+  \leanok
+  Let $\kappa \in (0, 1)$ and $f_\kappa(x) = \kappa x^{\kappa - 1}$ on $[0, 1]$, $f_\kappa = 0$ on
+  $(1, \infty]$. For $t \ge \kappa$, $t \le f_\kappa(x)$ exactly when
+  $x \le (\kappa / t)^{1 / (1 - \kappa)}$. Hence, for $U$ with $\Prob(U \le s) = \min(s, 1)$ for
+  every $s$, $\Prob(t \le f_\kappa(U)) = (\kappa / t)^{1 / (1 - \kappa)}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For $x \le 1$, $t \le \kappa x^{\kappa - 1}$ is $x^{1 - \kappa} \le \kappa / t$; for $x > 1$,
+  $f_\kappa(x) = 0 < t$, while $(\kappa / t)^{1 / (1 - \kappa)} \le 1 < x$.
+\end{proof}

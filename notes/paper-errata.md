@@ -38,7 +38,8 @@ are numbered `E1`, `E2`, … and never renumbered.
 - **Correction:** add `α b λ ≤ 1` (and `t ≥ λ`). The boosting factors the examples recommend,
   `(2/α)^{1/2}` for `λ = 1/2` in Example 2 and `(λ α^λ)^{-1}` in Example 5, satisfy it, so the
   conclusions of the examples stand.
-- **Lean:** `Wang2022False.example_2` and `Wang2022False.example_5` state the corrected forms.
+- **Lean:** `Wang2022False.example_2` and `Wang2022False.example_5` state and prove the corrected
+  forms.
 - **Kind:** missing hypothesis.
 - **Found:** phase-1 statement check, 2026-12-04.
 

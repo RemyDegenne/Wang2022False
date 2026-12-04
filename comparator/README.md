@@ -5,11 +5,12 @@ Machine-checkable verification, with comparator (Lean's `lake comparator`, forme
 that this repository proves the headline results claimed in [`formalization.yaml`](../formalization.yaml)
 without having to read or trust the Lean development in `Wang2022False/`.
 
-**Status.** 31 challenges, generated at the end of phase 1 (2026-12-04). 10 are proved:
-`theorem_1_prds`, `fact_1_inv`, `theorem_2_raw`, `proposition_2`, `section_5_1_postSelection`,
-`section_5_2_weighted`, `section_5_2_approximate`, `lemma_1_iii`, `theorem_3_raw`, `theorem_4_raw`.
-`scripts/comparator-verify.sh proposition_2` passed, sandboxed, on 2026-12-04; the full run waits
-for the end of phase 2.
+**Status.** 31 challenges, generated at the end of phase 1 (2026-12-04). 28 are proved, those with
+status `proved` in `formalization.yaml`; 3 are left: `theorem_2_prds`, `theorem_4` and
+`proposition_4_prds`. `scripts/comparator-verify.sh proposition_2`
+passed, sandboxed, on 2026-12-04, and `scripts/comparator-verify.sh --insecure` on `example_2` to
+`example_6` on the same day, from a round's worktree, where the sandbox cannot resolve the shared
+packages; the full run waits for the end of phase 2.
 
 Each challenge is one file that imports modules of LMLExplore, LML, Tau Ceti and Mathlib only (those
 the project uses), no project modules and no sibling helpers.

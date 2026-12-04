@@ -23,3 +23,9 @@ the rounds that prove the remaining ones:
 - **Check** with `set_option pp.all true` and `#check @Wang2022False.<name>` in a scratch file
   importing `Challenge_<name>` (after `lake build Comparator`), and in one importing `Solution`:
   the outputs agree up to the `_` of binder names.
+
+Applied in the round of 2026-12-04 (examples) to `example_2`, `example_3`, `example_4`,
+`example_5` and `example_6`: they do not use that `P` is a probability measure (for Examples 2, 3, 5
+and 6, it follows from the law of `U` or of `X`), and `example_5` does not use the measurability of
+`U`, only its distribution function. `scripts/comparator-verify.sh --insecure example_2 example_3
+example_4 example_5 example_6` accepts them.

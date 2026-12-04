@@ -65,8 +65,9 @@ status:
     the arbitrary-dependence area is proved (Proposition 1, Theorems 1–3, Proposition 4, Theorem
     5), on the truncation, threshold and Benjamini–Yekutieli lemmas of ForLMLExplore. BH under
     independence is proved (the equality of Theorem 1, Proposition 5), on the leave-one-out
-    lemmas of ForLMLExplore.
-  sorry_count: 10
+    lemmas of ForLMLExplore. Round of 2026-12-04 (examples): Proposition 3 and Examples 2–6 are
+    proved (7 statements).
+  sorry_count: 3
   sorry_in_definitions: 0
 
 automation:
@@ -228,7 +229,7 @@ alignment:
     - source: "ex:2 — Example 2"
       lean: "Wang2022False.example_2"
       module: "Wang2022False.WR2022.Example2"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
       erratum: "E2"
       note: >-
@@ -236,19 +237,19 @@ alignment:
     - source: "ex:2 — Example 2, λ = 1/2"
       lean: "Wang2022False.example_2_half"
       module: "Wang2022False.WR2022.Example2"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
     - source: "ex:3 — Example 3"
       lean: "Wang2022False.example_3"
       module: "Wang2022False.WR2022.Example3"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
         The formula for ȳ(b); the numerical boosting factors are not formalized.
     - source: "ex:4 — Example 4"
       lean: "Wang2022False.example_4"
       module: "Wang2022False.WR2022.Example4"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:4 — Theorem 4"
       lean: "Wang2022False.theorem_4"
@@ -268,14 +269,14 @@ alignment:
     - source: "prop:3 — Proposition 3"
       lean: "Wang2022False.proposition_3"
       module: "Wang2022False.WR2022.Proposition3"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: >-
         E need not be a null e-value.
     - source: "ex:5 — Example 5"
       lean: "Wang2022False.example_5"
       module: "Wang2022False.WR2022.Example5"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
       erratum: "E2"
       note: >-
@@ -283,7 +284,7 @@ alignment:
     - source: "ex:6 — Example 6"
       lean: "Wang2022False.example_6"
       module: "Wang2022False.WR2022.Example6"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
         The identity P(α b E ≥ x) = Φ(log(α b)/δ − log x/δ − δ/2) behind both formulas; the numerical boosting factors are not formalized.
