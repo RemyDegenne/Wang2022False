@@ -63,8 +63,10 @@ status:
     numerical boosting factors of Examples 2, 3, 5 and 6, and the Gaussian example of Fact 1.
     Three errors of the paper are in notes/paper-errata.md (E1–E3). Phase 2, round of 2026-12-04:
     the arbitrary-dependence area is proved (Proposition 1, Theorems 1–3, Proposition 4, Theorem
-    5), on the truncation, threshold and Benjamini–Yekutieli lemmas of ForLMLExplore.
-  sorry_count: 12
+    5), on the truncation, threshold and Benjamini–Yekutieli lemmas of ForLMLExplore. BH under
+    independence is proved (the equality of Theorem 1, Proposition 5), on the leave-one-out
+    lemmas of ForLMLExplore.
+  sorry_count: 10
   sorry_in_definitions: 0
 
 automation:
@@ -115,11 +117,11 @@ alignment:
     - source: "thm:1-eq — Theorem 1, equality"
       lean: "Wang2022False.theorem_1_eq"
       module: "Wang2022False.WR2022.Theorem1Eq"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       erratum: "E1"
       note: >-
-        Corrected: each null p-value uniform and independent of the other p-values, with no PRDS assumption; the paper's i.i.d. uniform null p-values under PRDS do not suffice.
+        Corrected: each null p-value uniform and independent of the other p-values, with no PRDS assumption; the paper's i.i.d. uniform null p-values under PRDS do not suffice. The proof uses neither 0 < α nor the probability measure (implied by the uniformity): ProbabilityTheory.lintegral_fdp_eBH_inv_eq_of_indepFun (ForLMLExplore) holds for every level α ≤ 1.
     - source: "fact:1-cal — Fact 1, calibration"
       lean: "Wang2022False.fact_1_calibrator"
       module: "Wang2022False.WR2022.Fact1"
@@ -305,5 +307,7 @@ alignment:
     - source: "prop:5 — Proposition 5"
       lean: "Wang2022False.proposition_5"
       module: "Wang2022False.WR2022.Proposition5"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
+      note: >-
+        The proof uses only that ψ is nonincreasing on [0, 1], neither its continuity nor ψ 0 = ∞, and not α < 1.

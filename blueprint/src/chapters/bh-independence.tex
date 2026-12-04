@@ -7,18 +7,21 @@ the BH procedure among the procedures $\Dcal(\psi)$ (Proposition~5).
 \begin{theorem}[{\cite[Theorem 1]{WR22}}, equality, corrected]
   \label{thm:1-eq}
   \lean{Wang2022False.theorem_1_eq}
-  \uses{lem:bh-loo}
+  \leanok
+  \uses{thm:bh-indep-eq}
   If each p-value of a true null is uniform on $[0, 1]$ and independent of the other p-values, the
   BH procedure at level $\alpha \in (0, 1)$ has false discovery rate exactly $K_0 \alpha / K$. The
   paper asks for i.i.d.\ uniform null p-values under PRDS, which does not suffice (erratum E1).
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:bh-loo}
-  For a true null $k$, write $R_k^0$ for the number of rejections of BH once $p_k$ is set to $0$,
-  a function of the other p-values. By Lemma~\ref{lem:bh-loo}, the hypothesis $k$ is rejected
-  together with $r$ hypotheses in all exactly when $p_k \le \alpha r / K$ and $R_k^0 = r$, so by
-  independence
+  \leanok
+  \uses{thm:bh-indep-eq}
+  Theorem~\ref{thm:bh-indep-eq}, which holds for every $\alpha \le 1$. Its proof is the
+  leave-one-out argument: for a true null $k$, write $R_k^0$ for the number of rejections of BH
+  once $p_k$ is set to $0$, a function of the other p-values. By Lemma~\ref{lem:bh-loo}, the
+  hypothesis $k$ is rejected together with $r$ hypotheses in all exactly when
+  $p_k \le \alpha r / K$ and $R_k^0 = r$, so by independence
   $\E[\indic\{k \text{ rejected}\} / (R \vee 1)] = \sum_{r=1}^K \frac{\alpha r}{K}
   \Prob(R_k^0 = r) / r = \alpha / K$, as $R_k^0 \ge 1$. Summing over $k \in \Ncal$ gives
   $K_0 \alpha / K$.
@@ -27,6 +30,7 @@ the BH procedure among the procedures $\Dcal(\psi)$ (Proposition~5).
 \begin{proposition}[{\cite[Proposition 5]{WR22}}]
   \label{prop:5}
   \lean{Wang2022False.proposition_5}
+  \leanok
   \uses{def:decreasing-transform}
   Let $\psi$ be a decreasing transform and $\alpha \in (0, 1)$. If $\Dcal(\psi)$ has false
   discovery rate at most $\alpha$ for all configurations of PRDS p-values, then
@@ -35,8 +39,16 @@ the BH procedure among the procedures $\Dcal(\psi)$ (Proposition~5).
 \end{proposition}
 
 \begin{proof}
-  Identical uniform p-values, all of true nulls, are PRDS; $\Dcal(\psi)$ then makes a (false)
-  discovery with probability $\min(\psi^{-1}(1), 1)$. Under (29) and $\psi^{-1}(1) \le \alpha$,
-  $\psi(p) \le \alpha / p$ for $p \in (0, \alpha]$, so every $k$ with $\psi(p_{(k)}) \ge K / k$
-  has $K p_{(k)} / k \le \alpha$.
+  \leanok
+  Let $U$ be uniform on $[0, 1]$ and $p_k = U$ for all $k$, all hypotheses being true nulls:
+  these p-values are PRDS, as nondecreasing functions of one statistic. For $x \in [0, 1]$ with
+  $\psi(x) \ge 1$, on the event $U \le x$ every e-value $\psi(U) \ge \psi(x) \ge 1$, so
+  $\Dcal(\psi)$ rejects all hypotheses and the false discovery proportion is $1$. Hence
+  $x = \Prob(U \le x) \le \alpha$, and $\psi^{-1}(1) \le \alpha$ as the supremum of these $x$.
+
+  For the inclusion, let $R$ be the rejection set of $\Dcal(\psi)$ and $j \in R$. By
+  self-consistency, $\psi(p_j) \ge t := K / \abs{R} \ge 1$, so $p_j \le \psi^{-1}(t)$, and by
+  (29), $t p_j \le t \psi^{-1}(t) \le \psi^{-1}(1) \le \alpha$, that is
+  $p_j \le \alpha \abs{R} / K$. So $R$ is self-consistent for BH at level $\alpha$, and
+  contained in its rejection set. Only the monotonicity of $\psi$ on $[0, 1]$ is used.
 \end{proof}

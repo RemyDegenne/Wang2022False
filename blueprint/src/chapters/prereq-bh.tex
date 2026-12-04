@@ -5,14 +5,106 @@ Library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and M
 provide, at the generality of the literature. Its Lean code goes to \texttt{ForLMLExplore/}, in
 the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
 
+Throughout, $\mathbf{e} = (e_1, \dots, e_K)$ are e-values in $[0, \infty]$, $R(\mathbf{e})$ is the
+rejection set of e-BH at level $\alpha$, and $\mathbf{e}^{(k)}$ is $\mathbf{e}$ with $e_k$ replaced
+by $\infty$. The BH procedure is e-BH applied to $e_j = 1 / p_j$, and $\mathbf{e}^{(k)}$ then
+corresponds to the p-values with $p_k$ replaced by $0$.
+
 \begin{lemma}
-  \label{lem:bh-loo}
-  For a hypothesis $k$ and $r \ge 1$, BH at level $\alpha$ rejects $k$ and $r$ hypotheses in all
-  exactly when $p_k \le \alpha r / K$ and BH applied to the p-values with $p_k$ replaced by $0$
-  rejects $r$ hypotheses.
+  \label{lem:ebh-indep-rejected}
+  \lean{ProbabilityTheory.eBH_eq_of_mem_of_mem, ProbabilityTheory.mem_eBH_of_eq_top, ProbabilityTheory.mem_eBH_update_top, ProbabilityTheory.one_le_card_eBH_update_top, ProbabilityTheory.eBH_update_top_of_mem}
+  \leanok
+  If $\mathbf{e}$ and $\mathbf{e}'$ agree off $k$ and e-BH rejects $k$ for both, then
+  $R(\mathbf{e}) = R(\mathbf{e}')$. For $\alpha \ne 0$, e-BH rejects every hypothesis whose
+  e-value is $\infty$; in particular $k \in R(\mathbf{e}^{(k)})$, and
+  $R(\mathbf{e}^{(k)}) = R(\mathbf{e})$ whenever $k \in R(\mathbf{e})$.
 \end{lemma}
 
 \begin{proof}
-  Lowering $p_k$ to $0$ does not change the step-up count once $p_k$ is below its threshold, and
-  $k$ is rejected exactly when $p_k \le \alpha R / K$.
+  \leanok
+  Say $e_k \le e'_k$. Then $R(\mathbf{e}) \subseteq R(\mathbf{e}')$ by monotonicity. Conversely,
+  $R(\mathbf{e}')$ is self-consistent for $\mathbf{e}$: its elements $j \ne k$ have
+  $e_j = e'_j$, and $k$ satisfies
+  $K \le \alpha \abs{R(\mathbf{e})} e_k \le \alpha \abs{R(\mathbf{e}')} e_k$; so
+  $R(\mathbf{e}') \subseteq R(\mathbf{e})$, the largest self-consistent set. The singleton of a
+  hypothesis with e-value $\infty$ is self-consistent when $\alpha \ne 0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:bh-loo}
+  \lean{ProbabilityTheory.mem_eBH_and_card_eq_iff, ProbabilityTheory.mem_eBH_iff_le_mul_card_update_top}
+  \leanok
+  \uses{lem:ebh-indep-rejected}
+  Let $\alpha \ne 0$. For a hypothesis $k$ and $r \ge 1$, e-BH at level $\alpha$ rejects $k$ and
+  $r$ hypotheses in all exactly when $K \le \alpha r e_k$ and $\abs{R(\mathbf{e}^{(k)})} = r$. In
+  particular, $k \in R(\mathbf{e})$ exactly when $K \le \alpha \abs{R(\mathbf{e}^{(k)})} e_k$. For
+  BH: it rejects $k$ and $r$ hypotheses in all exactly when $p_k \le \alpha r / K$ and BH applied
+  to the p-values with $p_k$ replaced by $0$ rejects $r$ hypotheses.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  If $k \in R(\mathbf{e})$, then $R(\mathbf{e}^{(k)}) = R(\mathbf{e})$ by
+  Lemma~\ref{lem:ebh-indep-rejected}, and $K \le \alpha \abs{R(\mathbf{e})} e_k$ by the threshold
+  form of e-BH. Conversely, if $K \le \alpha \abs{R(\mathbf{e}^{(k)})} e_k$, then
+  $R(\mathbf{e}^{(k)})$, which contains $k$, is self-consistent for $\mathbf{e}$, hence contained
+  in $R(\mathbf{e})$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:bh-loo-formula}
+  \lean{ProbabilityTheory.lintegral_ite_mem_eBH_inv_eq_sum}
+  \leanok
+  \uses{lem:bh-loo}
+  Let $\alpha \ne 0$, and let $R$ be the rejection set of BH at level $\alpha$ and $R_k^0$ the
+  number of rejections of BH once $p_k$ is set to $0$. If $p_k$ is independent of
+  $(p_j)_{j \ne k}$, then
+  \[
+    \E\left[\frac{\indic\{k \in R\}}{\abs{R}}\right]
+      = \sum_{r=1}^K \frac{1}{r} \Prob\left(K \le \frac{\alpha r}{p_k}\right) \Prob(R_k^0 = r).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:bh-loo}, $R_k^0 \in [1, K]$ and
+  $\indic\{k \in R\} / \abs{R} = \sum_{r=1}^K \indic\{K \le \alpha r / p_k, R_k^0 = r\} / r$
+  pointwise. The variable $R_k^0$ is a measurable function of $(p_j)_{j \ne k}$, so the two
+  events are independent.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 1]{BH95}}]
+  \label{thm:bh-indep-le}
+  \lean{ProbabilityTheory.lintegral_ite_mem_eBH_inv_le, ProbabilityTheory.lintegral_fdp_eBH_inv_le_of_indepFun}
+  \leanok
+  \uses{lem:bh-loo-formula}
+  If the p-values of the true nulls $\Ncal$ are p-variables, each independent of the other
+  p-values, then BH at level $\alpha$ has false discovery rate at most $\alpha K_0 / K$, under a
+  probability measure.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The false discovery proportion is $\sum_{k \in \Ncal} \indic\{k \in R\} / \abs{R}$. In
+  Lemma~\ref{lem:bh-loo-formula}, $\{K \le \alpha r / p_k\} \subseteq \{p_k \le \alpha r / K\}$,
+  of probability at most $\alpha r / K$, so each term is at most
+  $\frac{\alpha}{K} \sum_{r=1}^K \Prob(R_k^0 = r) = \frac{\alpha}{K}$ (the case $\alpha = 0$ is
+  trivial).
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 1]{WR22}}, equality, corrected]
+  \label{thm:bh-indep-eq}
+  \lean{ProbabilityTheory.lintegral_ite_mem_eBH_inv_eq, ProbabilityTheory.lintegral_fdp_eBH_inv_eq_of_indepFun}
+  \leanok
+  \uses{lem:bh-loo-formula}
+  If the p-values of the true nulls $\Ncal$ are uniform on $[0, 1]$, each independent of the other
+  p-values, then BH at level $\alpha \le 1$ has false discovery rate exactly $\alpha K_0 / K$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  As for Theorem~\ref{thm:bh-indep-le}: for $\alpha \ne 0$ and $r \in [1, K]$, the events
+  $\{K \le \alpha r / p_k\}$ and $\{p_k \le \alpha r / K\}$ coincide, and the latter has
+  probability $\min(\alpha r / K, 1) = \alpha r / K$. The uniformity of one null p-value makes
+  $\Prob$ a probability measure.
 \end{proof}

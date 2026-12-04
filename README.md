@@ -22,8 +22,9 @@ and [Mathlib](https://github.com/leanprover-community/mathlib4). Made from
 Phase 1 is done (2026-12-04): 31 headline statements of the main text, with comparator challenges,
 checked against the paper by the formalizing agent (no human yet). 10 are proved, from LMLExplore's
 e-BH and PRDS libraries or directly; 21 are left to phase 2. Phase 2 has proved PRDS for e-values
-(Fact 1, Lemma 1) and the results under arbitrary dependence (Proposition 1, Theorems 1–3,
-Proposition 4, Theorem 5): 19 headline results are proved, 12 are left. Three errors of the paper are in
+(Fact 1, Lemma 1), the results under arbitrary dependence (Proposition 1, Theorems 1–3,
+Proposition 4, Theorem 5) and BH under independence (the equality of Theorem 1, Proposition 5): 21
+headline results are proved, 10 are left. Three errors of the paper are in
 `notes/paper-errata.md`: the equality case of Theorem 1 needs the null p-values independent of the
 others (E1), the formulas of Examples 2 and 5 need `α b λ ≤ 1` (E2), and Theorem 4 needs the PRDS
 of the e-values fed to e-BH (E3).
