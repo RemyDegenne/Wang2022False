@@ -12,7 +12,7 @@ Paper: RemyDegenne/Wang2022False · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb
 | R4 | p-variables and p-to-e calibrators | exists | `ProbabilityTheory.IsPToECalibrator` | – | |
 | R5 | The truncation `T` to the grid of e-BH, its layer-cake formula, the threshold `t_α` and the FDR of e-BH under arbitrary dependence with boosting | target | EValues 8.2 | proved | `ForLMLExplore/EValues/MultipleTesting/Truncation.lean`, `ForLMLExplore/EValues/MultipleTesting/Threshold.lean` |
 | R6 | The BY bound: BH at level `α` has FDR at most `ℓ_K K₀ α / K` under arbitrary dependence, and e-BH applied to transformed p-values | target | EValues 8.2 | proved | `ForLMLExplore/EValues/MultipleTesting/BenjaminiYekutieli.lean`, `WR2022/Theorem1.lean`, `WR2022/Proposition4.lean` |
-| R7 | Post-selection e-BH | target | EValues 8.2 | proved | `WR2022/Section5.lean` |
+| R7 | Post-selection e-BH | target | EValues 8.2 | PR #778 | `WR2022/Section5.lean` |
 | R8 | PRDS of e-values: definition, invariance under monotone transforms, equivalence with PRDS of p-values, the lemma of Blanchard and Roquain for upper tails | staged | S1 | proved | `ForLMLExplore/EValues/MultipleTesting/UpperPRDS.lean`, `WR2022/Fact1.lean` |
 | R9 | The technical lemma for data-dependent thresholds under independence and arbitrary dependence | staged | S1 | proved | `WR2022/Lemma1.lean` |
 | R10 | The FDR of BH equals `K₀ α / K` when each null p-value is uniform and independent of the others | staged | S2 | proved | `ForLMLExplore/EValues/MultipleTesting/LeaveOneOut.lean`, `WR2022/Theorem1Eq.lean` |
@@ -43,6 +43,8 @@ Paper: RemyDegenne/Wang2022False · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb
   discovery proportion `1`, which belongs beside LMLExplore's `fdp`.
 - R7: [WR22, §5.1] is cited by EValues 8.2; the proof is the self-consistency of the rejection set
   for all `K` hypotheses, so the port is a short lemma beside `lintegral_fdp_le_of_isSelfConsistent`.
+  PR #778 (open, 2026-12-04) ports it through weighted e-BH; it leaves out the weighted and
+  approximate e-BH of the same file, which are R12.
 - R8: `ProbabilityTheory.IsUpperPRDS` mirrors LMLExplore's `IsPRDS` (cross-multiplied, measurable
   lower sets, upper tails). The lemma of Blanchard and Roquain for upper tails reduces to
   LMLExplore's two-variable `IsPVar.lintegral_indicator_le_inv_le_one`.
