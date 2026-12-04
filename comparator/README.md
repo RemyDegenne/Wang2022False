@@ -5,8 +5,11 @@ Machine-checkable verification, with comparator (Lean's `lake comparator`, forme
 that this repository proves the headline results claimed in [`formalization.yaml`](../formalization.yaml)
 without having to read or trust the Lean development in `Wang2022False/`.
 
-**Status.** <Which challenges are proved, when `scripts/comparator-verify.sh` last passed and how
-(`--insecure` or sandboxed).>
+**Status.** 31 challenges, generated at the end of phase 1 (2026-12-04). 10 are proved:
+`theorem_1_prds`, `fact_1_inv`, `theorem_2_raw`, `proposition_2`, `section_5_1_postSelection`,
+`section_5_2_weighted`, `section_5_2_approximate`, `lemma_1_iii`, `theorem_3_raw`, `theorem_4_raw`.
+`scripts/comparator-verify.sh proposition_2` passed, sandboxed, on 2026-12-04; the full run waits
+for the end of phase 2.
 
 Each challenge is one file that imports modules of LMLExplore, LML, Tau Ceti and Mathlib only (those
 the project uses), no project modules and no sibling helpers.
@@ -18,7 +21,21 @@ config `<name>.json`; the list is `targets.txt`:
 
 | paper result | challenge(s) |
 |---|---|
-| Theorem 1 (<what it says>) | `<name>` |
+| Theorem 1 (BH and BY: arbitrary dependence, PRDS, corrected equality E1) | `theorem_1`, `theorem_1_prds`, `theorem_1_eq` |
+| Fact 1 (PRDS of calibrated p-values and of inverted e-values) | `fact_1_calibrator`, `fact_1_inv` |
+| Proposition 1 (the threshold `t_α` of e-BH) | `proposition_1` |
+| Theorem 2 (FDR of e-BH with boosting: arbitrary dependence, raw e-values, PRDS) | `theorem_2`, `theorem_2_raw`, `theorem_2_prds` |
+| Proposition 2 (FDR of self-consistent procedures) | `proposition_2` |
+| §5.1–5.2 (post-selection, weighted and approximate e-BH) | `section_5_1_postSelection`, `section_5_2_weighted`, `section_5_2_approximate` |
+| Lemma 1 (i)–(iii) | `lemma_1_i`, `lemma_1_ii`, `lemma_1_iii` |
+| Theorem 3 (FDR of e-BH under arbitrary dependence, `y_α ≤ α`) | `theorem_3`, `theorem_3_raw` |
+| Examples 2–4 (boosting calibrated e-values and likelihood ratios, sharpness) | `example_2`, `example_2_half`, `example_3`, `example_4` |
+| Theorem 4 (FDR of e-BH under PRDS, corrected E3, `z_α ≤ α`) | `theorem_4`, `theorem_4_raw` |
+| Proposition 3 (the best boosting factor under PRDS) | `proposition_3` |
+| Examples 5–6 (boosting under PRDS) | `example_5`, `example_6` |
+| Theorem 5 (optimality of e-BH) | `theorem_5` |
+| Proposition 4 (`𝒟(ψ)` under arbitrary dependence and PRDS) | `proposition_4`, `proposition_4_prds` |
+| Proposition 5 (weak optimality of BH) | `proposition_5` |
 
 Each challenge states the theorem with `sorry`, with every definition of the project that the
 statement rests on copied verbatim from its source by

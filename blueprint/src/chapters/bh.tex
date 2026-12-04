@@ -1,0 +1,109 @@
+\chapter{The BH procedure and PRDS}
+\label{chap:bh}
+
+This chapter follows Section~3 of \cite{WR22}. There are $K$ hypotheses, indexed by a finite set
+$\Kcal$, and a fixed probability measure $\Prob$ under which the hypotheses of
+$\Ncal \subseteq \Kcal$ are true, with $K_0 = |\Ncal|$. A testing procedure returns a set of
+rejected hypotheses; its false discovery proportion is $F / (R \vee 1)$, with $R$ the number of
+rejections and $F$ the number of true nulls among them, and its false discovery rate is the
+expectation of the latter. In Lean, the false discovery proportion is LMLExplore's
+\texttt{ProbabilityTheory.fdp}. The base BH procedure $\Dcal(\alpha)$ rejects the $k^*$
+hypotheses with the smallest p-values, for the largest $k$ with $K p_{(k)} / k \le \alpha$ (3); it
+is the e-BH procedure of Chapter~\ref{chap:ebh} applied to $1 / p_1, \dots, 1 / p_K$, which is how
+LMLExplore and the Lean statements write it. We write $\ell_K = \sum_{j=1}^K 1/j$.
+
+\begin{theorem}[{\cite[Theorem 1]{WR22}}, arbitrary dependence]
+  \label{thm:1}
+  \lean{Wang2022False.theorem_1}
+  \uses{thm:3, lem:trunc-layer, lem:trunc-tail-pvar, lem:harmonic-sum}
+  If the p-values of the true nulls are p-variables, with any dependence, the BH procedure at
+  level $\alpha \in (0, 1)$ has false discovery rate at most
+  $\ell_K K_0 \alpha / K \le \ell_K \alpha$ \cite[Theorem 1.3]{BY01}.
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:3, lem:trunc-layer, lem:trunc-tail-pvar, lem:harmonic-sum}
+  This is Proposition~\ref{prop:4} for $\psi(p) = \alpha / p$, for which $y_\psi = \alpha \ell_K$.
+  Directly: by Theorem~\ref{thm:3} applied to $E'_k = 1/p_k$, the false discovery rate is at most
+  $K^{-1} \sum_{k \in \Ncal} \E[T(\alpha / p_k)]$. By Lemma~\ref{lem:trunc-layer},
+  $\E[T(\alpha / p_k)] = \Prob(\alpha / p_k \ge 1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)}
+  \Prob(\alpha / p_k \ge K/j)$, at most $\alpha + \sum_{j=1}^{K-1} \frac{\alpha}{j+1} = \alpha
+  \ell_K$ by Lemmas~\ref{lem:trunc-tail-pvar} and~\ref{lem:harmonic-sum}.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 1]{WR22}}, PRDS]
+  \label{thm:1-prds}
+  \lean{Wang2022False.theorem_1_prds}
+  \leanok
+  If the p-values are PRDS on the true nulls, whose p-values are p-variables, the BH procedure at
+  level $\alpha$ has false discovery rate at most $K_0 \alpha / K \le \alpha$
+  \cite[Theorem 1.2]{BY01}. This holds for every level $\alpha \in [0, \infty]$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{ProbabilityTheory.IsPRDS.lintegral\_fdp\_eBH\_inv\_le}, through the lemma of
+  Blanchard and Roquain \cite{BR08}.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 1]{WR22}}, equality, corrected]
+  \label{thm:1-eq}
+  \lean{Wang2022False.theorem_1_eq}
+  \uses{lem:bh-loo}
+  If each p-value of a true null is uniform on $[0, 1]$ and independent of the other p-values, the
+  BH procedure at level $\alpha \in (0, 1)$ has false discovery rate exactly $K_0 \alpha / K$. The
+  paper asks for i.i.d.\ uniform null p-values under PRDS, which does not suffice (erratum E1).
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:bh-loo}
+  For a true null $k$, write $R_k^0$ for the number of rejections of BH once $p_k$ is set to $0$,
+  a function of the other p-values. By Lemma~\ref{lem:bh-loo}, the hypothesis $k$ is rejected
+  together with $r$ hypotheses in all exactly when $p_k \le \alpha r / K$ and $R_k^0 = r$, so by
+  independence
+  $\E[\indic\{k \text{ rejected}\} / (R \vee 1)] = \sum_{r=1}^K \frac{\alpha r}{K}
+  \Prob(R_k^0 = r) / r = \alpha / K$, as $R_k^0 \ge 1$. Summing over $k \in \Ncal$ gives
+  $K_0 \alpha / K$.
+\end{proof}
+
+\begin{definition}[PRDS for e-values, {\cite[\S 3]{WR22}}]
+  \label{def:prds-e}
+  \lean{ProbabilityTheory.IsUpperPRDS}
+  \leanok
+  \uses{def:upper-prds}
+  A random vector $\mathbf{E}$ of e-values is PRDS on $\Ncal$ if for every $k \in \Ncal$ and every
+  decreasing set $A \subseteq [0, \infty]^K$, the function $x \mapsto \Prob(\mathbf{E} \in A \mid
+  E_k \ge x)$ is decreasing. P-values are PRDS (LMLExplore's \texttt{ProbabilityTheory.IsPRDS})
+  if for every increasing set $A$, $x \mapsto \Prob(\mathbf{P} \in A \mid P_k \le x)$ is
+  increasing.
+\end{definition}
+
+\begin{proposition}[{\cite[Fact 1]{WR22}}, calibration]
+  \label{fact:1-cal}
+  \lean{Wang2022False.fact_1_calibrator}
+  \uses{def:prds-e, lem:upper-prds-of-prds-antitone}
+  If the p-values are PRDS on $\Ncal$ and each $f_k$ is a calibrator, the e-values $f_k(P_k)$ are
+  PRDS on $\Ncal$.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:upper-prds-of-prds-antitone}
+  Calibrators are nonincreasing and measurable: Lemma~\ref{lem:upper-prds-of-prds-antitone}.
+\end{proof}
+
+\begin{proposition}[{\cite[Fact 1]{WR22}}, inversion]
+  \label{fact:1-inv}
+  \lean{Wang2022False.fact_1_inv}
+  \leanok
+  \uses{def:prds-e}
+  If the e-values are PRDS on $\Ncal$, the p-values $1 / E_k$ are PRDS on $\Ncal$. This holds for
+  every measure.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The map $x \mapsto x^{-1}$ is an order anti-isomorphism of $[0, \infty]$: the vectors whose
+  inverses lie in an increasing set $A$ form a decreasing set, and $\{1/E_k \le s\} =
+  \{E_k \ge 1/s\}$, so the condition for $1/\mathbf{E}$ at $s \le t$ is the condition for
+  $\mathbf{E}$ at $1/t \le 1/s$.
+\end{proof}

@@ -1,0 +1,287 @@
+\chapter{Theoretical analysis}
+\label{chap:analysis}
+
+This chapter follows Section~6 of \cite{WR22}, with the proofs of Appendix~B. For a random vector
+$\mathbf{X}$ of $[0, \infty]$-valued variables, an index $k$ and a measurable
+$f : [0, \infty]^K \to [0, \infty)$ with range $I_f$, write
+$X'_k = \sup\{x \in I_f \cup \{0\} : x \le X_k\}$, so that $X'_k \le X_k$.
+
+\begin{lemma}[{\cite[Lemma 1 (i)]{WR22}}]
+  \label{lem:1-i}
+  \lean{Wang2022False.lemma_1_i}
+  If $X_k$ is independent of $\mathbf{X}^{-k} = (X_j)_{j \ne k}$, then
+  $\E[f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\} \mid \mathbf{X}^{-k}] \le \E[X'_k] \le
+  \E[X_k]$. In Lean, the conditional bound is stated in integral form over the events of
+  $\sigma(\mathbf{X}^{-k})$.
+\end{lemma}
+
+\begin{proof}
+  On $\{X_k \ge f(\mathbf{X})\}$, $f(\mathbf{X}) \in I_f$ is at most $X_k$, so at most $X'_k$; and
+  $X'_k$, a nondecreasing function of $X_k$, is independent of $\mathbf{X}^{-k}$.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma 1 (ii)]{WR22}}]
+  \label{lem:1-ii}
+  \lean{Wang2022False.lemma_1_ii}
+  \uses{def:prds-e, lem:br-upper}
+  If $f$ is nonincreasing and $\mathbf{X}$ is PRDS on $X_k$, then
+  $\E[f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\}] \le \sup_{x \ge 0} x \Prob(X'_k \ge x) \le
+  \E[X_k]$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:br-upper}
+  The first inequality is Lemma~\ref{lem:br-upper}, the second Markov's inequality.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma 1 (iii)]{WR22}}]
+  \label{lem:1-iii}
+  \lean{Wang2022False.lemma_1_iii}
+  \leanok
+  For any dependence, $\E[f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\}] \le \E[X'_k] \le
+  \E[X_k]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Pointwise, $f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\} \le X'_k \le X_k$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 3]{WR22}}]
+  \label{thm:3}
+  \lean{Wang2022False.theorem_3}
+  \uses{def:threshold, def:T, lem:fdp-ebh-eq, lem:threshold-trunc}
+  For measurable $E'_1, \dots, E'_K \ge 0$ with any dependence and $\alpha \in (0, 1)$, the base
+  e-BH procedure has false discovery rate
+  $\frac{\alpha}{K} \sum_{k \in \Ncal} \E[t_\alpha \indic\{E'_k \ge t_\alpha\}] \le
+  \frac{1}{K} \sum_{k \in \Ncal} \E[T(\alpha E'_k)] = \frac{K_0}{K} y_\alpha$ (16).
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:fdp-ebh-eq, lem:threshold-trunc}
+  The equality is Lemma~\ref{lem:fdp-ebh-eq} integrated (35); the inequality is
+  Lemma~\ref{lem:threshold-trunc}, the case $f = t_\alpha$ of Lemma~\ref{lem:1-iii}, for which
+  $X'_k = T(\alpha E'_k) / \alpha$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 3]{WR22}}, raw e-values]
+  \label{thm:3-raw}
+  \lean{Wang2022False.theorem_3_raw}
+  \leanok
+  \uses{def:T}
+  If $\E[E_k] \le 1$ for the true nulls, then $\sum_{k \in \Ncal} \E[T(\alpha E_k)] \le
+  K_0 \alpha$, that is $y_\alpha \le \alpha$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  $T(x) \le x$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 2]{WR22}}, corrected]
+  \label{ex:2}
+  \lean{Wang2022False.example_2, Wang2022False.example_2_half}
+  For $\lambda \in (0, 1)$, $P$ uniform on $[0, 1]$, $E = \lambda P^{\lambda - 1}$ and
+  $\alpha b \lambda \le 1$, $\bar y(b) = \E[\alpha b E \indic\{\alpha b E \ge 1\}] =
+  (\lambda^\lambda \alpha b)^{1/(1-\lambda)}$ (17). For $\lambda = 1/2$ and $\alpha b \le 2$ this
+  is $(\alpha b)^2 / 2$, equal to $\alpha$ at $b = (2/\alpha)^{1/2}$. The hypothesis
+  $\alpha b \lambda \le 1$ is missing from the paper (erratum E2).
+\end{proposition}
+
+\begin{proof}
+  $\alpha b E \ge 1$ exactly when $P \le (\alpha b \lambda)^{1/(1-\lambda)} \le 1$, and
+  $\int_0^c \alpha b \lambda u^{\lambda - 1} \, du = \alpha b c^\lambda$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 3]{WR22}}]
+  \label{ex:3}
+  \lean{Wang2022False.example_3}
+  For $X$ standard Gaussian, $\delta > 0$, $E = e^{\delta X - \delta^2/2}$ (19) and $\alpha, b > 0$,
+  $\bar y(b) = \alpha b \Phi(\delta / 2 + \log(\alpha b) / \delta)$.
+\end{proposition}
+
+\begin{proof}
+  Under the change of measure of density $E$, $X$ is Gaussian with mean $\delta$, and
+  $\{\alpha b E \ge 1\} = \{X \ge \delta / 2 - \log(\alpha b) / \delta\}$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 4]{WR22}}]
+  \label{ex:4}
+  \lean{Wang2022False.example_4}
+  For $\Ncal$ nonempty, $\alpha \in (0, 1)$, an event $A$ of probability $\alpha K_0 / K$, the
+  e-values $E_k = K / (K_0 \alpha) \indic_A$ for $k \in \Ncal$ and $E_k = 0$ otherwise are e-values
+  for the true nulls, and e-BH at level $\alpha$ has false discovery rate exactly
+  $\alpha K_0 / K$: the bound of Theorem~\ref{thm:3} is attained.
+\end{proposition}
+
+\begin{proof}
+  On $A$, e-BH rejects the $K_0$ true nulls, since $K_0 \cdot K / (K_0 \alpha) / K = 1 / \alpha$;
+  off $A$ it rejects nothing.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 4]{WR22}}]
+  \label{thm:4}
+  \lean{Wang2022False.theorem_4}
+  \uses{def:threshold, def:prds-e, lem:1-ii, lem:fdp-ebh-eq}
+  If the e-values $E'_1, \dots, E'_K$ fed to e-BH are PRDS on the true nulls, e-BH at level
+  $\alpha \in (0, 1)$ has false discovery rate at most
+  $\frac{1}{K} \sum_{k \in \Ncal} \max_{x \in K / \Kcal} x \Prob(\alpha E'_k \ge x) =
+  \frac{K_0}{K} z_\alpha$ (20), (21). The paper assumes the PRDS of the raw e-values instead
+  (erratum E3).
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:1-ii, lem:fdp-ebh-eq}
+  By Lemma~\ref{lem:fdp-ebh-eq}, the false discovery rate is
+  $\frac{\alpha}{K} \sum_{k \in \Ncal} \E[t_\alpha \indic\{E'_k \ge t_\alpha\}]$. The threshold
+  $t_\alpha$ is a nonincreasing function of $\mathbf{E}'$ with range in $\alpha^{-1} K / \Kcal$,
+  so $X'_k = T(\alpha E'_k) / \alpha$, and Lemma~\ref{lem:1-ii} bounds each term by
+  $\sup_x x \Prob(T(\alpha E'_k) / \alpha \ge x) = \alpha^{-1} \max_{x \in K / \Kcal} x
+  \Prob(\alpha E'_k \ge x)$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 4]{WR22}}, raw e-values]
+  \label{thm:4-raw}
+  \lean{Wang2022False.theorem_4_raw}
+  \leanok
+  If $\E[E_k] \le 1$ for the true nulls, then
+  $\sum_{k \in \Ncal} \max_{x \in K / \Kcal} x \Prob(\alpha E_k \ge x) \le K_0 \alpha$, that is
+  $z_\alpha \le \alpha$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Markov's inequality.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3]{WR22}}]
+  \label{prop:3}
+  \lean{Wang2022False.proposition_3}
+  Let $E$ be continuously distributed, $\alpha \in (0, 1)$ and $q = q_{1-\alpha}(E)$ its left
+  $(1-\alpha)$-quantile. If $t \mapsto t \Prob(E \ge t)$ is nonincreasing on $[q, \infty)$ (23),
+  then $b = (\alpha q)^{-1}$ is the largest $b$ with
+  $\max_{x \in K / \Kcal} x \Prob(\alpha b E \ge x) \le \alpha$ (8).
+\end{proposition}
+
+\begin{proof}
+  For $x \ge 1$, $x \Prob(E \ge x q) \le q \Prob(E \ge q) / q = \alpha$ by (23) and the
+  continuity of the law of $E$, with equality at $x = 1$. For $b > (\alpha q)^{-1}$,
+  $\Prob(\alpha b E \ge 1) = \Prob(E \ge 1/(\alpha b)) > \alpha$, as $1 / (\alpha b) < q$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 5]{WR22}}, corrected]
+  \label{ex:5}
+  \lean{Wang2022False.example_5}
+  \uses{prop:3}
+  For the e-values of Example~\ref{ex:2}: $t \Prob(E \ge t) = (\lambda t^{-\lambda})^{1/(1-\lambda)}$
+  for $t \ge \lambda$, a nonincreasing function; for $b \ge 1$ with $\alpha b \lambda \le 1$,
+  $z(b) = \Prob(\alpha b E \ge 1) = (\lambda \alpha b)^{1/(1-\lambda)}$ (erratum E2); and the
+  largest boosting factor of (8) is $(\lambda \alpha^\lambda)^{-1}$.
+\end{proposition}
+
+\begin{proof}
+  \uses{prop:3}
+  $\Prob(E \ge t) = (t / \lambda)^{-1/(1-\lambda)}$ for $t \ge \lambda$. The last claim is
+  Proposition~\ref{prop:3}, with $q_{1-\alpha}(E) = \lambda \alpha^{\lambda - 1} \ge \lambda$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 6]{WR22}}]
+  \label{ex:6}
+  \lean{Wang2022False.example_6}
+  For the e-value of Example~\ref{ex:3} and $x > 0$,
+  $\Prob(\alpha b E \ge x) = \Phi(\log(\alpha b) / \delta - \log x / \delta - \delta / 2)$; so
+  $z(b)$ and $\bar z(b)$ (22), (24) are the maxima of $x$ times this over $x \in K / \Kcal$ and over
+  $x \ge 1$.
+\end{proposition}
+
+\begin{proof}
+  $\{\alpha b E \ge x\} = \{X \ge (\log x - \log(\alpha b)) / \delta + \delta / 2\}$.
+\end{proof}
+
+\begin{definition}[{\cite[\S 6.4]{WR22}}]
+  \label{def:increasing-transform}
+  \lean{Wang2022False.IsIncreasingTransform}
+  \leanok
+  An increasing transform is a strictly increasing continuous $\phi : [0, \infty] \to [0, \infty]$
+  with $\phi(\infty) = \infty$ and $\phi(0) < 1$. The procedure $\Gcal(\phi)$ rejects the $k$
+  hypotheses with the largest e-values for the largest $k$ with $k \phi(e_{[k]}) / K \ge 1$ (25):
+  it is e-BH at level $1$ applied to $\phi(e_1), \dots, \phi(e_K)$.
+\end{definition}
+
+\begin{theorem}[{\cite[Theorem 5]{WR22}}]
+  \label{thm:5}
+  \lean{Wang2022False.theorem_5}
+  \uses{def:increasing-transform, lem:fdp-ebh-eq}
+  Let $\phi$ be an increasing transform and $\alpha \in (0, 1)$. If $\Gcal(\phi)$ has false
+  discovery rate at most $\alpha$ for all configurations of e-values, then
+  $\Gcal(\phi) \subseteq \Gcal(\alpha)$.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:fdp-ebh-eq}
+  If $\phi^{-1}(x) \ge x / \alpha$ for every $x \in K / \Kcal$, then $\Gcal(\phi) \subseteq
+  \Gcal(\alpha)$. Otherwise take $k_0$ with $m = \phi^{-1}(K/k_0) < K / (k_0 \alpha)$, and
+  $m' = \max(m, K/k_0)$. On a probability space carrying events $A_1, \dots, A_K$ of probability
+  $1/m'$ such that every outcome of their union $A$ lies in exactly $k_0$ of them, the e-values
+  $E_k = m' \indic_{A_k}$ of true nulls make $\Gcal(\phi)$ reject exactly the $k_0$ hypotheses of
+  the events that occur, on $A$, which has probability $K / (k_0 m') > \alpha$; so its false
+  discovery rate exceeds $\alpha$.
+\end{proof}
+
+\begin{definition}[{\cite[\S 6.5]{WR22}}]
+  \label{def:decreasing-transform}
+  \lean{Wang2022False.IsDecreasingTransform, Wang2022False.transformInv}
+  \leanok
+  A decreasing transform is a strictly decreasing continuous $\psi : [0, 1] \to [0, \infty]$ with
+  $\psi(0) = \infty$, with inverse $\psi^{-1}(t) = \sup\{x \in [0, 1] : \psi(x) \ge t\}$. The
+  procedure $\Dcal(\psi)$ rejects the $k$ hypotheses with the smallest p-values for the largest
+  $k$ with $\psi(p_{(k)}) \ge K / k$: it is e-BH at level $1$ applied to
+  $\psi(p_1), \dots, \psi(p_K)$. For $\psi(p) = \alpha / p$ it is the BH procedure.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 4]{WR22}}, arbitrary dependence]
+  \label{prop:4}
+  \lean{Wang2022False.proposition_4}
+  \uses{def:decreasing-transform, thm:3, lem:trunc-layer}
+  For p-values in $[0, 1]$, those of the true nulls p-variables, and a decreasing transform
+  $\psi$, $\Dcal(\psi)$ has false discovery rate at most $\frac{K_0}{K} y_\psi$, with
+  $y_\psi = \psi^{-1}(1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \psi^{-1}(K/j)$ (27).
+\end{proposition}
+
+\begin{proof}
+  \uses{thm:3, lem:trunc-layer}
+  Theorem~\ref{thm:3} for the e-values $\psi(p_k)$, at level $1$ (after rescaling the e-values to
+  a level in $(0, 1)$), and Lemma~\ref{lem:trunc-layer} with
+  $\Prob(\psi(p_k) \ge t) \le \Prob(p_k \le \psi^{-1}(t)) \le \psi^{-1}(t)$.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 4]{WR22}}, PRDS]
+  \label{prop:4-prds}
+  \lean{Wang2022False.proposition_4_prds}
+  \uses{def:decreasing-transform, thm:4, lem:upper-prds-of-prds-antitone}
+  If moreover the p-values are PRDS on the true nulls, $\Dcal(\psi)$ has false discovery rate at
+  most $\frac{K_0}{K} z_\psi$, with $z_\psi = \max_{t \in K / \Kcal} t \psi^{-1}(t)$ (28).
+\end{proposition}
+
+\begin{proof}
+  \uses{thm:4, lem:upper-prds-of-prds-antitone}
+  The e-values $\psi(p_k)$ are PRDS (Lemma~\ref{lem:upper-prds-of-prds-antitone}); Theorem~\ref{thm:4}
+  at level $1$, with $x \Prob(\psi(p_k) \ge x) \le x \psi^{-1}(x)$.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 5]{WR22}}]
+  \label{prop:5}
+  \lean{Wang2022False.proposition_5}
+  \uses{def:decreasing-transform}
+  Let $\psi$ be a decreasing transform and $\alpha \in (0, 1)$. If $\Dcal(\psi)$ has false
+  discovery rate at most $\alpha$ for all configurations of PRDS p-values, then
+  $\psi^{-1}(1) \le \alpha$; if moreover $t \mapsto t \psi^{-1}(t)$ is nonincreasing on
+  $[1, \infty)$ (29), then $\Dcal(\psi) \subseteq \Dcal(\alpha)$.
+\end{proposition}
+
+\begin{proof}
+  Identical uniform p-values, all of true nulls, are PRDS; $\Dcal(\psi)$ then makes a (false)
+  discovery with probability $\min(\psi^{-1}(1), 1)$. Under (29) and $\psi^{-1}(1) \le \alpha$,
+  $\psi(p) \le \alpha / p$ for $p \in (0, \alpha]$, so every $k$ with $\psi(p_{(k)}) \ge K / k$
+  has $K p_{(k)} / k \le \alpha$.
+\end{proof}

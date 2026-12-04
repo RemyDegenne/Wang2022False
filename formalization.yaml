@@ -7,9 +7,16 @@ version: "v0.4"
 project:
   name: "Wang2022False"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A Lean 4 formalization of the main text of "False discovery rate control with e-values" by
+    Ruodu Wang and Aaditya Ramdas (J. R. Stat. Soc. Ser. B 84, 2022, arXiv:2009.02824v5): the BH
+    and BY procedures, PRDS for p-values and e-values (Theorem 1, Fact 1), the e-BH procedure, its
+    threshold and its FDR guarantee with boosting (Propositions 1–2, Theorem 2, the post-selection,
+    weighted and approximate variants of Section 5), the technical lemma and the FDR of e-BH under
+    arbitrary dependence and PRDS (Lemma 1, Theorems 3–4), the best boosting factor (Proposition
+    3), the optimality of e-BH (Theorem 5), e-BH applied to transformed p-values (Propositions
+    4–5) and Examples 2–6. It builds on LMLExplore (and through it Statlib, LML, Tau Ceti and
+    Mathlib), whose e-values library already holds e-BH, self-consistency and BH under PRDS.
+    Phase 1: headline statements with comparator challenges; phase 2: proofs.
   authors:
     - "Remy Degenne"
   responsible_maintainers:
@@ -22,38 +29,46 @@ repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "False discovery rate control with e-values"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Ruodu Wang"
+      - "Aaditya Ramdas"
+    id: "J. R. Stat. Soc. Ser. B 84 (2022) 822–852, doi:10.1111/rssb.12489; arXiv:2009.02824v5, whose numbering the citations use"
+    type: "journal-article"
+    location: "Main text, Sections 3–6 with the proofs of Appendix B: Theorems 1–5, Propositions 1–5, Lemma 1, Fact 1, Examples 2–6 and the claims of §5.1–5.2; see status.scope"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv sources of v5 are in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author. Errors found in the paper are in
+      notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62J15"   # Paired and multiple comparisons; multiple testing
+    - "62F03"   # Parametric hypothesis testing
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 done (2026-12-04): 31 headline statements, listed in alignment.statements with
+    their Lean names and blueprint labels, agent-reviewed, with comparator challenges. 10
+    follow from LMLExplore or directly and are proved: Theorem 1 under PRDS, the inversion part
+    of Fact 1, Theorem 2 for raw e-values, Proposition 2, the three claims of §5.1–5.2, Lemma 1
+    (iii), and y_α ≤ α and z_α ≤ α for raw e-values (Theorems 3 and 4). Not formalized: Example 1,
+    Example 7 (a heuristic approximation), (13) (cited from the literature), Remark 4, the
+    numerical boosting factors of Examples 2, 3, 5 and 6, and the Gaussian example of Fact 1.
+    Three errors of the paper are in notes/paper-errata.md (E1–E3).
+  sorry_count: 21
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,11 +80,12 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["Claude Opus 5.5 (the formalizing agent), 2026-12-04"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The formalizing agent checked each headline statement against arXiv:2009.02824v5 on
+    2026-12-04, set its relation and recorded the errors of the paper (E1–E3). No human has
+    checked them yet. Comparator checks that the project proves exactly these statements.
 
 alignment:
   namespace: "Wang2022False"
@@ -80,9 +96,210 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "Wang2022False.<name>"
-      module: "Wang2022False.WR2022.<File>"
+    - source: "thm:1 — Theorem 1, arbitrary dependence"
+      lean: "Wang2022False.theorem_1"
+      module: "Wang2022False.WR2022.Theorem1"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+      note: >-
+        The BY bound ℓ_K K₀ α / K ≤ ℓ_K α of BH for arbitrarily dependent p-variables, BH being e-BH applied to the inverses of the p-values.
+    - source: "thm:1-prds — Theorem 1, PRDS"
+      lean: "Wang2022False.theorem_1_prds"
+      module: "Wang2022False.WR2022.Theorem1"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        LMLExplore's IsPRDS.lintegral_fdp_eBH_inv_le; every measure and every level α ∈ [0, ∞].
+    - source: "thm:1-eq — Theorem 1, equality"
+      lean: "Wang2022False.theorem_1_eq"
+      module: "Wang2022False.WR2022.Theorem1"
+      status: "stated"
+      relation: "closeMatch"
+      erratum: "E1"
+      note: >-
+        Corrected: each null p-value uniform and independent of the other p-values, with no PRDS assumption; the paper's i.i.d. uniform null p-values under PRDS do not suffice.
+    - source: "fact:1-cal — Fact 1, calibration"
+      lean: "Wang2022False.fact_1_calibrator"
+      module: "Wang2022False.WR2022.Fact1"
+      status: "stated"
+      relation: "broadMatch"
+      note: >-
+        LMLExplore's calibrators (antitone, ∫ ≤ 1) include the paper's (∫ = 1).
+    - source: "fact:1-inv — Fact 1, inversion"
+      lean: "Wang2022False.fact_1_inv"
+      module: "Wang2022False.WR2022.Fact1"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        Every measure. PRDS of e-values is ProbabilityTheory.IsUpperPRDS (ForLMLExplore), of p-values LMLExplore's IsPRDS.
+    - source: "prop:1 — Proposition 1"
+      lean: "Wang2022False.proposition_1"
+      module: "Wang2022False.WR2022.Proposition1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:2 — Theorem 2, arbitrary dependence"
+      lean: "Wang2022False.theorem_2"
+      module: "Wang2022False.WR2022.Theorem2"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The arbitrary-dependence case, for boosting transforms φ k that need not be increasing; covers (9) and (11).
+    - source: "thm:2-raw — Theorem 2, raw e-values"
+      lean: "Wang2022False.theorem_2_raw"
+      module: "Wang2022False.WR2022.Theorem2"
+      status: "proved"
+      relation: "hasPart"
+      note: >-
+        The second sentence of the theorem; every measure and every level α ∈ [0, ∞].
+    - source: "thm:2-prds — Theorem 2, PRDS"
+      lean: "Wang2022False.theorem_2_prds"
+      module: "Wang2022False.WR2022.Theorem2"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The PRDS case: PRDS raw e-values, nondecreasing boosting transforms satisfying (8) or (10).
+    - source: "prop:2 — Proposition 2"
+      lean: "Wang2022False.proposition_2"
+      module: "Wang2022False.WR2022.Proposition2"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        Rejection sets that may depend on the outcome through more than the e-values; every measure and every level.
+    - source: "sec:5-1 — §5.1, post-selection e-BH"
+      lean: "Wang2022False.section_5_1_postSelection"
+      module: "Wang2022False.WR2022.Section5"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        Every measure and every level.
+    - source: "sec:5-2-w — §5.2, weighted e-BH"
+      lean: "Wang2022False.section_5_2_weighted"
+      module: "Wang2022False.WR2022.Section5"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        Every measure and every level.
+    - source: "sec:5-2-a — §5.2, approximate e-values"
+      lean: "Wang2022False.section_5_2_approximate"
+      module: "Wang2022False.WR2022.Section5"
+      status: "proved"
+      relation: "hasPart"
+      note: >-
+        The case E[E k] ≤ 1 + ε k; the asymptotic e-values of the same remark are not formalized.
+    - source: "lem:1-i — Lemma 1 (i)"
+      lean: "Wang2022False.lemma_1_i"
+      module: "Wang2022False.WR2022.Lemma1"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The conditional bound in integral form over the events of the σ-algebra of the other coordinates.
+    - source: "lem:1-ii — Lemma 1 (ii)"
+      lean: "Wang2022False.lemma_1_ii"
+      module: "Wang2022False.WR2022.Lemma1"
+      status: "stated"
+      relation: "hasPart"
+    - source: "lem:1-iii — Lemma 1 (iii)"
+      lean: "Wang2022False.lemma_1_iii"
+      module: "Wang2022False.WR2022.Lemma1"
+      status: "proved"
+      relation: "hasPart"
+      note: >-
+        Every measure, no measurability.
+    - source: "thm:3 — Theorem 3"
+      lean: "Wang2022False.theorem_3"
+      module: "Wang2022False.WR2022.Theorem3"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The formula and the bound, with K₀ y_α written (∑_{k ∈ N} E[T(α E'_k)]); the claim y_α ≤ α is theorem_3_raw.
+    - source: "thm:3-raw — Theorem 3, y_α ≤ α"
+      lean: "Wang2022False.theorem_3_raw"
+      module: "Wang2022False.WR2022.Theorem3"
+      status: "proved"
+      relation: "hasPart"
+      note: >-
+        Raw e-values; boosted e-values satisfy it by (9), (11). Every measure and every finite level.
+    - source: "ex:2 — Example 2"
+      lean: "Wang2022False.example_2"
+      module: "Wang2022False.WR2022.Example2"
+      status: "stated"
+      relation: "narrowMatch"
+      erratum: "E2"
+      note: >-
+        Adds α b λ ≤ 1. The numerical boosting factor is not formalized.
+    - source: "ex:2 — Example 2, λ = 1/2"
+      lean: "Wang2022False.example_2_half"
+      module: "Wang2022False.WR2022.Example2"
+      status: "stated"
+      relation: "hasPart"
+    - source: "ex:3 — Example 3"
+      lean: "Wang2022False.example_3"
+      module: "Wang2022False.WR2022.Example3"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The formula for ȳ(b); the numerical boosting factors are not formalized.
+    - source: "ex:4 — Example 4"
+      lean: "Wang2022False.example_4"
+      module: "Wang2022False.WR2022.Example4"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:4 — Theorem 4"
+      lean: "Wang2022False.theorem_4"
+      module: "Wang2022False.WR2022.Theorem4"
+      status: "stated"
+      relation: "closeMatch"
+      erratum: "E3"
+      note: >-
+        Assumes the PRDS of the e-values fed to e-BH, which the proof uses, rather than of the raw e-values.
+    - source: "thm:4-raw — Theorem 4, z_α ≤ α"
+      lean: "Wang2022False.theorem_4_raw"
+      module: "Wang2022False.WR2022.Theorem4"
+      status: "proved"
+      relation: "hasPart"
+      note: >-
+        Every measure and every finite level.
+    - source: "prop:3 — Proposition 3"
+      lean: "Wang2022False.proposition_3"
+      module: "Wang2022False.WR2022.Proposition3"
+      status: "stated"
+      relation: "broadMatch"
+      note: >-
+        E need not be a null e-value.
+    - source: "ex:5 — Example 5"
+      lean: "Wang2022False.example_5"
+      module: "Wang2022False.WR2022.Example5"
+      status: "stated"
+      relation: "narrowMatch"
+      erratum: "E2"
+      note: >-
+        Adds α b λ ≤ 1 and t ≥ λ. The numerical boosting factor is not formalized.
+    - source: "ex:6 — Example 6"
+      lean: "Wang2022False.example_6"
+      module: "Wang2022False.WR2022.Example6"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        The identity P(α b E ≥ x) = Φ(log(α b)/δ − log x/δ − δ/2) behind both formulas; the numerical boosting factors are not formalized.
+    - source: "thm:5 — Theorem 5"
+      lean: "Wang2022False.theorem_5"
+      module: "Wang2022False.WR2022.Theorem5"
+      status: "stated"
+      relation: "exactMatch"
+      note: >-
+        All configurations of e-values: every probability space Ω' : Type, set of true nulls and measurable e-values of the true nulls.
+    - source: "prop:4 — Proposition 4, arbitrary dependence"
+      lean: "Wang2022False.proposition_4"
+      module: "Wang2022False.WR2022.Proposition4"
+      status: "stated"
+      relation: "hasPart"
+    - source: "prop:4-prds — Proposition 4, PRDS"
+      lean: "Wang2022False.proposition_4_prds"
+      module: "Wang2022False.WR2022.Proposition4"
+      status: "stated"
+      relation: "hasPart"
+    - source: "prop:5 — Proposition 5"
+      lean: "Wang2022False.proposition_5"
+      module: "Wang2022False.WR2022.Proposition5"
+      status: "stated"
+      relation: "exactMatch"

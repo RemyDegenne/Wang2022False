@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_fact_1_inv",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Wang2022False.fact_1_inv"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

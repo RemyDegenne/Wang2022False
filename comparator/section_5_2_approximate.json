@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_section_5_2_approximate",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Wang2022False.section_5_2_approximate"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

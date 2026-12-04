@@ -2,4 +2,180 @@
 \label{chap:prerequisites}
 
 The library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
-provide, at the generality of the literature.
+provide, at the generality of the literature. Its Lean code goes to \texttt{ForLMLExplore/}, in
+the namespace \texttt{ProbabilityTheory} of LMLExplore's e-BH procedure.
+
+\section{The truncation to the grid of e-BH}
+
+\begin{definition}
+  \label{def:truncation}
+  \lean{ProbabilityTheory.eBHTruncation}
+  \leanok
+  For $K \in \N$ and $x \in [0, \infty]$, $T_K(x)$ is the supremum of the elements of
+  $\{K / j : 1 \le j \le K\} \cup \{0\}$ that are at most $x$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:trunc-le}
+  \uses{def:truncation}
+  $T_K(x) \le x$, and $T_K$ is nondecreasing.
+\end{lemma}
+
+\begin{proof}
+  A supremum of elements at most $x$; the set grows with $x$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:trunc-layer}
+  \uses{def:truncation}
+  $T_K(x) = \indic\{x \ge 1\} + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \indic\{x \ge K/j\}$; hence
+  for a random variable $X \ge 0$,
+  $\E[T_K(X)] = \Prob(X \ge 1) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \Prob(X \ge K/j)$.
+\end{lemma}
+
+\begin{proof}
+  If $K/j \le x < K/(j-1)$, the right-hand side telescopes to $1 + \sum_{i=j}^{K-1}
+  (K/i - K/(i+1)) = K/j$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:trunc-tail-pvar}
+  For a p-variable $p$, $\alpha \ge 0$ and $x > 0$, $\Prob(\alpha / p \ge x) \le \alpha / x$.
+\end{lemma}
+
+\begin{proof}
+  $\{\alpha / p \ge x\} = \{p \le \alpha / x\}$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:harmonic-sum}
+  $\alpha + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \cdot \frac{\alpha j}{K} = \alpha \ell_K$.
+\end{lemma}
+
+\begin{proof}
+  $\frac{K}{j(j+1)} \cdot \frac{\alpha j}{K} = \frac{\alpha}{j+1}$.
+\end{proof}
+
+\section{The threshold of e-BH}
+
+\begin{lemma}
+  \label{lem:ebh-threshold}
+  \uses{def:threshold}
+  For $\alpha \notin \{0, \infty\}$ and $k^*$ the number of rejections of e-BH, the threshold is
+  $t_\alpha = K / (\alpha \max(k^*, 1))$; e-BH rejects $i$ exactly when $e_i \ge t_\alpha$; and
+  $t_\alpha R(t_\alpha) = K / \alpha$.
+\end{lemma}
+
+\begin{proof}
+  At $t = K / (\alpha \max(k^*, 1))$, $R(t) = \max(k^*, 1)$: a larger number of e-values at
+  least $t$ would form a larger self-consistent set. For $t$ below it, $t R(t) \ge K / \alpha$
+  would make the e-values at least $t$ a self-consistent set of more than $k^*$ elements, or a
+  nonempty one when $k^* = 0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:fdp-ebh-eq}
+  \uses{lem:ebh-threshold}
+  For $\alpha \notin \{0, \infty\}$, pointwise,
+  $\FDP = \frac{\alpha}{K} \sum_{k \in \Ncal} t_\alpha \indic\{e_k \ge t_\alpha\}$.
+\end{lemma}
+
+\begin{proof}
+  The rejected true nulls are the $k \in \Ncal$ with $e_k \ge t_\alpha$, and
+  $1 / (R \vee 1) = 1 / R(t_\alpha) = \alpha t_\alpha / K$ by Lemma~\ref{lem:ebh-threshold}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:threshold-trunc}
+  \uses{lem:ebh-threshold, lem:trunc-le}
+  If $e_k \ge t_\alpha$, then $\alpha t_\alpha \le T_K(\alpha e_k)$.
+\end{lemma}
+
+\begin{proof}
+  $\alpha t_\alpha = K / R(t_\alpha) \in K / \Kcal$ and $\alpha t_\alpha \le \alpha e_k$.
+\end{proof}
+
+\section{PRDS for e-values}
+
+\begin{definition}
+  \label{def:upper-prds}
+  \lean{ProbabilityTheory.IsUpperPRDS}
+  \leanok
+  $\mathbf{E}$ is PRDS on $\Ncal$ under $\Prob$ if for every $i \in \Ncal$, every measurable lower
+  set $D$ and $s \le t$,
+  $\Prob(\mathbf{E} \in D, E_i \ge t) \Prob(E_i \ge s) \le \Prob(\mathbf{E} \in D, E_i \ge s)
+  \Prob(E_i \ge t)$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:upper-prds-strict}
+  \uses{def:upper-prds}
+  For a finite measure, the condition of Definition~\ref{def:upper-prds} holds for the events
+  $\{E_i \in U\} \subseteq \{E_i \in U'\}$ of any upper sets $U \subseteq U'$ of $[0, \infty]$, not
+  only the closed upper tails.
+\end{lemma}
+
+\begin{proof}
+  An upper set of $[0, \infty]$ is $[a, \infty]$, $(a, \infty]$ or empty, and $(a, \infty]$ is the
+  increasing union of the $[a_n, \infty]$ for $a_n \downarrow a$; pass to the limit by continuity
+  from below.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:upper-prds-comp}
+  \uses{lem:upper-prds-strict}
+  If $\mathbf{E}$ is PRDS on $\Ncal$ and each $\phi_k$ is nondecreasing, then
+  $(\phi_k(E_k))_k$ is PRDS on $\Ncal$.
+\end{lemma}
+
+\begin{proof}
+  The preimage of a measurable lower set under $(\phi_k)_k$ is a measurable lower set, and
+  $\{\phi_i(E_i) \ge t\}$ is the event of an upper set of $[0, \infty]$:
+  Lemma~\ref{lem:upper-prds-strict}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:upper-prds-of-prds-antitone}
+  \uses{def:upper-prds}
+  If the p-values $\mathbf{p}$ are PRDS on $\Ncal$ and each $f_k$ is nonincreasing and measurable,
+  the e-values $(f_k(p_k))_k$ are PRDS on $\Ncal$.
+\end{lemma}
+
+\begin{proof}
+  As for Lemma~\ref{lem:upper-prds-comp}, with lower and upper sets exchanged: the events
+  $\{f_i(p_i) \ge t\}$ are events of lower sets of $p_i$, $\{p_i \le s\}$ or $\{p_i < s\}$, and the
+  latter are limits of the former.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:br-upper}
+  \uses{def:upper-prds, lem:upper-prds-strict}
+  If $\mathbf{X}$ is PRDS on $X_k$, $f$ is nonincreasing and measurable and
+  $c = \sup_{x \ge 0} x \Prob(X'_k \ge x)$, then
+  $\E[f(\mathbf{X}) \indic\{X_k \ge f(\mathbf{X})\}] \le c$.
+\end{lemma}
+
+\begin{proof}
+  For $0 < c < \infty$, $U = c / X'_k$ is a p-variable, and for $V = c / f(\mathbf{X})$ the
+  probability $\Prob(V \le t \mid U \le s)$ is nondecreasing in $s$, by
+  Lemma~\ref{lem:upper-prds-strict} for the lower set $\{f \ge c/t\}$ and the upper tails of
+  $X'_k$, a nondecreasing function of $X_k$. LMLExplore's two-variable lemma of Blanchard and
+  Roquain, \texttt{ProbabilityTheory.IsPVar.lintegral\_indicator\_le\_inv\_le\_one}, gives
+  $\E[\indic\{U \le V\} / V] \le 1$, and $\indic\{U \le V\} / V = \indic\{X'_k \ge f(\mathbf{X})\}
+  f(\mathbf{X}) / c$, while $X'_k \ge f(\mathbf{X})$ exactly when $X_k \ge f(\mathbf{X})$. For
+  $c = 0$, $X'_k = 0$ almost surely and the integrand vanishes; $c = \infty$ is trivial.
+\end{proof}
+
+\section{The BH procedure under independence}
+
+\begin{lemma}
+  \label{lem:bh-loo}
+  For a hypothesis $k$ and $r \ge 1$, BH at level $\alpha$ rejects $k$ and $r$ hypotheses in all
+  exactly when $p_k \le \alpha r / K$ and BH applied to the p-values with $p_k$ replaced by $0$
+  rejects $r$ hypotheses.
+\end{lemma}
+
+\begin{proof}
+  Lowering $p_k$ to $0$ does not change the step-up count once $p_k$ is below its threshold, and
+  $k$ is rejected exactly when $p_k \le \alpha R / K$.
+\end{proof}

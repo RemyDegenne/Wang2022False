@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_section_5_1_postSelection",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Wang2022False.section_5_1_postSelection"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

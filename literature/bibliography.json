@@ -1,14 +1,40 @@
 {
   "WR22": {
-    "uri": "",
+    "uri": "https://arxiv.org/abs/2009.02824",
     "citation": {
       "id": "WR22",
-      "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
-      "issued": {"date-parts": [[2026]]}
+      "type": "article-journal",
+      "title": "False discovery rate control with e-values",
+      "author": [
+        {"family": "Wang", "given": "Ruodu"},
+        {"family": "Ramdas", "given": "Aaditya"}
+      ],
+      "container-title": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "volume": "84",
+      "issue": "3",
+      "page": "822-852",
+      "DOI": "10.1111/rssb.12489",
+      "issued": {"date-parts": [[2022]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "2009.02824"},
+    "version": "v5"
+  },
+  "BY01": {
+    "uri": "https://doi.org/10.1214/aos/1013699998",
+    "citation": {
+      "id": "BY01",
+      "type": "article-journal",
+      "title": "The control of the false discovery rate in multiple testing under dependency",
+      "author": [
+        {"family": "Benjamini", "given": "Yoav"},
+        {"family": "Yekutieli", "given": "Daniel"}
+      ],
+      "container-title": "The Annals of Statistics",
+      "volume": "29",
+      "issue": "4",
+      "page": "1165-1188",
+      "DOI": "10.1214/aos/1013699998",
+      "issued": {"date-parts": [[2001]]}
+    }
   }
 }

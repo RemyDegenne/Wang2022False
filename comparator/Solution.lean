@@ -3,9 +3,24 @@ Copyright (c) 2026 Remy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Remy Degenne
 -/
--- One import per file proving a headline result of formalization.yaml, for instance
--- `import Wang2022False.WR2022.Theorem1`. Until then, the library's root.
-import Wang2022False
+import Wang2022False.WR2022.Example2
+import Wang2022False.WR2022.Example3
+import Wang2022False.WR2022.Example4
+import Wang2022False.WR2022.Example5
+import Wang2022False.WR2022.Example6
+import Wang2022False.WR2022.Fact1
+import Wang2022False.WR2022.Lemma1
+import Wang2022False.WR2022.Proposition1
+import Wang2022False.WR2022.Proposition2
+import Wang2022False.WR2022.Proposition3
+import Wang2022False.WR2022.Proposition4
+import Wang2022False.WR2022.Proposition5
+import Wang2022False.WR2022.Section5
+import Wang2022False.WR2022.Theorem1
+import Wang2022False.WR2022.Theorem2
+import Wang2022False.WR2022.Theorem3
+import Wang2022False.WR2022.Theorem4
+import Wang2022False.WR2022.Theorem5
 
 /-! # Comparator solution module
 
